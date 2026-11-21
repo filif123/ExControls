@@ -18,6 +18,7 @@ These controls have been extended:
 These controls have been added:
 * LineSeparator
 * TitleBar (custom title bar of `ExForm` with the main menu, see below)
+* DockManager (dockable tool panels like Visual Studio or Rider, see the [package README](ExControls/README.md#dock-manager))
 
 These components have been extended:
 * FolderBrowserDialog
@@ -49,6 +50,20 @@ Aero Snap, Snap Layouts, animations).
   are dimmed through `ForeColor` - a renderer that picks the text color itself won't show it.
 * `ExForm.UseCompositedPainting` (`WS_EX_COMPOSITED`, on by default): an empty `TextBox` with `PlaceholderText`
   repaints such a form endlessly - use `ExTextBox.HintText`.
+
+## Changes in 2.1
+* `ExDockManager` and `ExDockPanel` (namespace `ExControls.Docking`): dockable tool panels with docking guides,
+  auto-hide, floating windows and a saved layout.
+* `ExThemer.KeepDefaults` keeps the properties a theme changes and restores them for the system style, so Ex* controls
+  switched back from the custom style look like controls that never had it.
+* `ExTools.SetBorderColor` draws a 1 px border in the theme color on list boxes, checked list boxes and tree views (also
+  in `DrawToBitmap`).
+* `ExButton.DisabledForeColor` sets the text color of a disabled button in the custom style.
+* `ExOptionsView.SearchHighlightColor` and `ExOptionsPanel.HighlightMatches` highlight the options matching the search.
+* `ExForm` defaults to `FormStyle.Auto` and keeps the system caption color; `FormStyle.Default` made the active caption
+  black in dark mode.
+* `ExCheckedListBox` repaints only the items under the mouse instead of the whole list and raises `MouseMove` and
+  `MouseLeave` in the custom style too.
 
 ## Breaking changes in 2.0
 * `System.Linq.Enumerable` extensions renamed to `ExEnumerable`, `IsExternalInit` polyfill is internal.
