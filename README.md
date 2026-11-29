@@ -4,29 +4,80 @@ Extended controls for Windows Forms.
 This library features extensions over some of the classic controls, most of which expand their ability to customize visuals and colors. The ExControls library was originally created as part of the GVDEditor program for the dark mode of the graphical interface.
 
 These controls have been extended:
-* ComboBox (also its variant in ToolStrip and DataGridView)
-* DateTimePicker (partial)
-* GroupBox
+* Button (also with a drop-down menu, `ExDropDownButton`)
 * CheckBox (also its variant in DataGridView)
 * CheckedListBox
+* ComboBox (also its variant in ToolStrip and DataGridView)
+* Form (`ExForm` with a custom title bar, see below)
+* GroupBox
+* Label (text color of a disabled label)
+* ListBox
 * MaskedTextBox
 * NumericUpDown
+* PropertyGrid (search in the properties, access to the buttons of its toolbar)
 * RadioButton
+* RichTextBox
 * TabControl
-* TextBox
+* TableLayoutPanel (cell borders)
+* TextBox (`HintText`, a placeholder text that also works in a composited window)
+* TreeView (hidden nodes, Explorer theme)
 
 These controls have been added:
+* Calendar and DateTimePicker (`ExCalendar`, `ExDateTimePicker`) drawn completely by the library, `ExDateTimePicker`
+  with the same API as `DateTimePicker`
+* ColorSelector (shows a color, a click opens a color dialog)
+* DockManager (dockable tool panels like Visual Studio or Rider, see [Dock manager](#dock-manager))
 * LineSeparator
+* MessageBox (`ExMessageBox`, a message box in the theme colors)
+* OptionsView (settings window with a searchable tree of pages like Visual Studio)
 * TitleBar (custom title bar of `ExForm` with the main menu, see below)
-* DockManager (dockable tool panels like Visual Studio or Rider, see the [package README](ExControls/README.md#dock-manager))
+* Undo/Redo action chooser (list of actions to undo or redo, also as a ToolStrip drop-down)
+
+These components have been added:
+* UndoRedoManager and BackwardForwardProvider (history of undo/redo and back/forward commands)
 
 These components have been extended:
-* FolderBrowserDialog
+* FolderBrowserDialog (.NET Framework only, the folder dialog of Windows Vista and newer)
 
 ## Themes
 `ExTheme` is a color palette. Ex* controls implement `IThemeable` and style themselves, `ExThemer.Apply(form.Controls, theme)`
 applies the theme to a form. Other controls (DataGridView, ToolStrip…) are styled by handlers the application registers
 with `ExThemer.Register<T>`.
+
+## Dock manager
+`ExDockManager` lays out a window into the main content (`Document`) and tool panels (`ExDockPanel`) docked to the
+left, right, top or bottom. Left and right zones span the full height, top and bottom ones lie between them; a zone
+splits into nested rows and columns of groups, more panels in one group are tabs. The user resizes zones and groups with
+splitters, hides a panel (×), collapses its group to the strip at the edge (pin, the panel slides out on a click) and
+drags the caption (whole group) or a tab (one panel) with docking guides like in Visual Studio: a compass over a group
+adds a tab (center) or splits the group (arrows), a compass over the document splits the document (the panel takes
+only the height or width of the document, not the whole side), the guides at the edges add a column or row at the outer
+edge of the zone; out of the guides it becomes a floating window (`AllowFloating`). The guides at the edges stay
+visible, a compass near an edge moves away from them and stays while the cursor is on it. Panels are identified by
+`Key`; the layout is saved as a single-line XML string with sizes in logical pixels:
+
+```csharp
+var dock = new ExDockManager { Dock = DockStyle.Fill, Strings = new ExDockStrings { Hide = "Skryť" /* ... */ } };
+Controls.Remove(content);
+dock.Document.Controls.Add(content);          // main content of the window
+Controls.Add(dock);
+dock.BringToFront();                          // Fill after the docked tool strips
+
+var errors = new ExDockPanel("errors", "Error List");
+errors.Controls.Add(new ErrorListView { Dock = DockStyle.Fill });
+dock.AddPanel(errors, ExDockSide.Bottom);     // AddPanel(panel, tabWith) adds a tab
+dock.AddPanel(output, errors, ExDockSide.Right); // splits the group of errors, output on its right
+dock.SetZoneSize(ExDockSide.Bottom, 180);
+dock.HidePanel(errors);                       // shown later by ShowPanel(errors)
+dock.LoadLayout(settings.DockLayout);         // after adding all panels; empty = keep, invalid = FormatException
+// ...
+settings.DockLayout = dock.SaveLayout();
+```
+
+The manager owns its panels (disposing it disposes the hidden ones too), applies a theme to the document and to all
+panels (`IThemeable`) and raises `PanelStateChanged` (e.g. for a checked menu item), `PanelClosing` (the user hides a
+panel, can be cancelled) and `ActivePanelChanged`. `ShowPanel`, `HidePanel`, `DockPanel`, `FloatPanel` and
+`SetAutoHide` change the layout from code. The manager is created in code (it is not in the toolbox).
 
 ## Custom title bar
 `ExTitleBar` placed directly on an `ExForm` replaces the system caption like in JetBrains Rider or Visual Studio: window
@@ -117,5 +168,5 @@ tag matches `<Version>` and `AssemblyVersion`, runs the tests and publishes the 
 through Trusted Publishing, without an API key in the repository.
 
 ## License
-MIT, see [LICENSE](LICENSE). Toolbox icons come from .NET Windows Forms and Fluent UI System Icons (both MIT), see
-[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+MIT, see [LICENSE](https://github.com/filif123/ExControls/blob/main/LICENSE). Toolbox icons come from .NET Windows Forms and Fluent UI System Icons (both MIT), see
+[THIRD-PARTY-NOTICES.md](https://github.com/filif123/ExControls/blob/main/THIRD-PARTY-NOTICES.md).

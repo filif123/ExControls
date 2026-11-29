@@ -57,7 +57,7 @@
 		<Compile Update="Controls\ExTextBox.cs" />
 		<Compile Update="Controls\ExToolStripComboBox.cs" />
 		<Service Include="{94E38DFF-614B-4cbd-B67C-F211BB35CE8B}" />
-		<None Include="README.md" Pack="true" PackagePath="\" />
+		<None Include="..\README.md" Pack="true" PackagePath="\" Link="README.md" />
 		<None Include="..\THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="\" Link="THIRD-PARTY-NOTICES.md" />
 	</ItemGroup>
 	<ItemGroup>
