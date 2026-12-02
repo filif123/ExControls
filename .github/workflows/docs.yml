@@ -1,0 +1,164 @@
+# Publishes the documentation website (docs/, DocFX) to GitHub Pages. Every major version has its own folder (v2/) in the
+# gh-pages branch, versions.json in the root lists them for the version picker (docs/template/public/main.js) and the root
+# index.html redirects to the newest stable one.
+# The NuGet workflow calls it after publishing a release. Run it manually for a tag again or for a branch with a fix of the
+# documentation - the major version comes from <Version> in ExControls.csproj of that ref.
+# One-time setup: Settings > Pages > Build and deployment > Source "Deploy from a branch", branch gh-pages, folder / (root);
+# the first run creates the branch.
+name: Docs
+
+on:
+  workflow_call:
+    inputs:
+      ref:
+        description: Tag or branch whose documentation to publish
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Tag (v2.1.0) or branch whose documentation to publish
+        required: true
+      force:
+        description: Replace a newer published version of the same major version
+        type: boolean
+        default: false
+
+jobs:
+  build:
+    name: Build ${{ inputs.ref }}
+    runs-on: windows-2025
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+    env:
+      DOTNET_NOLOGO: 'true'
+      DOTNET_CLI_TELEMETRY_OPTOUT: 'true'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Version
+        id: meta
+        shell: pwsh
+        run: |
+          $version = (dotnet msbuild ExControls/ExControls.csproj -nologo -getProperty:Version).Trim()
+          if ($LASTEXITCODE -ne 0 -or -not $version) { throw 'Could not read the version from ExControls.csproj' }
+          "version=$version" >> $env:GITHUB_OUTPUT
+
+      - name: Website
+        shell: pwsh
+        run: |
+          # API reference from the project and its XML documentation plus the articles; a broken link or reference fails the build
+          dotnet tool restore
+          if ($LASTEXITCODE -ne 0) { throw 'Could not restore DocFX' }
+          dotnet docfx docs/docfx.json --warningsAsErrors
+          if ($LASTEXITCODE -ne 0) { throw 'Could not build the documentation' }
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: docs/_site
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    name: Publish ${{ needs.build.outputs.version }}
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    # one writer of the gh-pages branch at a time
+    concurrency:
+      group: gh-pages
+      cancel-in-progress: false
+    env:
+      VERSION: ${{ needs.build.outputs.version }}
+      FORCE: ${{ inputs.force }}
+    steps:
+      # only for the git credentials, the working tree is replaced by the gh-pages branch
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: ${{ runner.temp }}/site
+
+      - name: Publish to gh-pages
+        shell: bash
+        env:
+          SITE: ${{ runner.temp }}/site
+        run: |
+          set -euo pipefail
+          if git ls-remote --exit-code --heads origin gh-pages > /dev/null; then
+            git fetch --depth 1 origin gh-pages
+            git switch --force -C gh-pages FETCH_HEAD
+          else
+            git switch --orphan gh-pages
+          fi
+
+          # the folder of the major version, versions.json for the version picker and the redirect in the root
+          python3 - <<'EOF'
+          import json, os, shutil, sys
+
+          version, site = os.environ['VERSION'], os.environ['SITE']
+          force = os.environ.get('FORCE') == 'true'
+
+          def order(v):
+              # semantic version order without the build metadata; a prerelease comes before its release
+              core, _, pre = v.split('+')[0].partition('-')
+              return tuple(int(n) for n in core.split('.')), not pre, pre
+
+          folder = 'v' + version.split('.')[0]
+          data = {}
+          if os.path.exists('versions.json'):
+              with open('versions.json', encoding='utf-8') as f:
+                  data = json.load(f)
+          versions = data.get('versions', [])
+
+          # an older release (a re-run of an old tag) does not replace the documentation of a newer one
+          published = next((v for v in versions if v['folder'] == folder), None)
+          if published and order(published['version']) > order(version) and not force:
+              print(f"::notice::{folder} has the documentation of {published['version']}, newer than {version} - not replaced (run with force)")
+              sys.exit(0)
+
+          shutil.rmtree(folder, ignore_errors=True)
+          shutil.copytree(site, folder)
+          versions = [v for v in versions if v['folder'] != folder] + [{'folder': folder, 'version': version}]
+          versions.sort(key=lambda v: int(v['folder'][1:]), reverse=True)
+          # the root and the picker point to the newest stable version, a prerelease only when there is no stable one
+          latest = next((v for v in versions if '-' not in v['version']), versions[0])['folder']
+          with open('versions.json', 'w', encoding='utf-8') as f:
+              json.dump({'latest': latest, 'versions': versions}, f, indent=2)
+          with open('index.html', 'w', encoding='utf-8') as f:
+              f.write(f"""<!doctype html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8">
+            <title>ExControls</title>
+            <meta http-equiv="refresh" content="0; url={latest}/">
+            <link rel="canonical" href="{latest}/">
+          </head>
+          <body><a href="{latest}/">ExControls documentation</a></body>
+          </html>
+          """)
+          # Jekyll would skip files and folders starting with an underscore
+          open('.nojekyll', 'w').close()
+          EOF
+
+          git add --all
+          if [ -z "$(git status --porcelain)" ]; then
+            echo 'The documentation has not changed'
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit --quiet -m "docs: publish $VERSION"
+          git push origin gh-pages

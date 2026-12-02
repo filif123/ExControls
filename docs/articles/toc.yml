@@ -1,0 +1,14 @@
+- name: Getting started
+  href: getting-started.md
+- name: Themes
+  href: themes.md
+- name: Custom title bar
+  href: title-bar.md
+- name: Dock manager
+  href: dock-manager.md
+- name: Undo and redo
+  href: undo-redo.md
+- name: Visual Studio designer
+  href: designer.md
+- name: .NET Framework and .NET
+  href: frameworks.md

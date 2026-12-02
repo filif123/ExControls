@@ -335,3 +335,9 @@ ASALocalRun/
 # BeatPulse healthcheck temp database
 healthchecksdb
 /ExControls.nuspec
+
+# DocFX: API reference generated from the assembly (docs/api/*.yml) and the built website
+docs/api/*.yml
+docs/api/.manifest
+docs/_site/
+docs/obj/

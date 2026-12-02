@@ -3,6 +3,7 @@
 # One-time setup on nuget.org (user menu > Trusted Publishing > Create): package owner filif123, repository owner filif123,
 # repository ExControls, workflow file nuget.yml, no environment, scope "Push new package versions" with the glob pattern ExControls.
 # The policy becomes permanent after the first successful run within 7 days.
+# After publishing, docs.yml publishes the documentation website of the release to GitHub Pages.
 name: NuGet
 
 on:
@@ -82,3 +83,12 @@ jobs:
           dotnet nuget push "artifacts/nuget/ExControls.$env:VERSION.nupkg" --api-key $env:NUGET_API_KEY `
             --source https://api.nuget.org/v3/index.json --skip-duplicate
           if ($LASTEXITCODE -ne 0) { throw 'Publishing to nuget.org failed' }
+
+  docs:
+    name: Documentation
+    needs: publish
+    uses: ./.github/workflows/docs.yml
+    with:
+      ref: refs/tags/${{ inputs.tag || github.ref_name }}
+    permissions:
+      contents: write

@@ -72,7 +72,8 @@
 		<Version>2.1.0</Version>
 		<Authors>Filip Vateha</Authors>
 		<Copyright>Copyright © 2021-2026 Filip Vateha</Copyright>
-		<PackageProjectUrl>https://github.com/filif123/ExControls</PackageProjectUrl>
+		<!-- the documentation website (GitHub Pages, .github/workflows/docs.yml) redirects to the newest major version -->
+		<PackageProjectUrl>https://filif123.github.io/ExControls/</PackageProjectUrl>
 		<RepositoryUrl>https://github.com/filif123/ExControls</RepositoryUrl>
 		<RepositoryType>git</RepositoryType>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
