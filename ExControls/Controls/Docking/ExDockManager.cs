@@ -405,6 +405,13 @@ public partial class ExDockManager : Control, IThemeable
         ArgumentNullException.ThrowIfNull(theme);
         _theme = theme;
         Colors = DockColors.From(theme);
+
+        // obsah skor ako vlastne farby: prvok so zdedenou farbou by ju inak dostal pred svojou temou a zapamatal si ju
+        // ako povodnu (DataGridView ju prepise aj do farby textu buniek - po prepnuti na systemovy styl by ostala)
+        ExThemer.Apply(_document.Controls, theme);
+        foreach (var panel in _panels)
+            panel.ApplyTheme(theme);
+
         ExThemer.KeepDefaults(this, theme, nameof(BackColor), nameof(ForeColor));
         ExThemer.KeepDefaults(_document, theme, nameof(BackColor), nameof(ForeColor));
         if (!theme.UseSystemStyle)
@@ -415,9 +422,6 @@ public partial class ExDockManager : Control, IThemeable
             _document.ForeColor = theme.PanelForeColor;
         }
 
-        ExThemer.Apply(_document.Controls, theme);
-        foreach (var panel in _panels)
-            panel.ApplyTheme(theme);
         foreach (var group in _floating)
             group.FloatForm?.UpdateColors();
         Invalidate(true);

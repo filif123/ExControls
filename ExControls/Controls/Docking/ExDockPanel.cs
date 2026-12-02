@@ -155,14 +155,15 @@ public class ExDockPanel : ContainerControl, IThemeable
     public virtual void ApplyTheme(ExTheme theme)
     {
         ArgumentNullException.ThrowIfNull(theme);
+
+        // obsah skor ako vlastne farby - prvok so zdedenou farbou si inak zapamata farbu temy ako povodnu
+        ExThemer.Apply(Controls, theme);
         ExThemer.KeepDefaults(this, theme, nameof(BackColor), nameof(ForeColor));
         if (!theme.UseSystemStyle)
         {
             BackColor = theme.PanelBackColor;
             ForeColor = theme.PanelForeColor;
         }
-
-        ExThemer.Apply(Controls, theme);
     }
 
     /// <inheritdoc />
