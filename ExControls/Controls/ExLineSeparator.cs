@@ -160,7 +160,8 @@ public class ExLineSeparator : Control, IThemeable
     {
         base.OnPaint(e);
 
-        using var g = e.Graphics;
+        // Graphics patri PaintEventArgs - neuvolnuje sa tu
+        var g = e.Graphics;
         using var pen = new Pen(LineColor, LineThickness);
         pen.DashStyle = LineStyle;
 
