@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<!-- Generator snimok prvkov do dokumentacie (docs/images/controls): kazdy prvok v systemovom vzhlade, vo svetlej
+	     a tmavej teme. Spusta sa rucne (dotnet run, projekt ExControls.DocScreenshots), snimky sa commitnu. -->
+	<PropertyGroup>
+		<TargetFramework>net10.0-windows</TargetFramework>
+		<!-- konzolova aplikacia, aby priebeh isiel do terminalu; okna WinForms zobrazi aj tak -->
+		<OutputType>Exe</OutputType>
+		<UseWindowsForms>true</UseWindowsForms>
+		<RootNamespace>ExControls.DocScreenshots</RootNamespace>
+		<AssemblyName>ExControls.DocScreenshots</AssemblyName>
+		<IsPackable>false</IsPackable>
+		<!-- LibraryImport pre PrintWindow a DWM generuje unsafe kod -->
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\ExControls\ExControls.csproj" />
+	</ItemGroup>
+</Project>
