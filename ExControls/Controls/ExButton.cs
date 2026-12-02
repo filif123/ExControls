@@ -34,9 +34,6 @@ public class ExButton : Button, IExControl, IThemeable
         ExFlatAppearance.FocusBorderColor = theme.HighlightBackColor;
     }
 
-    // sila textu neaktivneho tlacidla - rovnaka ako pri sipke ExDropDownButton
-    private const int DisabledForeAlpha = 110;
-
     private bool _defaultStyle;
     // FlatStyle z navrhara alebo kodu - plati, ked ma tlacidlo predvoleny vzhlad
     private FlatStyle _flatStyle = FlatStyle.Standard;
@@ -131,8 +128,7 @@ public class ExButton : Button, IExControl, IThemeable
     {
         get
         {
-            int Fade(int fore, int back) => back + (fore - back) * DisabledForeAlpha / 255;
-            return Color.FromArgb(Fade(ForeColor.R, BackColor.R), Fade(ForeColor.G, BackColor.G), Fade(ForeColor.B, BackColor.B));
+            return ExThemer.DisabledTextColor(ForeColor, BackColor);
         }
     }
 

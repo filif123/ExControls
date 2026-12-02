@@ -1,25 +1,60 @@
 namespace ExControls;
 
 /// <summary>
-/// Extended ListBox control: in the custom style it draws the border with its own color and thickness, the selected row in its
-/// own color and uses its own colors when disabled.
+/// Extended ListBox control: in the custom style it draws the border with its own color and thickness, the selected rows in
+/// their own background and text colors and a disabled list in its own colors.
 /// </summary>
 #if NETFRAMEWORK
 [ToolboxBitmap(typeof(ListBox), "ListBox.bmp")]
 #else
 [ToolboxBitmap(typeof(ToolboxIcons), "Toolbox.ExListBox.ico")]
 #endif
-public class ExListBox : ListBox
+public class ExListBox : ListBox, IThemeable
 {
     private const int RGN_DIFF = 0x4;
     
     private bool _defaultStyle;
+    // DrawMode z navrhu - vlastny styl kresli polozky sam (OwnerDrawFixed), predvoleny ho vrati
+    private DrawMode _drawMode = DrawMode.Normal;
     private Color _selectedRowBackColor;
+    private Color _selectedRowForeColor;
     private Color _borderColor;
     private Color _disabledBackColor;
     private Color _disabledForeColor;
     private Color _disabledBorderColor;
     private int _borderThickness;
+
+    /// <summary>
+    /// Switches the list to the custom style and sets its colors by the theme (the box colors also in the system style). A list
+    /// designed in the custom style keeps it also in the system style. In the custom style a list with a border gets a 1 px
+    /// border, a list without a border stays without one.
+    /// </summary>
+    /// <param name="theme">theme to apply</param>
+    public void ApplyTheme(ExTheme theme)
+    {
+        ArgumentNullException.ThrowIfNull(theme);
+
+        ExThemer.KeepDefaults(this, theme, nameof(DefaultStyle), nameof(BorderStyle), nameof(SelectedRowBackColor),
+            nameof(SelectedRowForeColor), nameof(BorderColor), nameof(DisabledBorderColor), nameof(DisabledBackColor),
+            nameof(DisabledForeColor));
+        DefaultStyle = DefaultStyle && theme.UseSystemStyle;
+        // farby boxu zo schemy platia aj pri systemovom vzhlade prvkov (ako obsluha ListBox v programoch)
+        BackColor = theme.BoxBackColor;
+        ForeColor = theme.BoxForeColor;
+        this.SetDarkScrollBars(theme.DarkScrollBars);
+        if (theme.UseSystemStyle)
+            return;
+
+        // Fixed3D ma dvojpixelovy ramik, vlastny styl prekresli len BorderThickness
+        if (BorderStyle != BorderStyle.None)
+            BorderStyle = BorderStyle.FixedSingle;
+        SelectedRowBackColor = theme.HighlightBackColor;
+        SelectedRowForeColor = theme.HighlightForeColor;
+        BorderColor = theme.BorderColor;
+        DisabledBorderColor = theme.BorderColor;
+        DisabledBackColor = theme.PanelBackColor;
+        DisabledForeColor = ExThemer.DisabledTextColor(theme.BoxForeColor, theme.PanelBackColor);
+    }
 
     /// <summary>
     /// Initializes a new instance of the <see cref="ExListBox" /> class in the default style.
@@ -33,6 +68,7 @@ public class ExListBox : ListBox
         _disabledBackColor = SystemColors.Control;
         _disabledForeColor = SystemColors.GrayText;
         _selectedRowBackColor = SystemColors.Highlight;
+        _selectedRowForeColor = SystemColors.HighlightText;
         Invalidate();
     }
 
@@ -60,10 +96,31 @@ public class ExListBox : ListBox
             if (_defaultStyle == value)
                 return;
             _defaultStyle = value;
-            DrawMode = !_defaultStyle ? DrawMode.OwnerDrawFixed : DrawMode;
+            base.DrawMode = _defaultStyle ? _drawMode : DrawMode.OwnerDrawFixed;
             Invalidate();
         }
     }
+
+    /// <summary>
+    /// Gets or sets how the items are drawn in the default style; the custom style always draws them itself
+    /// (<see cref="DrawMode.OwnerDrawFixed" />).
+    /// </summary>
+    [DefaultValue(DrawMode.Normal)]
+    public override DrawMode DrawMode
+    {
+        get => _drawMode;
+        set
+        {
+            _drawMode = value;
+            if (DefaultStyle)
+                base.DrawMode = value;
+        }
+    }
+
+    /// <summary>
+    /// DrawMode, ktorym zoznam naozaj kresli (vlastny styl OwnerDrawFixed) - pre testy.
+    /// </summary>
+    internal DrawMode NativeDrawMode => base.DrawMode;
 
     /// <summary>
     /// Color of the selected row.
@@ -82,6 +139,26 @@ public class ExListBox : ListBox
             _selectedRowBackColor = value;
             Invalidate();
             OnSelectedRowBackColorChanged();
+        }
+    }
+
+    /// <summary>
+    /// Text color of the selected rows; with a light <see cref="SelectedRowBackColor" /> it has to be dark.
+    /// </summary>
+    [Browsable(true)]
+    [ExCategory(CategoryType.Appearance)]
+    [DefaultValue(typeof(SystemColors), "HighlightText")]
+    [ExDescription("Text color of the selected rows.")]
+    public Color SelectedRowForeColor
+    {
+        get => _selectedRowForeColor;
+        set
+        {
+            if (_selectedRowForeColor == value)
+                return;
+            _selectedRowForeColor = value;
+            Invalidate();
+            OnSelectedRowForeColorChanged();
         }
     }
 
@@ -191,6 +268,17 @@ public class ExListBox : ListBox
         SelectedRowBackColorChanged?.Invoke(this, EventArgs.Empty);
     }
 
+    /// <summary>Occurs when the <see cref="SelectedRowForeColor" /> property changes.</summary>
+    [ExCategory("Changed Property")]
+    [ExDescription("Occurs when the SelectedRowForeColor property changes.", true)]
+    public event EventHandler? SelectedRowForeColorChanged;
+
+    /// <summary>Raises the <see cref="SelectedRowForeColorChanged" /> event.</summary>
+    protected virtual void OnSelectedRowForeColorChanged()
+    {
+        SelectedRowForeColorChanged?.Invoke(this, EventArgs.Empty);
+    }
+
     /// <inheritdoc />
     protected override void OnDrawItem(DrawItemEventArgs e)
     {
@@ -202,12 +290,15 @@ public class ExListBox : ListBox
 
         if (e.Index >= 0)
         {
-            using Brush bBrush = e.State.HasFlag(DrawItemState.Selected)
-                ? new SolidBrush(SelectedRowBackColor)
-                : new SolidBrush(BackColor);
+            // e.ForeColor vybraneho riadku je systemova HighlightText - na svetlom SelectedRowBackColor necitatelna;
+            // zakazany zoznam vyber neukazuje
+            var selected = Enabled && e.State.HasFlag(DrawItemState.Selected);
+            var foreColor = !Enabled ? DisabledForeColor : selected ? SelectedRowForeColor : ForeColor;
+            var backColor = !Enabled ? DisabledBackColor : selected ? SelectedRowBackColor : BackColor;
+            using var background = new SolidBrush(backColor);
 
-            e.Graphics.FillRectangle(bBrush, e.Bounds);
-            TextRenderer.DrawText(e.Graphics, GetItemText(Items[e.Index]), e.Font, e.Bounds.Location, e.ForeColor);
+            e.Graphics.FillRectangle(background, e.Bounds);
+            TextRenderer.DrawText(e.Graphics, GetItemText(Items[e.Index]), e.Font, e.Bounds.Location, foreColor);
         }
 
         e.DrawFocusRectangle();
@@ -219,28 +310,53 @@ public class ExListBox : ListBox
     protected override void WndProc(ref Message m)
     {
         base.WndProc(ref m);
-        if (!DefaultStyle && m.GetMsg() == Win32.WM.NCPAINT)
-        {
-            DrawBorder(new PaintEventArgs(Graphics.FromHwnd(Handle), ClientRectangle));
-        }
+        // zoznam bez okraja nema neklientsku oblast - ramik by prekryl okraj obsahu
+        if (!DefaultStyle && BorderStyle != BorderStyle.None && m.GetMsg() == Win32.WM.NCPAINT)
+            DrawBorder();
+        else if (!DefaultStyle && !Enabled && m.GetMsg() == Win32.WM.PAINT)
+            FillDisabledBackground();
     }
 
-    private void DrawBorder(PaintEventArgs e)
+    /// <inheritdoc />
+    protected override void OnEnabledChanged(EventArgs e)
     {
-        if (DefaultStyle)
-            return;
+        base.OnEnabledChanged(e);
+        Invalidate();
+    }
 
-        //border
+    // zoznam kresli plochu bez poloziek farbou BackColor - zakazany ju vo vlastnom style prekryje DisabledBackColor
+    private void FillDisabledBackground()
+    {
+        var client = ClientRectangle;
+        using var empty = new Region(client);
+        for (var i = Math.Max(TopIndex, 0); i < Items.Count; i++)
+        {
+            var item = GetItemRectangle(i);
+            if (item.IntersectsWith(client))
+                empty.Exclude(item);
+            else if (!MultiColumn && item.Top >= client.Bottom)
+                break;
+        }
+
+        using var graphics = Graphics.FromHwnd(Handle);
+        using var brush = new SolidBrush(DisabledBackColor);
+        graphics.FillRegion(brush, empty);
+    }
+
+    // ramik kresleny cez GDI do okna prvku; kazdy vytvoreny region a stetec sa uvolni (WM_NCPAINT chodi casto)
+    private void DrawBorder()
+    {
         var hdc = Win32.GetWindowDC(Handle);
         var rgn = Win32.CreateRectRgn(0, 0, Width, Height);
+        var inner = Win32.CreateRectRgn(BorderThickness, BorderThickness, Width - BorderThickness, Height - BorderThickness);
         var border = !Enabled ? DisabledBorderColor : BorderColor;
         var brush = Win32.CreateSolidBrush(Win32.RGBtoInt(border));
 
-        Win32.CombineRgn(rgn, rgn, Win32.CreateRectRgn(BorderThickness, BorderThickness, Width - BorderThickness, Height - BorderThickness), RGN_DIFF);
-
+        Win32.CombineRgn(rgn, rgn, inner, RGN_DIFF);
         Win32.FillRgn(hdc, rgn, brush);
 
         Win32.ReleaseDC(Handle, hdc);
+        Win32.DeleteObject(inner);
         Win32.DeleteObject(rgn);
         Win32.DeleteObject(brush);
     }

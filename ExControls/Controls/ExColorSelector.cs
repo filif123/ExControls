@@ -14,7 +14,7 @@ namespace ExControls;
 #else
 [ToolboxBitmap(typeof(ToolboxIcons), "Toolbox.ExColorSelector.ico")]
 #endif
-public partial class ExColorSelector : UserControl
+public partial class ExColorSelector : UserControl, IThemeable
 {
     private Color _selectedColor;
     private Color _borderColor;
@@ -25,6 +25,22 @@ public partial class ExColorSelector : UserControl
     [ExCategory("Changed Property")]
     [ExDescription("Occurs when the SelectedColor property changes.")]
     public event EventHandler? SelectedColorChanged;
+
+    /// <summary>
+    /// Sets the panel colors by the theme (also in the system style) and in the custom style the border to
+    /// <see cref="ExTheme.BorderColor" />.
+    /// </summary>
+    /// <param name="theme">theme to apply</param>
+    public void ApplyTheme(ExTheme theme)
+    {
+        ArgumentNullException.ThrowIfNull(theme);
+
+        ExThemer.KeepDefaults(this, theme, nameof(BorderColor));
+        BackColor = theme.PanelBackColor;
+        ForeColor = theme.PanelForeColor;
+        if (!theme.UseSystemStyle)
+            BorderColor = theme.BorderColor;
+    }
 
     /// <summary>
     /// Initializes a new instance of the <see cref="ExColorSelector" /> class.

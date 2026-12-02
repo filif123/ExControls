@@ -14,9 +14,29 @@ namespace ExControls;
 #endif
 [DefaultProperty(nameof(Nodes))]
 [DefaultEvent(nameof(AfterSelect))]
-public class ExTreeView : TreeView
+public class ExTreeView : TreeView, IThemeable
 {
     private readonly ExTreeNodeCollection _nodes;
+
+    /// <summary>
+    /// Sets the colors of the tree by the theme (box colors, also in the system style) and its scroll bars. In the custom style a
+    /// tree with a border gets a 1 px border in <see cref="ExTheme.BorderColor" />; a tree without a border stays without one.
+    /// Dark scroll bars switch also the expand buttons to the dark Explorer theme.
+    /// </summary>
+    /// <param name="theme">theme to apply</param>
+    public void ApplyTheme(ExTheme theme)
+    {
+        ArgumentNullException.ThrowIfNull(theme);
+
+        ExThemer.KeepDefaults(this, theme, nameof(BorderStyle));
+        BackColor = theme.BoxBackColor;
+        ForeColor = theme.BoxForeColor;
+        if (!theme.UseSystemStyle && BorderStyle != BorderStyle.None)
+            BorderStyle = BorderStyle.FixedSingle;
+
+        this.SetBorderColor(!theme.UseSystemStyle && BorderStyle != BorderStyle.None ? theme.BorderColor : null);
+        this.SetDarkScrollBars(theme.DarkScrollBars);
+    }
 
     /// <summary>
     /// Initializes a new instance of the <see cref="ExTreeView" /> class.

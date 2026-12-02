@@ -1,4 +1,4 @@
-using ExControls.Controls;
+﻿using ExControls.Controls;
 // ReSharper disable UnusedMember.Global
 // ReSharper disable ClassWithVirtualMembersNeverInherited.Global
 // ReSharper disable MemberCanBePrivate.Global
@@ -14,7 +14,7 @@ namespace ExControls;
 #else
 [ToolboxBitmap(typeof(ToolboxIcons), "Toolbox.ExRichTextBox.ico")]
 #endif
-public class ExRichTextBox : RichTextBox, IExControl
+public class ExRichTextBox : RichTextBox, IExControl, IThemeable
 {
     private Color _borderColor;
     private BorderStyle _borderStyle;
@@ -27,6 +27,31 @@ public class ExRichTextBox : RichTextBox, IExControl
 
     private bool _hover;
     private bool _selected;
+
+    /// <summary>
+    /// Switches the box to the custom style and sets its colors by the theme. A box designed in the custom style keeps it also
+    /// in the system style, a box without a border in the design stays in the default style (with the theme colors), so that
+    /// it doesn't get a border.
+    /// </summary>
+    /// <param name="theme">theme to apply</param>
+    public void ApplyTheme(ExTheme theme)
+    {
+        ArgumentNullException.ThrowIfNull(theme);
+
+        ExThemer.KeepDefaults(this, theme, nameof(DefaultStyle), nameof(BackColor), nameof(ForeColor), nameof(BorderColor),
+            nameof(HighlightColor), nameof(DisabledBorderColor), nameof(DisabledBackColor));
+        DefaultStyle = DefaultStyle && (theme.UseSystemStyle || BorderStyle == BorderStyle.None);
+        this.SetDarkScrollBars(theme.DarkScrollBars);
+        if (theme.UseSystemStyle)
+            return;
+
+        BackColor = theme.BoxBackColor;
+        ForeColor = theme.BoxForeColor;
+        BorderColor = theme.BorderColor;
+        HighlightColor = theme.HighlightBackColor;
+        DisabledBorderColor = theme.ButtonBackColor;
+        DisabledBackColor = theme.PanelBackColor;
+    }
 
     /// <summary>
     /// Initializes a new instance of the <see cref="ExRichTextBox" /> class.
@@ -208,7 +233,9 @@ public class ExRichTextBox : RichTextBox, IExControl
 
         if (!DefaultStyle && m.Msg == Win32.WM.PAINT.ToInt())
         {
-            using var args = new PaintEventArgs(Graphics.FromHwnd(Handle), ClientRectangle);
+            // Graphics z FromHwnd patri tomuto kodu (PaintEventArgs ho nevlastni) - uvolni ho using
+            using var graphics = Graphics.FromHwnd(Handle);
+            using var args = new PaintEventArgs(graphics, ClientRectangle);
             OnPaint(args);
             if (!DefaultStyle)
                 m.Result = IntPtr.Zero;
@@ -224,7 +251,8 @@ public class ExRichTextBox : RichTextBox, IExControl
 
         if (!Enabled)
         {
-            e.Graphics.FillRectangle(new SolidBrush(DisabledBackColor), ClientRectangle);
+            using var background = new SolidBrush(DisabledBackColor);
+            e.Graphics.FillRectangle(background, ClientRectangle);
             TextRenderer.DrawText(e.Graphics, Text, Font, ClientRectangle, DisabledForeColor, DisabledBackColor, TextFormatFlags.TextBoxControl);
         }
 
@@ -233,7 +261,8 @@ public class ExRichTextBox : RichTextBox, IExControl
         rec.Height -= 1;
         rec.Width -= 1;
 
-        e.Graphics.DrawRectangle(new Pen(border, BorderThickness), rec);
+        using var pen = new Pen(border, BorderThickness);
+        e.Graphics.DrawRectangle(pen, rec);
     }
 
     /// <inheritdoc />

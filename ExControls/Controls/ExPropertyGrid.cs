@@ -17,7 +17,7 @@ namespace ExControls;
 #else
 [ToolboxBitmap(typeof(ToolboxIcons), "Toolbox.ExPropertyGrid.ico")]
 #endif
-public class ExPropertyGrid : PropertyGrid, ISearchable
+public class ExPropertyGrid : PropertyGrid, ISearchable, IThemeable
 {
     private readonly ToolStrip? _innerToolStrip;
 
@@ -33,6 +33,65 @@ public class ExPropertyGrid : PropertyGrid, ISearchable
 
     //Contain a reference to the wrapper that contains the object to be displayed into the PropertyGrid.
     private ObjectWrapper? _wrapper;
+
+    /// <summary>
+    /// Sets the colors of the grid, its help, commands and scroll bars by the theme. The tool strip gets the theme from the
+    /// handler the application registered for <see cref="ToolStrip" /> (<see cref="ExThemer.Register{T}" />); without it the
+    /// custom style colors it by the theme.
+    /// </summary>
+    /// <param name="theme">theme to apply</param>
+    public void ApplyTheme(ExTheme theme)
+    {
+        ArgumentNullException.ThrowIfNull(theme);
+
+        ExThemer.KeepDefaults(this, theme, nameof(BackColor), nameof(ForeColor), nameof(ViewBackColor), nameof(ViewForeColor),
+            nameof(HelpBorderColor), nameof(HelpBackColor), nameof(HelpForeColor), nameof(LineColor), nameof(CategoryForeColor),
+            nameof(CategorySplitterColor), nameof(ViewBorderColor), nameof(CommandsBorderColor), nameof(CommandsForeColor),
+            nameof(CommandsBackColor), nameof(SelectedItemWithFocusBackColor), nameof(SelectedItemWithFocusForeColor));
+        // farby prikazov dostane aj ich popis, obnova farieb mriezky ho vynecha (CommandsPane, v .NET Framework HotCommands)
+        foreach (var command in Controls.Cast<Control>().Where(c => c.GetType().Name.Contains("Command", StringComparison.Ordinal))
+                     .SelectMany(c => c.Controls.Cast<Control>()))
+            ExThemer.KeepDefaults(command, theme, nameof(BackColor), nameof(ForeColor));
+
+        if (!theme.UseSystemStyle)
+        {
+            BackColor = theme.PanelBackColor;
+            ForeColor = theme.PanelForeColor;
+            ViewBackColor = theme.BoxBackColor;
+            ViewForeColor = theme.BoxForeColor;
+            HelpBorderColor = theme.BorderColor;
+            HelpBackColor = theme.PanelBackColor;
+            HelpForeColor = theme.PanelForeColor;
+            LineColor = theme.ButtonBackColor;
+            CategoryForeColor = theme.BoxForeColor;
+            CategorySplitterColor = theme.ButtonBackColor;
+            ViewBorderColor = theme.BorderColor;
+            CommandsBorderColor = theme.PanelBackColor;
+            CommandsForeColor = theme.PanelForeColor;
+            CommandsBackColor = theme.PanelBackColor;
+            SelectedItemWithFocusBackColor = theme.HighlightBackColor;
+            SelectedItemWithFocusForeColor = theme.HighlightForeColor;
+        }
+
+        foreach (var scrollBar in Descendants(this).OfType<ScrollBar>())
+            scrollBar.SetDarkScrollBars(theme.DarkScrollBars);
+        if (_innerToolStrip is not null)
+            ApplyToolStripTheme(_innerToolStrip, theme);
+    }
+
+    private static void ApplyToolStripTheme(ToolStrip strip, ExTheme theme)
+    {
+        ExThemer.KeepDefaults(strip, theme, nameof(BackColor), nameof(ForeColor), nameof(ToolStrip.Renderer));
+        if (ExThemer.ApplyHandler(strip, theme) || theme.UseSystemStyle)
+            return;
+
+        strip.BackColor = theme.PanelBackColor;
+        strip.ForeColor = theme.PanelForeColor;
+        strip.Renderer = new ToolStripProfessionalRenderer(new ThemeToolStripColors(theme)) { RoundedEdges = false };
+    }
+
+    private static IEnumerable<Control> Descendants(Control control) =>
+        control.Controls.Cast<Control>().SelectMany(child => new[] { child }.Concat(Descendants(child)));
 
     /// <summary>
     /// Initializes a new instance of the <see cref="ExPropertyGrid" /> class.

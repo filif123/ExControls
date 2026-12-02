@@ -11,7 +11,7 @@ namespace ExControls;
 #else
 [ToolboxBitmap(typeof(ToolboxIcons), "Toolbox.ExLabel.ico")]
 #endif
-public class ExLabel : Label
+public class ExLabel : Label, IThemeable
 {
     private const ContentAlignment AnyBottom = ContentAlignment.BottomLeft | ContentAlignment.BottomCenter | ContentAlignment.BottomRight;
     private const ContentAlignment AnyMiddle = ContentAlignment.MiddleLeft | ContentAlignment.MiddleCenter | ContentAlignment.MiddleRight;
@@ -19,6 +19,22 @@ public class ExLabel : Label
     private const ContentAlignment AnyCenter = ContentAlignment.TopCenter | ContentAlignment.MiddleCenter | ContentAlignment.BottomCenter;
 
     private Color _disabledForeColor;
+
+    /// <summary>
+    /// Sets the text color by the theme (<see cref="ExTheme.LabelForeColor" />, also in the system style) and in the custom style
+    /// <see cref="DisabledForeColor" /> faded from it towards the panel background.
+    /// </summary>
+    /// <param name="theme">theme to apply</param>
+    public void ApplyTheme(ExTheme theme)
+    {
+        ArgumentNullException.ThrowIfNull(theme);
+
+        ExThemer.KeepDefaults(this, theme, nameof(DisabledForeColor));
+        // farba popisov zo schemy plati aj pri systemovom vzhlade prvkov (ako obsluha Label v programoch)
+        ForeColor = theme.LabelForeColor;
+        if (!theme.UseSystemStyle)
+            DisabledForeColor = ExThemer.DisabledTextColor(theme.LabelForeColor, theme.PanelBackColor);
+    }
 
     /// <summary>
     /// Initializes a new instance of the <see cref="ExLabel" /> class.

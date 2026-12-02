@@ -23,6 +23,9 @@ public class ThemeSwitchTests
 
     private static readonly ExTheme Light = new() { UseSystemStyle = true };
 
+    // RichTextBox zapise zmenu farby textu do RTF a do svojej historie spat - vedlajsi ucinok prvku, nie temy
+    private static readonly HashSet<string> SideEffects = new(StringComparer.Ordinal) { "Rtf", "Modified", "CanUndo", "UndoActionName" };
+
     public static IEnumerable<object[]> ThemeableTypes => LoadableTypes()
         .Where(t => typeof(IThemeable).IsAssignableFrom(t) && t is { IsClass: true, IsAbstract: false, IsPublic: true }
                     && t.GetConstructor(Type.EmptyTypes) is not null)
@@ -55,6 +58,7 @@ public class ThemeSwitchTests
             var noise = Dump(other);
             var actual = Dump(switched);
             var differences = expected.Keys
+                .Where(key => !SideEffects.Contains(key.Substring(key.LastIndexOf('.') + 1)))
                 .Where(key => expected[key] == Value(noise, key) && expected[key] != Value(actual, key))
                 .Select(key => $"{key}: {expected[key]} -> {Value(actual, key)}")
                 .ToList();

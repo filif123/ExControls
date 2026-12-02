@@ -114,6 +114,20 @@ public static class ExThemer
         }
     }
 
+    /// <summary>
+    /// Text color of a disabled control in the custom style: the text color faded towards the background, as the text of a
+    /// disabled <see cref="ExButton" />.
+    /// </summary>
+    /// <param name="fore">text color of the enabled control</param>
+    /// <param name="back">background of the control</param>
+    internal static Color DisabledTextColor(Color fore, Color back)
+    {
+        // krytie textu 110/255 - na tmavom pozadi ostane citatelny, system by ho nakreslil takmer ciernou
+        const int alpha = 110;
+        static int Fade(int foreValue, int backValue) => backValue + (foreValue - backValue) * alpha / 255;
+        return Color.FromArgb(Fade(fore.R, back.R), Fade(fore.G, back.G), Fade(fore.B, back.B));
+    }
+
     private static bool HasReset(object target, PropertyDescriptor property) =>
         property.Attributes[typeof(DefaultValueAttribute)] is not null
         || target.GetType().GetMethod("Reset" + property.Name, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic,
