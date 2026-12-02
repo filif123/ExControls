@@ -1,0 +1,31 @@
+/* prepinac verzii vedla nazvu v navigacii (main.js) */
+.version-picker {
+  width: auto;
+  margin-right: 1rem;
+}
+
+.version-banner {
+  margin-bottom: 1.5rem;
+}
+
+/* zbalene zdedene cleny (main.js) */
+details.inherited-members {
+  margin-bottom: 1rem;
+}
+
+details.inherited-members > summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* snimky prvkov v systemovom, svetlom a tmavom vzhlade (generuje ich ExControls.DocScreenshots) - ramik ich oddeli
+   od pozadia stranky v rovnakej farbe */
+article img[src*="images/controls/"] {
+  max-width: 100%;
+  border: 1px solid var(--bs-border-color);
+}
+
+/* nazvy prvkov v prvom stlpci tabuliek sa nelamu (ExDropDown/Button) */
+article table td:first-child > a {
+  white-space: nowrap;
+}

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>ExOptionsView | ExControls </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="ExOptionsView | ExControls ">
+      
+      
+      <link rel="icon" href="../images/logo.svg">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/filif123/ExControls/blob/v2.2.0/docs/controls/options-view.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="ExControls">
+            ExControls
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="exoptionsview">ExOptionsView</h1>
+
+<p><code>ExOptionsView</code> is a settings window like the options of Visual Studio: a searchable tree of pages on the left and the
+selected page on the right, with the path of the page in a header.</p>
+<div class="tabGroup" id="tabgroup_1">
+<ul role="tablist">
+<li role="presentation">
+<a href="#tabpanel_1_system" role="tab" aria-controls="tabpanel_1_system" data-tab="system" tabindex="0" aria-selected="true">System</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_1_light" role="tab" aria-controls="tabpanel_1_light" data-tab="light" tabindex="-1">Light</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_1_dark" role="tab" aria-controls="tabpanel_1_dark" data-tab="dark" tabindex="-1">Dark</a>
+</li>
+</ul>
+<section id="tabpanel_1_system" role="tabpanel" data-tab="system">
+
+<p><img src="../images/controls/options-view-system.png" alt="ExOptionsView in the system style"></p>
+</section>
+<section id="tabpanel_1_light" role="tabpanel" data-tab="light" aria-hidden="true" hidden="hidden">
+
+<p><img src="../images/controls/options-view-light.png" alt="ExOptionsView in a light theme"></p>
+</section>
+<section id="tabpanel_1_dark" role="tabpanel" data-tab="dark" aria-hidden="true" hidden="hidden">
+
+<p><img src="../images/controls/options-view-dark.png" alt="ExOptionsView in a dark theme"></p>
+</section>
+</div>
+<h2 id="pages">Pages</h2>
+<p>Every page is an <code>ExOptionsPanel</code> in the <code>Panels</code> collection of the view. Its <code>NodeText</code> is the text of its node in the
+tree, <code>ParentNode</code> makes it a child of another page. The designer edits the pages with a collection editor
+(see <a href="../articles/designer.html">Visual Studio designer</a>); in code the view is initialized like this:</p>
+<pre><code class="lang-csharp">var view = new ExOptionsView { Dock = DockStyle.Fill };
+((ISupportInitialize)view).BeginInit();
+
+var environment = AddPage(view, &quot;Environment&quot;, parent: null);
+environment.GenerateLinksToChildren = true;   // the page lists links to its child pages
+var general = AddPage(view, &quot;General&quot;, environment);
+general.Controls.Add(restoreDocumentsCheckBox);
+
+form.Controls.Add(view);
+((ISupportInitialize)view).EndInit();
+view.SelectedPanel = general;
+
+static ExOptionsPanel AddPage(ExOptionsView view, string text, ExOptionsPanel? parent)
+{
+    var panel = new ExOptionsPanel(view);
+    view.Panels.Add(panel);
+    panel.Node = new OptionsNode { Text = text };
+    panel.NodeText = text;
+    panel.ParentNode = parent?.Node;
+    return panel;
+}
+</code></pre>
+<p><code>SelectedPanel</code> shows a page and raises <code>SelectedPanelChanged</code>, <code>ShowPanel(name)</code> selects a page by its <code>Name</code>.</p>
+<h2 id="search">Search</h2>
+<p>The search box above the tree hides the pages that don't contain the text: a page matches when its node text or the
+text of any control in it contains the search text. Controls that implement <code>ISearchable</code>, such as
+<a href="property-grid.html">ExPropertyGrid</a>, search in their own content. The first matching page is selected.</p>
+<p>Labels, check boxes and radio buttons that match get a background in <code>SearchHighlightColor</code>. Empty means light yellow on
+a light page and dark amber on a dark one. <code>ExOptionsPanel.HighlightMatches(text, color)</code> does the same for a single
+page.</p>
+<h2 id="layout-and-colors">Layout and colors</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TreeWidth</code></td>
+<td>Width of the tree with the search box.</td>
+</tr>
+<tr>
+<td><code>SearchBoxVisible</code></td>
+<td>Shows the search box.</td>
+</tr>
+<tr>
+<td><code>HeaderNodeNameVisible</code>, <code>HeaderNodeNameFont</code></td>
+<td>The header with the path of the selected page.</td>
+</tr>
+<tr>
+<td><code>HeaderNodeNameForeColor</code>, <code>HeaderNodeNameBackColor</code></td>
+<td>Colors of the header.</td>
+</tr>
+<tr>
+<td><code>LinkToChildrenForeColor</code></td>
+<td>Color of the links to child pages.</td>
+</tr>
+<tr>
+<td><code>TreeView</code>, <code>SearchBox</code>, <code>ToolStripMenu</code>, <code>PanelContainer</code></td>
+<td>The parts of the view, for example <code>TreeView.Style</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="theme">Theme</h2>
+<p>The view applies the theme to all pages, the tree, the search box and the tool strip. The header takes <code>LabelForeColor</code>
+on <code>PanelBackColor</code>, the links to child pages <code>HighlightBackColor</code>.</p>
+<h2 id="api">API</h2>
+<ul>
+<li><a class="xref" href="../api/ExControls.ExOptionsView.html">ExOptionsView</a>, <a class="xref" href="../api/ExControls.ExOptionsPanel.html">ExOptionsPanel</a>, <a class="xref" href="../api/ExControls.OptionsNode.html">OptionsNode</a></li>
+<li><a class="xref" href="../api/ExControls.ISearchable.html">ISearchable</a></li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          ExControls &middot; MIT License
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

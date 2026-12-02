@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class ShellIcon | ExControls </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class ShellIcon | ExControls ">
+      
+      <meta name="description" content="Represents a Windows icon, which is a small bitmap image that is used to represent an object. Icons can be thought of as transparent bitmaps, although their size is determined by the system.">
+      <link rel="icon" href="../images/logo.svg">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/filif123/ExControls/new/v2.2.0/apiSpec/new?filename=ExControls_ShellIcon.md&amp;value=---%0Auid%3A%20ExControls.ShellIcon%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="ExControls">
+            ExControls
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="ExControls.ShellIcon">
+
+
+
+  <h1 id="ExControls_ShellIcon" data-uid="ExControls.ShellIcon" class="text-break">
+Class ShellIcon  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v2.2.0/ExControls/Tools/ShellIcon.cs/#L13"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="ExControls.html">ExControls</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>ExControls.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Represents a Windows icon, which is a small bitmap image that is used to represent an object.
+Icons can be thought of as transparent bitmaps, although their size is determined by the system.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class ShellIcon : IDisposable</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">ShellIcon</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="ExControls_ShellIcon__ctor_" data-uid="ExControls.ShellIcon.#ctor*"></a>
+
+  <h3 id="ExControls_ShellIcon__ctor_ExControls_ShellIconType_ExControls_ShellIconSize_System_Boolean_System_Boolean_System_Boolean_" data-uid="ExControls.ShellIcon.#ctor(ExControls.ShellIconType,ExControls.ShellIconSize,System.Boolean,System.Boolean,System.Boolean)">
+  ShellIcon(ShellIconType, ShellIconSize, bool, bool, bool)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v2.2.0/ExControls/Tools/ShellIcon.cs/#L23"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Initializes a new instance of the <a class="xref" href="ExControls.ShellIcon.html">ShellIcon</a> class and loads the system stock icon of the specified type and size.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ShellIcon(ShellIconType type, ShellIconSize size = ShellIconSize.Normal, bool selected = false, bool linkOverlay = false, bool useShellIconSize = false)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>type</code> <a class="xref" href="ExControls.ShellIconType.html">ShellIconType</a></dt>
+    <dd><p>Type of the <a class="xref" href="ExControls.ShellIcon.html">ShellIcon</a>.</p>
+</dd>
+    <dt><code>size</code> <a class="xref" href="ExControls.ShellIconSize.html">ShellIconSize</a></dt>
+    <dd><p>Size of the <a class="xref" href="ExControls.ShellIcon.html">ShellIcon</a>.</p>
+</dd>
+    <dt><code>selected</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>Selected style of the icon.</p>
+</dd>
+    <dt><code>linkOverlay</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>Link overlay of the icon.</p>
+</dd>
+    <dt><code>useShellIconSize</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>Use shell size of the icon instead of the system size metrics.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="ExControls_ShellIcon_Disposed_" data-uid="ExControls.ShellIcon.Disposed*"></a>
+
+  <h3 id="ExControls_ShellIcon_Disposed" data-uid="ExControls.ShellIcon.Disposed">
+  Disposed
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v2.2.0/ExControls/Tools/ShellIcon.cs/#L51"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether this instance was disposed.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Disposed { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ShellIcon_Handle_" data-uid="ExControls.ShellIcon.Handle*"></a>
+
+  <h3 id="ExControls_ShellIcon_Handle" data-uid="ExControls.ShellIcon.Handle">
+  Handle
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v2.2.0/ExControls/Tools/ShellIcon.cs/#L46"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets a Handle of the <a class="xref" href="ExControls.ShellIcon.html">ShellIcon</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public nint Handle { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.intptr">nint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ShellIcon_Index_" data-uid="ExControls.ShellIcon.Index*"></a>
+
+  <h3 id="ExControls_ShellIcon_Index" data-uid="ExControls.ShellIcon.Index">
+  Index
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v2.2.0/ExControls/Tools/ShellIcon.cs/#L56"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets an index of this icon in system's internal ImageList.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Index { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ShellIcon_LinkOverlay_" data-uid="ExControls.ShellIcon.LinkOverlay*"></a>
+
+  <h3 id="ExControls_ShellIcon_LinkOverlay" data-uid="ExControls.ShellIcon.LinkOverlay">
+  LinkOverlay
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v2.2.0/ExControls/Tools/ShellIcon.cs/#L77"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Modifies the <a class="xref" href="ExControls.ShellIcon.html">ShellIcon</a> value by causing the function to add the link overlay to the file's icon.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool LinkOverlay { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ShellIcon_Selected_" data-uid="ExControls.ShellIcon.Selected*"></a>
+
+  <h3 id="ExControls_ShellIcon_Selected" data-uid="ExControls.ShellIcon.Selected">
+  Selected
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v2.2.0/ExControls/Tools/ShellIcon.cs/#L72"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Modifies the <a class="xref" href="ExControls.ShellIcon.html">ShellIcon</a> by causing the function to blend the icon with the system highlight color.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Selected { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ShellIcon_Size_" data-uid="ExControls.ShellIcon.Size*"></a>
+
+  <h3 id="ExControls_ShellIcon_Size" data-uid="ExControls.ShellIcon.Size">
+  Size
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v2.2.0/ExControls/Tools/ShellIcon.cs/#L61"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Size of the <a class="xref" href="ExControls.ShellIcon.html">ShellIcon</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ShellIconSize Size { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="ExControls.ShellIconSize.html">ShellIconSize</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ShellIcon_Type_" data-uid="ExControls.ShellIcon.Type*"></a>
+
+  <h3 id="ExControls_ShellIcon_Type" data-uid="ExControls.ShellIcon.Type">
+  Type
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v2.2.0/ExControls/Tools/ShellIcon.cs/#L41"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the type of <a class="xref" href="ExControls.ShellIcon.html">ShellIcon</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ShellIconType Type { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="ExControls.ShellIconType.html">ShellIconType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ShellIcon_UseShellIconSize_" data-uid="ExControls.ShellIcon.UseShellIconSize*"></a>
+
+  <h3 id="ExControls_ShellIcon_UseShellIconSize" data-uid="ExControls.ShellIcon.UseShellIconSize">
+  UseShellIconSize
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v2.2.0/ExControls/Tools/ShellIcon.cs/#L67"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Modifies the <a class="xref" href="ExControls.ShellIcon.html#ExControls_ShellIcon_Size">Size</a> of <a class="xref" href="ExControls.ShellIcon.html">ShellIcon</a> by causing the function to retrieve the
+Shell-sized icons rather than the sizes specified by the system metrics.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool UseShellIconSize { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="ExControls_ShellIcon_Dispose_" data-uid="ExControls.ShellIcon.Dispose*"></a>
+
+  <h3 id="ExControls_ShellIcon_Dispose" data-uid="ExControls.ShellIcon.Dispose">
+  Dispose()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v2.2.0/ExControls/Tools/ShellIcon.cs/#L80"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Dispose()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ExControls_ShellIcon_Finalize_" data-uid="ExControls.ShellIcon.Finalize*"></a>
+
+  <h3 id="ExControls_ShellIcon_Finalize" data-uid="ExControls.ShellIcon.Finalize">
+  ~ShellIcon()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v2.2.0/ExControls/Tools/ShellIcon.cs/#L154"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected ~ShellIcon()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ExControls_ShellIcon_ToBitmap_" data-uid="ExControls.ShellIcon.ToBitmap*"></a>
+
+  <h3 id="ExControls_ShellIcon_ToBitmap" data-uid="ExControls.ShellIcon.ToBitmap">
+  ToBitmap()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v2.2.0/ExControls/Tools/ShellIcon.cs/#L108"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Converts <a class="xref" href="ExControls.ShellIcon.html">ShellIcon</a> to <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.drawing.bitmap">Bitmap</a> image.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Bitmap ToBitmap()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.drawing.bitmap">Bitmap</a></dt>
+    <dd><p>a new bitmap with the icon</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="operators">Operators
+</h2>
+
+
+  <a id="ExControls_ShellIcon_op_Implicit_" data-uid="ExControls.ShellIcon.op_Implicit*"></a>
+
+  <h3 id="ExControls_ShellIcon_op_Implicit_ExControls_ShellIcon__System_Drawing_Icon" data-uid="ExControls.ShellIcon.op_Implicit(ExControls.ShellIcon)~System.Drawing.Icon">
+  implicit operator Icon(ShellIcon)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v2.2.0/ExControls/Tools/ShellIcon.cs/#L102"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Converts <a class="xref" href="ExControls.ShellIcon.html">ShellIcon</a> to <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.drawing.icon">Icon</a> that uses the same handle (it stays valid only
+until the <a class="xref" href="ExControls.ShellIcon.html">ShellIcon</a> is disposed).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static implicit operator Icon(ShellIcon icon)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>icon</code> <a class="xref" href="ExControls.ShellIcon.html">ShellIcon</a></dt>
+    <dd><p>the shell icon</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.drawing.icon">Icon</a></dt>
+    <dd><p>icon with the handle of <code class="paramref">icon</code></p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          ExControls &middot; MIT License
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

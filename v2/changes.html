@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Changes | ExControls </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Changes | ExControls ">
+      
+      
+      <link rel="icon" href="images/logo.svg">
+      <link rel="stylesheet" href="public/docfx.min.css">
+      <link rel="stylesheet" href="public/main.css">
+      <meta name="docfx:navrel" content="toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/filif123/ExControls/blob/v2.2.0/docs/changes.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="index.html">
+            <img id="logo" class="svg" src="images/logo.svg" alt="ExControls">
+            ExControls
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="changes">Changes</h1>
+
+<p>What changed in each version of ExControls 2 and how to migrate. The package versions are on
+<a href="https://www.nuget.org/packages/ExControls">nuget.org</a>, the documentation of an older major version is in the version
+picker at the top of the page.</p>
+<h2 id="22">2.2</h2>
+<ul>
+<li><code>ExLabel</code>, <code>ExListBox</code>, <code>ExRichTextBox</code>, <code>ExTreeView</code>, <code>ExPropertyGrid</code> and <code>ExColorSelector</code> implement <code>IThemeable</code>,
+so all Ex* controls style themselves. Handlers that an application registered for <code>Label</code>, <code>ListBox</code>, <code>RichTextBox</code>,
+<code>TreeView</code>, <code>PropertyGrid</code> or <code>UserControl</code> no longer apply to them; their <code>ApplyTheme</code> does what such handlers usually
+did (box and label colors also in the system style, a 1 px border in the theme color, dark scroll bars). The tool strip
+of <code>ExPropertyGrid</code> still uses the application's handler for <code>ToolStrip</code>.</li>
+<li><code>ExListBox.SelectedRowForeColor</code> sets the text color of the selected rows in the custom style; the system highlight
+text color was unreadable on a light <code>SelectedRowBackColor</code>. A disabled list in the custom style uses
+<code>DisabledBackColor</code> and <code>DisabledForeColor</code>, which had no effect before.</li>
+<li><code>ExListBox</code> switched back from the custom style draws its items again (it stayed owner-drawn with nothing drawing the
+items) and a list without a border no longer gets one in the custom style.</li>
+<li><code>UndoRedoActionChooser</code> can be used: <code>SetCommands</code> fills it with the history of <code>UndoRedoManager</code>, a click chooses the
+actions up to the one under the cursor and raises <code>CommandChosen</code>, <code>CountText</code> sets the text with the number of
+selected actions (the Slovak placeholder text is gone) and the control implements <code>IThemeable</code>.
+<code>ToolStripUndoRedoActionChooser</code> opens in the size of the list instead of an empty 2 px drop-down, selects the newest
+action when it opens, closes after a choice and applies a theme to the list. See <a href="articles/undo-redo.html">Undo and redo</a>.</li>
+<li><code>UndoRedoManager.Undo(IUndoRedoCommand)</code> and <code>Redo(IUndoRedoCommand)</code> include the given command. They stopped right
+before it, so choosing the newest action did nothing.</li>
+<li><code>DataGridViewExCheckBoxColumn</code> applies <code>DefaultStyle</code> and its colors also to the cells of the first row.</li>
+<li><code>ExListBox</code> no longer leaks a GDI region on every repaint of its border, <code>ExRichTextBox</code> no longer leaks a device
+context on every repaint in the custom style, <code>ExLineSeparator</code> no longer disposes the <code>Graphics</code> of its paint event.</li>
+</ul>
+<h2 id="21">2.1</h2>
+<ul>
+<li><code>ExDockManager</code> and <code>ExDockPanel</code>: dockable tool panels with docking guides, auto-hide, floating windows and a saved
+layout, see <a href="articles/dock-manager.html">Dock manager</a>.</li>
+<li><code>ExThemer.KeepDefaults</code> keeps the properties a theme changes and restores them for the system style, so Ex* controls
+switched back from the custom style look like controls that never had it.</li>
+<li><code>ExTools.SetBorderColor</code> draws a 1 px border in the theme color on list boxes, checked list boxes and tree views (also
+in <code>DrawToBitmap</code>).</li>
+<li><code>ExButton.DisabledForeColor</code> sets the text color of a disabled button in the custom style.</li>
+<li><code>ExOptionsView.SearchHighlightColor</code> and <code>ExOptionsPanel.HighlightMatches</code> highlight the options matching the search.</li>
+<li><code>ExForm</code> defaults to <code>FormStyle.Auto</code> and keeps the system caption color; <code>FormStyle.Default</code> made the active caption
+black in dark mode.</li>
+<li><code>ExCheckedListBox</code> repaints only the items under the mouse instead of the whole list and raises <code>MouseMove</code> and
+<code>MouseLeave</code> in the custom style too.</li>
+</ul>
+<h2 id="20">2.0</h2>
+<h3 id="breaking-changes">Breaking changes</h3>
+<ul>
+<li><code>System.Linq.Enumerable</code> extensions were renamed to <code>ExEnumerable</code>, the <code>IsExternalInit</code> polyfill is internal.</li>
+<li>Unused theming experiments were removed (<code>ExStyle</code>, <code>ExStyleManager</code>, <code>IStylable</code>, <code>ExApplication</code>, <code>ExAppTheme</code> and
+others) together with the unfinished <code>ExFormDesigner</code>, which <code>ExTitleBar</code> replaces.</li>
+<li><code>ExTools.SetTitlebarAndBorderColor(IntPtr, ...)</code> no longer swaps the text and border colors. It used wrong DWM attribute
+numbers and the <code>Form</code> overload compensated them.</li>
+<li><code>ExForm.DarkTitleBar</code> and <code>TitleBarBackColor</code> no longer reset each other, the caption color takes precedence. Empty
+title bar colors restore the system colors also after the form is shown.</li>
+</ul>
+<h3 id="migration-from-1x">Migration from 1.x</h3>
+<ul>
+<li>Calls of the LINQ extensions in the extension method syntax don't change. Static calls through the class name use
+<code>ExEnumerable</code> (the class stays in the <code>System.Linq</code> namespace), which also ends the conflict with
+<code>System.Linq.Enumerable</code> of the framework.</li>
+<li>Replace the removed theming classes by <code>ExTheme</code> and <code>ExThemer</code>, see <a href="articles/themes.html">Themes</a>.</li>
+<li>Callers of <code>SetTitlebarAndBorderColor(IntPtr, ...)</code> that swapped the colors to compensate the bug pass them in the
+documented order now.</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          ExControls &middot; MIT License
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

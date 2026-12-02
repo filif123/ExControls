@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>ExTreeView | ExControls </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="ExTreeView | ExControls ">
+      
+      
+      <link rel="icon" href="../images/logo.svg">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/filif123/ExControls/blob/v2.2.0/docs/controls/tree-view.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="ExControls">
+            ExControls
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="extreeview">ExTreeView</h1>
+
+<p><code>ExTreeView</code> is a <code>TreeView</code> whose nodes can be hidden without removing them, with the Explorer theme of Windows in a
+light or dark variant.</p>
+<div class="tabGroup" id="tabgroup_1">
+<ul role="tablist">
+<li role="presentation">
+<a href="#tabpanel_1_system" role="tab" aria-controls="tabpanel_1_system" data-tab="system" tabindex="0" aria-selected="true">System</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_1_light" role="tab" aria-controls="tabpanel_1_light" data-tab="light" tabindex="-1">Light</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_1_dark" role="tab" aria-controls="tabpanel_1_dark" data-tab="dark" tabindex="-1">Dark</a>
+</li>
+</ul>
+<section id="tabpanel_1_system" role="tabpanel" data-tab="system">
+
+<p><img src="../images/controls/tree-view-system.png" alt="ExTreeView in the system style"></p>
+</section>
+<section id="tabpanel_1_light" role="tabpanel" data-tab="light" aria-hidden="true" hidden="hidden">
+
+<p><img src="../images/controls/tree-view-light.png" alt="ExTreeView in a light theme"></p>
+</section>
+<section id="tabpanel_1_dark" role="tabpanel" data-tab="dark" aria-hidden="true" hidden="hidden">
+
+<p><img src="../images/controls/tree-view-dark.png" alt="ExTreeView in a dark theme"></p>
+</section>
+</div>
+<h2 id="hidden-nodes">Hidden nodes</h2>
+<p><code>ExTreeView.Nodes</code> is an <code>ExTreeNodeCollection</code>: it contains all nodes, including the hidden ones, while the underlying
+<code>TreeView.Nodes</code> contains only the visible ones.</p>
+<pre><code class="lang-csharp">tree.Nodes.SetVisibility(advancedNode, false);   // the node stays in the collection
+bool visible = tree.Nodes.GetVisibility(advancedNode);
+tree.Nodes.SetVisibilityForAll(true);
+</code></pre>
+<p><code>SetVisibility</code> and <code>GetVisibility</code> also take an index or a key. <code>TreeNodeAdded</code> and <code>TreeNodeRemoved</code> report changes of
+the collection. <code>ExOptionsView</code> uses the hidden nodes to filter its pages by the search text.</p>
+<h2 id="style">Style</h2>
+<p><code>Style</code> (<code>ExTreeViewStyle</code>) chooses the look of the expand buttons and the selection:</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Look</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Default</code></td>
+<td>The default theme of the tree view.</td>
+</tr>
+<tr>
+<td><code>Light</code></td>
+<td>The Explorer theme with arrows, as in Windows Explorer.</td>
+</tr>
+<tr>
+<td><code>Dark</code></td>
+<td>The dark Explorer theme.</td>
+</tr>
+<tr>
+<td><code>Old</code></td>
+<td>No theme, the classic look with plus and minus signs.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="theme">Theme</h2>
+<p>The theme sets <code>BoxBackColor</code> and <code>BoxForeColor</code>, also in the system style. In the custom style a tree with a border gets
+a 1 px border in <code>BorderColor</code> (<code>BorderStyle.FixedSingle</code>, <code>ExTools.SetBorderColor</code>), a tree without a border stays
+without one. <code>DarkScrollBars</code> switches the scroll bars and the expand buttons to the dark Explorer theme; without them the
+tree returns to the theme of its <code>Style</code>.</p>
+<h2 id="api">API</h2>
+<ul>
+<li><a class="xref" href="../api/ExControls.ExTreeView.html">ExTreeView</a>, <a class="xref" href="../api/ExControls.ExTreeViewStyle.html">ExTreeViewStyle</a></li>
+<li><a class="xref" href="../api/ExControls.Collections.ExTreeNodeCollection.html">ExTreeNodeCollection</a></li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          ExControls &middot; MIT License
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

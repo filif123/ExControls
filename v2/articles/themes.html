@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Themes | ExControls </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Themes | ExControls ">
+      
+      
+      <link rel="icon" href="../images/logo.svg">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/filif123/ExControls/blob/v2.2.0/docs/articles/themes.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="ExControls">
+            ExControls
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="themes">Themes</h1>
+
+<p>A theme is an <code>ExTheme</code> object, a palette of colors that the controls of a form take over. Ex* controls apply it
+themselves, standard WinForms controls through handlers that the application registers in <code>ExThemer</code>.</p>
+<h2 id="the-palette">The palette</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>UseSystemStyle</code></td>
+<td>Ex* controls let Windows draw them and restore what the custom style changed. Boxes, lists, trees and labels still take the box and label colors, so a dark scheme with the Windows look of the controls works too.</td>
+</tr>
+<tr>
+<td><code>DarkScrollBars</code></td>
+<td>Scroll bars in the dark Windows theme (<code>DarkMode_Explorer</code>).</td>
+</tr>
+<tr>
+<td><code>PanelBackColor</code>, <code>PanelForeColor</code></td>
+<td>Panels, forms, menus and group boxes.</td>
+</tr>
+<tr>
+<td><code>BoxBackColor</code>, <code>BoxForeColor</code></td>
+<td>Text boxes, lists, combo boxes and grids.</td>
+</tr>
+<tr>
+<td><code>ButtonBackColor</code>, <code>ButtonForeColor</code></td>
+<td>Buttons, tab headers and headers of grids.</td>
+</tr>
+<tr>
+<td><code>BorderColor</code></td>
+<td>Borders of boxes, buttons and tab pages.</td>
+</tr>
+<tr>
+<td><code>HighlightBackColor</code>, <code>HighlightForeColor</code></td>
+<td>Selection, hover and focus.</td>
+</tr>
+<tr>
+<td><code>MarkColor</code></td>
+<td>Check marks, radio marks and week numbers of the calendar.</td>
+</tr>
+<tr>
+<td><code>LabelForeColor</code></td>
+<td>Labels.</td>
+</tr>
+<tr>
+<td><code>TodayText</code></td>
+<td>Text of the Today button of the calendar, <code>null</code> keeps the default one.</td>
+</tr>
+</tbody>
+</table>
+<p>The default values are the system colors, so <code>new ExTheme()</code> in the custom style looks close to Windows. A dark theme
+sets all colors and <code>DarkScrollBars</code>; a light theme can keep the scroll bars.</p>
+<h2 id="applying-a-theme">Applying a theme</h2>
+<p><code>ExThemer.Apply(controls, theme)</code> walks a collection of controls, usually <code>form.Controls</code>:</p>
+<ul>
+<li>a control that implements <code>IThemeable</code> (all Ex* controls) applies the theme itself, including its child controls;</li>
+<li>any other control is passed to the handler registered for its type or the nearest base type;</li>
+<li>a control without a handler stays as it is and its child controls are not visited;</li>
+<li>the context menu of a control (<code>ContextMenuStrip</code>) gets the theme too, if a handler for its type exists.</li>
+</ul>
+<p><code>ExThemer.Apply(control, theme)</code> does the same for a single control. The form itself isn't part of its <code>Controls</code>
+collection, set its <code>BackColor</code>, <code>ForeColor</code> and <code>ExForm.DarkTitleBar</code> (or <code>TitleBarBackColor</code>) yourself.</p>
+<p>Apply a theme again whenever it changes, for example after the user switches between a light and a dark theme. Forms
+opened later need it too, so apply it in their constructor or <code>OnLoad</code>.</p>
+<h2 id="handlers-for-standard-controls">Handlers for standard controls</h2>
+<p><code>ExThemer.Register&lt;T&gt;</code> registers a handler for controls of type <code>T</code> and its derived types that have no handler of their
+own. Register the handlers once at startup, before the first form is shown:</p>
+<pre><code class="lang-csharp">ExThemer.Register&lt;DataGridView&gt;((grid, theme) =&gt;
+{
+    var cells = grid.DefaultCellStyle;
+    ExThemer.KeepDefaults(grid, theme, nameof(grid.BackgroundColor), nameof(grid.GridColor));
+    ExThemer.KeepDefaults(cells, theme, nameof(cells.BackColor), nameof(cells.ForeColor),
+        nameof(cells.SelectionBackColor), nameof(cells.SelectionForeColor));
+    if (theme.UseSystemStyle)
+        return;
+
+    grid.BackgroundColor = theme.BoxBackColor;
+    grid.GridColor = theme.BorderColor;
+    cells.BackColor = theme.BoxBackColor;
+    cells.ForeColor = theme.BoxForeColor;
+    cells.SelectionBackColor = theme.HighlightBackColor;
+    cells.SelectionForeColor = theme.HighlightForeColor;
+});
+
+ExThemer.Register&lt;SplitContainer&gt;((split, theme) =&gt;
+{
+    ExThemer.Apply(split.Panel1.Controls, theme);
+    ExThemer.Apply(split.Panel2.Controls, theme);
+    split.BackColor = theme.PanelBackColor;
+    split.ForeColor = theme.PanelForeColor;
+});
+</code></pre>
+<p>A handler of a container calls <code>ExThemer.Apply</code> on its child controls <strong>before</strong> it changes its own colors. A child
+control that inherits <code>BackColor</code> or <code>ForeColor</code> from its parent would otherwise see the theme color as its original
+value: a <code>DataGridView</code> even copies an inherited <code>ForeColor</code> into its cell style, and <code>KeepDefaults</code> would then restore
+the theme color instead of the system one.</p>
+<p><code>ExThemer.Register</code> replaces a handler registered earlier for the same type, so an application can override a default
+handler of a shared library.</p>
+<h2 id="returning-to-the-system-style">Returning to the system style</h2>
+<p>A theme with <code>UseSystemStyle = true</code> switches Ex* controls back to <code>DefaultStyle</code>, in which Windows draws them. The
+controls then look as if they never had the custom style, because the custom style keeps the properties it changes.</p>
+<p>Handlers of standard controls do the same with <code>ExThemer.KeepDefaults(target, theme, propertyNames)</code>. Call it before
+the handler changes the properties:</p>
+<ul>
+<li>on the first call it remembers the current values of the properties;</li>
+<li>with <code>UseSystemStyle = true</code> it restores them in the given order. A property that wasn't set (inherited from the parent
+or default) is reset, so it inherits again.</li>
+</ul>
+<p><code>KeepDefaults</code> works on any object, also on a <code>DataGridViewCellStyle</code> or an <code>ExFlatButtonAppearance</code>. A property name
+that the object doesn't have throws <code>ArgumentException</code>.</p>
+<h2 id="borders-and-scroll-bars">Borders and scroll bars</h2>
+<p>Two extension methods in <code>ExTools</code> help with standard controls:</p>
+<ul>
+<li><code>control.SetBorderColor(color)</code> draws the 1 px border of a control with <code>BorderStyle.FixedSingle</code> (<code>ListBox</code>,
+<code>TreeView</code>, <code>CheckedListBox</code>, <code>RichTextBox</code>) in the given color, like the border of <code>ExTextBox</code> in the custom style.
+<code>null</code> restores the system border. The color stays after the handle is recreated and appears also in <code>DrawToBitmap</code>.</li>
+<li><code>control.SetDarkScrollBars(dark)</code> turns the dark scroll bars of a control on or off. Turning them off restores the
+default theme only on controls that had the dark scroll bars.</li>
+</ul>
+<p>In the custom style a standard control with a border should get a border in the theme color; a control without a border
+in the design stays without one.</p>
+<h2 id="themes-of-your-own-controls">Themes of your own controls</h2>
+<p>A user control or a custom control can style itself by implementing <code>IThemeable</code>:</p>
+<pre><code class="lang-csharp">public class StatusPanel : UserControl, IThemeable
+{
+    public void ApplyTheme(ExTheme theme)
+    {
+        ExThemer.Apply(Controls, theme);
+        ExThemer.KeepDefaults(this, theme, nameof(BackColor), nameof(ForeColor));
+        if (theme.UseSystemStyle)
+            return;
+
+        BackColor = theme.PanelBackColor;
+        ForeColor = theme.PanelForeColor;
+    }
+}
+</code></pre>
+<p><code>ExThemer</code> calls <code>ApplyTheme</code> instead of a registered handler, so the control decides how its child controls are styled.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          ExControls &middot; MIT License
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

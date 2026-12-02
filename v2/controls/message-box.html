@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>ExMessageBox | ExControls </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="ExMessageBox | ExControls ">
+      
+      
+      <link rel="icon" href="../images/logo.svg">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/filif123/ExControls/blob/v2.2.0/docs/controls/message-box.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="ExControls">
+            ExControls
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="exmessagebox">ExMessageBox</h1>
+
+<p><code>ExMessageBox</code> shows a message box in the colors of the application. The static <code>Show</code> methods take the same arguments as
+<code>MessageBox.Show</code>, so replacing the class name is enough to give the message boxes of an application a dark theme.</p>
+<div class="tabGroup" id="tabgroup_1">
+<ul role="tablist">
+<li role="presentation">
+<a href="#tabpanel_1_system" role="tab" aria-controls="tabpanel_1_system" data-tab="system" tabindex="0" aria-selected="true">System</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_1_light" role="tab" aria-controls="tabpanel_1_light" data-tab="light" tabindex="-1">Light</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_1_dark" role="tab" aria-controls="tabpanel_1_dark" data-tab="dark" tabindex="-1">Dark</a>
+</li>
+</ul>
+<section id="tabpanel_1_system" role="tabpanel" data-tab="system">
+
+<p><img src="../images/controls/message-box-system.png" alt="ExMessageBox in the system style"></p>
+</section>
+<section id="tabpanel_1_light" role="tabpanel" data-tab="light" aria-hidden="true" hidden="hidden">
+
+<p><img src="../images/controls/message-box-light.png" alt="ExMessageBox in a light theme"></p>
+</section>
+<section id="tabpanel_1_dark" role="tabpanel" data-tab="dark" aria-hidden="true" hidden="hidden">
+
+<p><img src="../images/controls/message-box-dark.png" alt="ExMessageBox in a dark theme"></p>
+</section>
+</div>
+<h2 id="showing-a-message">Showing a message</h2>
+<pre><code class="lang-csharp">var result = ExMessageBox.Show(this, &quot;Do you want to save the changes to Untitled.txt?&quot;, &quot;ExControls&quot;,
+    MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
+</code></pre>
+<p>The overloads with a help file and <code>HelpNavigator</code> show a Help button like <code>MessageBox</code>. Every overload takes an optional
+<code>countdown</code> in seconds, after which the message box closes itself. An instance gives more control:</p>
+<pre><code class="lang-csharp">var message = new ExMessageBox(this, &quot;The connection was lost.&quot;, &quot;ExControls&quot;)
+{
+    Buttons = MessageBoxButtons.RetryCancel,
+    Icon = MessageBoxIcon.Warning,
+    Countdown = 30   // closes itself after 30 seconds
+};
+message.HelpRequested += (_, _) =&gt; OpenHelp();
+var result = message.Show();
+</code></pre>
+<p><code>Options</code>, <code>DefaultButton</code>, <code>ShowHelp</code> and <code>Form</code> (the <code>ExMessageBoxForm</code> of the message) are available on the instance
+as well.</p>
+<h2 id="style">Style</h2>
+<p><code>ExMessageBox.Style</code> is shared by all message boxes. Set it when the theme of the application changes:</p>
+<pre><code class="lang-csharp">ExMessageBox.Style = theme.UseSystemStyle ? new ExMessageBoxStyle() : new ExMessageBoxStyle
+{
+    DefaultStyle = false,
+    UseDarkTitleBar = isDark,
+    BackColor = theme.BoxBackColor,
+    ForeColor = theme.BoxForeColor,
+    FooterBackColor = theme.PanelBackColor,
+    ButtonBackColor = theme.ButtonBackColor,
+    ButtonForeColor = theme.ButtonForeColor,
+    ButtonBorderColor = theme.BorderColor,
+    ButtonMouseOverColor = theme.HighlightBackColor,
+    ButtonMouseDownColor = theme.HighlightBackColor
+};
+</code></pre>
+<p><code>LabelFont</code> and <code>ButtonsFont</code> change the fonts, <code>ButtonBorderSize</code> the border of the buttons. A property left <code>null</code>
+keeps the default.</p>
+<h2 id="texts-and-icons">Texts and icons</h2>
+<p>The texts of the buttons are static properties (<code>ButtonOKText</code>, <code>ButtonCancelText</code>, <code>ButtonYesText</code>, <code>ButtonNoText</code>,
+<code>ButtonAbortText</code>, <code>ButtonRetryText</code>, <code>ButtonIgnoreText</code>, <code>ButtonHelpText</code>). By default they come from the resources of
+Windows in its display language, like the buttons of <code>MessageBox</code>.</p>
+<p>The icons are the stock icons of Windows. <code>ExMessageBox.IconProvider</code> replaces them, for example by icons of the
+application that fit a dark theme:</p>
+<pre><code class="lang-csharp">ExMessageBox.IconProvider = (icon, control) =&gt; icon switch
+{
+    MessageBoxIcon.Error =&gt; Icons.Error32,
+    MessageBoxIcon.Warning =&gt; Icons.Warning32,
+    _ =&gt; null   // the stock icon
+};
+</code></pre>
+<p>The message box doesn't dispose the image, the application owns it.</p>
+<h2 id="api">API</h2>
+<ul>
+<li><a class="xref" href="../api/ExControls.ExMessageBox.html">ExMessageBox</a>, <a class="xref" href="../api/ExControls.ExMessageBoxStyle.html">ExMessageBoxStyle</a>, <a class="xref" href="../api/ExControls.ExMessageBoxForm.html">ExMessageBoxForm</a></li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          ExControls &middot; MIT License
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

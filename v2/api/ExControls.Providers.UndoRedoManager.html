@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class UndoRedoManager | ExControls </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class UndoRedoManager | ExControls ">
+      
+      <meta name="description" content="Provides undo-redo capability.">
+      <link rel="icon" href="../images/logo.svg">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/filif123/ExControls/new/v2.2.0/apiSpec/new?filename=ExControls_Providers_UndoRedoManager.md&amp;value=---%0Auid%3A%20ExControls.Providers.UndoRedoManager%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="ExControls">
+            ExControls
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="ExControls.Providers.UndoRedoManager">
+
+
+
+  <h1 id="ExControls_Providers_UndoRedoManager" data-uid="ExControls.Providers.UndoRedoManager" class="text-break">
+Class UndoRedoManager  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v2.2.0/ExControls/Providers/UndoRedoProvider.cs/#L11"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="ExControls.html">ExControls</a>.<a class="xref" href="ExControls.Providers.html">Providers</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>ExControls.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Provides undo-redo capability.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[ToolboxBitmap(typeof(ToolboxIcons), &quot;Toolbox.UndoRedoManager.ico&quot;)]
+public class UndoRedoManager : Component, IComponent, IDisposable</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.marshalbyrefobject">MarshalByRefObject</a></div>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.component">Component</a></div>
+      <div><span class="xref">UndoRedoManager</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.icomponent">IComponent</a></div>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.component.dispose#system-componentmodel-component-dispose">Component.Dispose()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.component.dispose#system-componentmodel-component-dispose(system-boolean)">Component.Dispose(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.component.getservice">Component.GetService(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.component.tostring">Component.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.component.canraiseevents">Component.CanRaiseEvents</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.component.container">Component.Container</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.component.designmode">Component.DesignMode</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.component.events">Component.Events</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.component.site">Component.Site</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.component.disposed">Component.Disposed</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.marshalbyrefobject.getlifetimeservice">MarshalByRefObject.GetLifetimeService()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.marshalbyrefobject.initializelifetimeservice">MarshalByRefObject.InitializeLifetimeService()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.marshalbyrefobject.memberwiseclone">MarshalByRefObject.MemberwiseClone(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="ExControls_Providers_UndoRedoManager__ctor_" data-uid="ExControls.Providers.UndoRedoManager.#ctor*"></a>
+
+  <h3 id="ExControls_Providers_UndoRedoManager__ctor" data-uid="ExControls.Providers.UndoRedoManager.#ctor">
+  UndoRedoManager()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v2.2.0/ExControls/Providers/UndoRedoProvider.cs/#L71"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Initializes a new instance of the <a class="xref" href="ExControls.Providers.UndoRedoManager.html">UndoRedoManager</a> class with an empty history; commands are added only
+after <a class="xref" href="ExControls.Providers.UndoRedoManager.html#ExControls_Providers_UndoRedoManager_ManagerEnabled">ManagerEnabled</a> is turned on.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public UndoRedoManager()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="ExControls_Providers_UndoRedoManager_CanRedo_" data-uid="ExControls.Providers.UndoRedoManager.CanRedo*"></a>
+
+  <h3 id="ExControls_Providers_UndoRedoManager_CanRedo" data-uid="ExControls.Providers.UndoRedoManager.CanRedo">
+  CanRedo
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v2.2.0/ExControls/Providers/UndoRedoProvider.cs/#L50"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Check if there is something to redo. Use this method to decide
+whether your application's &quot;Redo&quot; menu item should be enabled
+or disabled.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Browsable(false)]
+public bool CanRedo { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_Providers_UndoRedoManager_CanUndo_" data-uid="ExControls.Providers.UndoRedoManager.CanUndo*"></a>
+
+  <h3 id="ExControls_Providers_UndoRedoManager_CanUndo" data-uid="ExControls.Providers.UndoRedoManager.CanUndo">
+  CanUndo
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v2.2.0/ExControls/Providers/UndoRedoProvider.cs/#L42"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Check if there is something to undo. Use this method to decide
+whether your application's &quot;Undo&quot; menu item should be enabled
+or disabled.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Browsable(false)]
+public bool CanUndo { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_Providers_UndoRedoManager_ManagerEnabled_" data-uid="ExControls.Providers.UndoRedoManager.ManagerEnabled*"></a>
+
+  <h3 id="ExControls_Providers_UndoRedoManager_ManagerEnabled" data-uid="ExControls.Providers.UndoRedoManager.ManagerEnabled">
+  ManagerEnabled
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v2.2.0/ExControls/Providers/UndoRedoProvider.cs/#L29"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Enables or disables manager to add commands to stacks. Default is false.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool ManagerEnabled { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_Providers_UndoRedoManager_NextRedoCommand_" data-uid="ExControls.Providers.UndoRedoManager.NextRedoCommand*"></a>
+
+  <h3 id="ExControls_Providers_UndoRedoManager_NextRedoCommand" data-uid="ExControls.Providers.UndoRedoManager.NextRedoCommand">
+  NextRedoCommand
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v2.2.0/ExControls/Providers/UndoRedoProvider.cs/#L64"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the next redo command. This is like a &quot;Peek&quot; method.
+It does not remove the command from the redo stack.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Browsable(false)]
+public IUndoRedoCommand NextRedoCommand { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="ExControls.Providers.IUndoRedoCommand.html">IUndoRedoCommand</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_Providers_UndoRedoManager_NextUndoCommand_" data-uid="ExControls.Providers.UndoRedoManager.NextUndoCommand*"></a>
+
+  <h3 id="ExControls_Providers_UndoRedoManager_NextUndoCommand" data-uid="ExControls.Providers.UndoRedoManager.NextUndoCommand">
+  NextUndoCommand
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v2.2.0/ExControls/Providers/UndoRedoProvider.cs/#L57"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the next (or newest) undo command. This is like a &quot;Peek&quot; method.
+It does not remove the command from the undo list.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Browsable(false)]
+public IUndoRedoCommand NextUndoCommand { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="ExControls.Providers.IUndoRedoCommand.html">IUndoRedoCommand</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_Providers_UndoRedoManager_SavedStateCommand_" data-uid="ExControls.Providers.UndoRedoManager.SavedStateCommand*"></a>
+
+  <h3 id="ExControls_Providers_UndoRedoManager_SavedStateCommand" data-uid="ExControls.Providers.UndoRedoManager.SavedStateCommand">
+  SavedStateCommand
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v2.2.0/ExControls/Providers/UndoRedoProvider.cs/#L35"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Represents last saved undo command in history.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected IUndoRedoCommand? SavedStateCommand { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="ExControls.Providers.IUndoRedoCommand.html">IUndoRedoCommand</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="ExControls_Providers_UndoRedoManager_AddCommand_" data-uid="ExControls.Providers.UndoRedoManager.AddCommand*"></a>
+
+  <h3 id="ExControls_Providers_UndoRedoManager_AddCommand_ExControls_Providers_IUndoRedoCommand_" data-uid="ExControls.Providers.UndoRedoManager.AddCommand(ExControls.Providers.IUndoRedoCommand)">
+  AddCommand(IUndoRedoCommand)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v2.2.0/ExControls/Providers/UndoRedoProvider.cs/#L84"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Register a new undo command. Use this method after your
+application has performed an operation/command that is
+undoable.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void AddCommand(IUndoRedoCommand cmd)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>cmd</code> <a class="xref" href="ExControls.Providers.IUndoRedoCommand.html">IUndoRedoCommand</a></dt>
+    <dd><p>command to add to the history</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ExControls_Providers_UndoRedoManager_AddCommand_" data-uid="ExControls.Providers.UndoRedoManager.AddCommand*"></a>
+
+  <h3 id="ExControls_Providers_UndoRedoManager_AddCommand_ExControls_Providers_IUndoRedoCommand_ExControls_Providers_IUndoHandler_" data-uid="ExControls.Providers.UndoRedoManager.AddCommand(ExControls.Providers.IUndoRedoCommand,ExControls.Providers.IUndoHandler)">
+  AddCommand(IUndoRedoCommand, IUndoHandler)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v2.2.0/ExControls/Providers/UndoRedoProvider.cs/#L102"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Register a new undo command along with an undo handler.
+The undo handler is used to perform the actual undo or redo
+operation later when requested.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void AddCommand(IUndoRedoCommand cmd, IUndoHandler handler)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>cmd</code> <a class="xref" href="ExControls.Providers.IUndoRedoCommand.html">IUndoRedoCommand</a></dt>
+    <dd><p>command to add to the history</p>
+</dd>
+    <dt><code>handler</code> <a class="xref" href="ExControls.Providers.IUndoHandler.html">IUndoHandler</a></dt>
+    <dd><p>handler that performs the undo and redo of the command</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ExControls_Providers_UndoRedoManager_Clear_" data-uid="ExControls.Providers.UndoRedoManager.Clear*"></a>
+
+  <h3 id="ExControls_Providers_UndoRedoManager_Clear" data-uid="ExControls.Providers.UndoRedoManager.Clear">
+  Clear()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v2.2.0/ExControls/Providers/UndoRedoProvider.cs/#L120"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Clear the internal undo/redo data structures. Use this method
+when your application performs an operation that cannot be undone.
+For example, when the user &quot;saves&quot; or &quot;commits&quot; all the changes in
+the application, or when a form is closed.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Clear()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ExControls_Providers_UndoRedoManager_GetRedoHistory_" data-uid="ExControls.Providers.UndoRedoManager.GetRedoHistory*"></a>
+
+  <h3 id="ExControls_Providers_UndoRedoManager_GetRedoHistory" data-uid="ExControls.Providers.UndoRedoManager.GetRedoHistory">
+  GetRedoHistory()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v2.2.0/ExControls/Providers/UndoRedoProvider.cs/#L260"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets current history of redo commands.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IEnumerable&lt;IUndoRedoCommand&gt; GetRedoHistory()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="ExControls.Providers.IUndoRedoCommand.html">IUndoRedoCommand</a>&gt;</dt>
+    <dd><p>The commands that can be redone, the next one to redo first.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ExControls_Providers_UndoRedoManager_GetRedoText_" data-uid="ExControls.Providers.UndoRedoManager.GetRedoText*"></a>
+
+  <h3 id="ExControls_Providers_UndoRedoManager_GetRedoText" data-uid="ExControls.Providers.UndoRedoManager.GetRedoText">
+  GetRedoText()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v2.2.0/ExControls/Providers/UndoRedoProvider.cs/#L248"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the text value of the next redo command. Use this method
+to update the Text property of your &quot;Redo&quot; menu item if desired.
+For example, the text value for a command might be &quot;Draw Line&quot;.
+This allows you to change your menu item text to &quot;Redo Draw Line&quot;.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string GetRedoText()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ExControls_Providers_UndoRedoManager_GetUndoHistory_" data-uid="ExControls.Providers.UndoRedoManager.GetUndoHistory*"></a>
+
+  <h3 id="ExControls_Providers_UndoRedoManager_GetUndoHistory" data-uid="ExControls.Providers.UndoRedoManager.GetUndoHistory">
+  GetUndoHistory()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v2.2.0/ExControls/Providers/UndoRedoProvider.cs/#L254"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets current history of undo commands.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IEnumerable&lt;IUndoRedoCommand&gt; GetUndoHistory()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="ExControls.Providers.IUndoRedoCommand.html">IUndoRedoCommand</a>&gt;</dt>
+    <dd><p>The commands that can be undone, the newest first.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ExControls_Providers_UndoRedoManager_GetUndoText_" data-uid="ExControls.Providers.UndoRedoManager.GetUndoText*"></a>
+
+  <h3 id="ExControls_Providers_UndoRedoManager_GetUndoText" data-uid="ExControls.Providers.UndoRedoManager.GetUndoText">
+  GetUndoText()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v2.2.0/ExControls/Providers/UndoRedoProvider.cs/#L240"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the text value of the next undo command. Use this method
+to update the Text property of your &quot;Undo&quot; menu item if
+desired. For example, the text value for a command might be
+&quot;Draw Circle&quot;. This allows you to change your menu item Text
+property to &quot;Undo Draw Circle&quot;.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string GetUndoText()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ExControls_Providers_UndoRedoManager_IsInSavedState_" data-uid="ExControls.Providers.UndoRedoManager.IsInSavedState*"></a>
+
+  <h3 id="ExControls_Providers_UndoRedoManager_IsInSavedState" data-uid="ExControls.Providers.UndoRedoManager.IsInSavedState">
+  IsInSavedState()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v2.2.0/ExControls/Providers/UndoRedoProvider.cs/#L138"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns whether the manager is in saved state.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsInSavedState()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> if the newest undo command is the same as when <a class="xref" href="ExControls.Providers.UndoRedoManager.html#ExControls_Providers_UndoRedoManager_SetSavedState">SetSavedState()</a> was called
+(both may be none); otherwise, <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ExControls_Providers_UndoRedoManager_OnCommandAdded_" data-uid="ExControls.Providers.UndoRedoManager.OnCommandAdded*"></a>
+
+  <h3 id="ExControls_Providers_UndoRedoManager_OnCommandAdded_ExControls_Providers_UndoRedoAddedCommandEventArgs_" data-uid="ExControls.Providers.UndoRedoManager.OnCommandAdded(ExControls.Providers.UndoRedoAddedCommandEventArgs)">
+  OnCommandAdded(UndoRedoAddedCommandEventArgs)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v2.2.0/ExControls/Providers/UndoRedoProvider.cs/#L272"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Raises the <a class="xref" href="ExControls.Providers.UndoRedoManager.html#ExControls_Providers_UndoRedoManager_CommandAdded">CommandAdded</a> event.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected virtual void OnCommandAdded(UndoRedoAddedCommandEventArgs e)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>e</code> <a class="xref" href="ExControls.Providers.UndoRedoAddedCommandEventArgs.html">UndoRedoAddedCommandEventArgs</a></dt>
+    <dd><p>The event data.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ExControls_Providers_UndoRedoManager_OnUndoRedoStateChanged_" data-uid="ExControls.Providers.UndoRedoManager.OnUndoRedoStateChanged*"></a>
+
+  <h3 id="ExControls_Providers_UndoRedoManager_OnUndoRedoStateChanged_ExControls_Providers_UndoRedoStateEventArgs_" data-uid="ExControls.Providers.UndoRedoManager.OnUndoRedoStateChanged(ExControls.Providers.UndoRedoStateEventArgs)">
+  OnUndoRedoStateChanged(UndoRedoStateEventArgs)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v2.2.0/ExControls/Providers/UndoRedoProvider.cs/#L266"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Raises the <a class="xref" href="ExControls.Providers.UndoRedoManager.html#ExControls_Providers_UndoRedoManager_UndoRedoStateChanged">UndoRedoStateChanged</a> event.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected virtual void OnUndoRedoStateChanged(UndoRedoStateEventArgs e)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>e</code> <a class="xref" href="ExControls.Providers.UndoRedoStateEventArgs.html">UndoRedoStateEventArgs</a></dt>
+    <dd><p>The event data.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ExControls_Providers_UndoRedoManager_Redo_" data-uid="ExControls.Providers.UndoRedoManager.Redo*"></a>
+
+  <h3 id="ExControls_Providers_UndoRedoManager_Redo" data-uid="ExControls.Providers.UndoRedoManager.Redo">
+  Redo()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v2.2.0/ExControls/Providers/UndoRedoProvider.cs/#L192"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Perform the redo operation.
+If an undo handler was specified, it will be used to perform the actual operation.
+Otherwise, the command instance is asked to perform the redo.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Redo()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ExControls_Providers_UndoRedoManager_Redo_" data-uid="ExControls.Providers.UndoRedoManager.Redo*"></a>
+
+  <h3 id="ExControls_Providers_UndoRedoManager_Redo_ExControls_Providers_IUndoRedoCommand_" data-uid="ExControls.Providers.UndoRedoManager.Redo(ExControls.Providers.IUndoRedoCommand)">
+  Redo(IUndoRedoCommand)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v2.2.0/ExControls/Providers/UndoRedoProvider.cs/#L216"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Perform the redo operation.
+If an undo handler was specified, it will be used to perform the actual operation.
+Otherwise, the command instance is asked to perform the redo.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Redo(IUndoRedoCommand finalCmd)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>finalCmd</code> <a class="xref" href="ExControls.Providers.IUndoRedoCommand.html">IUndoRedoCommand</a></dt>
+    <dd><p>command in the redo history up to which the commands are redone, including it</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ExControls_Providers_UndoRedoManager_SetSavedState_" data-uid="ExControls.Providers.UndoRedoManager.SetSavedState*"></a>
+
+  <h3 id="ExControls_Providers_UndoRedoManager_SetSavedState" data-uid="ExControls.Providers.UndoRedoManager.SetSavedState">
+  SetSavedState()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v2.2.0/ExControls/Providers/UndoRedoProvider.cs/#L130"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sets current state as saved.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetSavedState()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ExControls_Providers_UndoRedoManager_Undo_" data-uid="ExControls.Providers.UndoRedoManager.Undo*"></a>
+
+  <h3 id="ExControls_Providers_UndoRedoManager_Undo" data-uid="ExControls.Providers.UndoRedoManager.Undo">
+  Undo()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v2.2.0/ExControls/Providers/UndoRedoProvider.cs/#L145"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Perform the undo operation.
+If an undo handler was specified, it will be used to perform the actual operation.
+Otherwise, the command instance is asked to perform the undo.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Undo()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ExControls_Providers_UndoRedoManager_Undo_" data-uid="ExControls.Providers.UndoRedoManager.Undo*"></a>
+
+  <h3 id="ExControls_Providers_UndoRedoManager_Undo_ExControls_Providers_IUndoRedoCommand_" data-uid="ExControls.Providers.UndoRedoManager.Undo(ExControls.Providers.IUndoRedoCommand)">
+  Undo(IUndoRedoCommand)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v2.2.0/ExControls/Providers/UndoRedoProvider.cs/#L169"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Perform the undo operation.
+If an undo handler was specified, it will be used to perform the actual operation.
+Otherwise, the command instance is asked to perform the undo.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Undo(IUndoRedoCommand finalCmd)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>finalCmd</code> <a class="xref" href="ExControls.Providers.IUndoRedoCommand.html">IUndoRedoCommand</a></dt>
+    <dd><p>command in the undo history up to which the commands are undone, including it</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="events">Events
+</h2>
+
+
+
+  <h3 id="ExControls_Providers_UndoRedoManager_CommandAdded" data-uid="ExControls.Providers.UndoRedoManager.CommandAdded">
+  CommandAdded
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v2.2.0/ExControls/Providers/UndoRedoProvider.cs/#L24"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Occurs when a new command was added to the undo history.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event EventHandler&lt;UndoRedoAddedCommandEventArgs&gt;? CommandAdded</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventhandler-1">EventHandler</a>&lt;<a class="xref" href="ExControls.Providers.UndoRedoAddedCommandEventArgs.html">UndoRedoAddedCommandEventArgs</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="ExControls_Providers_UndoRedoManager_UndoRedoStateChanged" data-uid="ExControls.Providers.UndoRedoManager.UndoRedoStateChanged">
+  UndoRedoStateChanged
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v2.2.0/ExControls/Providers/UndoRedoProvider.cs/#L19"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Occurs when a command was undone or redone, or when the history was cleared.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event EventHandler&lt;UndoRedoStateEventArgs&gt;? UndoRedoStateChanged</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventhandler-1">EventHandler</a>&lt;<a class="xref" href="ExControls.Providers.UndoRedoStateEventArgs.html">UndoRedoStateEventArgs</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          ExControls &middot; MIT License
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
