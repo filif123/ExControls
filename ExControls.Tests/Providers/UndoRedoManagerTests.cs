@@ -41,6 +41,56 @@ public class UndoRedoManagerTests
     }
 
     [TestMethod]
+    public void SpatPoPrikaz_VratiAjZvolenyPrikaz()
+    {
+        var log = new List<string>();
+        using var manager = new UndoRedoManager { ManagerEnabled = true };
+        var a = new Command("a", log);
+        var b = new Command("b", log);
+        manager.AddCommand(a);
+        manager.AddCommand(b);
+        manager.AddCommand(new Command("c", log));
+
+        manager.Undo(b);
+
+        CollectionAssert.AreEqual(new[] { "undo c", "undo b" }, log);
+        Assert.AreEqual("a", manager.GetUndoText());
+    }
+
+    [TestMethod]
+    public void SpatPoNajnovsiPrikaz_VratiPraveJeden()
+    {
+        var log = new List<string>();
+        using var manager = new UndoRedoManager { ManagerEnabled = true };
+        manager.AddCommand(new Command("a", log));
+        var b = new Command("b", log);
+        manager.AddCommand(b);
+
+        manager.Undo(b);
+
+        CollectionAssert.AreEqual(new[] { "undo b" }, log);
+    }
+
+    [TestMethod]
+    public void ZnovuPoPrikaz_ZopakujeAjZvolenyPrikaz()
+    {
+        var log = new List<string>();
+        using var manager = new UndoRedoManager { ManagerEnabled = true };
+        var a = new Command("a", log);
+        var b = new Command("b", log);
+        manager.AddCommand(a);
+        manager.AddCommand(b);
+        manager.AddCommand(new Command("c", log));
+        manager.Undo(a);
+        log.Clear();
+
+        manager.Redo(b);
+
+        CollectionAssert.AreEqual(new[] { "redo a", "redo b" }, log);
+        Assert.AreEqual("c", manager.GetRedoText());
+    }
+
+    [TestMethod]
     public void AddCommand_PoSpat_ZahodiZnovu()
     {
         var log = new List<string>();

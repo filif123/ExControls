@@ -54,7 +54,7 @@
             this.lbActions.SelectionMode = System.Windows.Forms.SelectionMode.MultiSimple;
             this.lbActions.Size = new System.Drawing.Size(231, 172);
             this.lbActions.TabIndex = 2;
-            this.lbActions.Click += new System.EventHandler(this.LbActions_Click);
+            this.lbActions.MouseClick += new System.Windows.Forms.MouseEventHandler(this.LbActions_MouseClick);
             this.lbActions.MouseMove += new System.Windows.Forms.MouseEventHandler(this.LbActions_MouseMove);
             // 
             // lActionsCount
@@ -64,7 +64,6 @@
             this.lActionsCount.Name = "lActionsCount";
             this.lActionsCount.Size = new System.Drawing.Size(231, 24);
             this.lActionsCount.TabIndex = 0;
-            this.lActionsCount.Text = "Späť X akcií";
             this.lActionsCount.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // UndoRedoActionChooser

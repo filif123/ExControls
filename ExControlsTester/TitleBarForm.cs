@@ -28,6 +28,7 @@ public partial class TitleBarForm : ExForm
             "• Windows 10: horný 1 px okraj kreslí záhlavie (pri maximalizácii nie je).");
         miWindow.DropDownItems.Add(new ToolStripSeparator());
         miWindow.DropDownItems.Add("&Dock manager…", null, (_, _) => new DockForm().Show(this));
+        miWindow.DropDownItems.Add("&Späť a znovu…", null, (_, _) => new UndoRedoForm().Show(this));
         ApplyTesterTheme(miDarkTheme.Checked);
         UpdateState();
     }

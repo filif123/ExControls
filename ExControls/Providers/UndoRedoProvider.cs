@@ -165,7 +165,7 @@ public class UndoRedoManager : Component
     /// If an undo handler was specified, it will be used to perform the actual operation.
     /// Otherwise, the command instance is asked to perform the undo.
     /// </summary>
-    /// <param name="finalCmd">command in the undo history up to which the commands are undone</param>
+    /// <param name="finalCmd">command in the undo history up to which the commands are undone, including it</param>
     public void Undo(IUndoRedoCommand finalCmd)
     {
         if (!ManagerEnabled)
@@ -175,10 +175,13 @@ public class UndoRedoManager : Component
         if (_undoStack.All(x => x.cmd != finalCmd)) //if finalCmd is not in undo stack
             throw new ArgumentException("Argument finalCmd is not in undo stack.");
 
-        while (NextUndoCommand != finalCmd)
+        // vratane finalCmd - zoznam akcii (UndoRedoActionChooser) ho ukazuje ako poslednu vratenu
+        IUndoRedoCommand undone;
+        do
         {
+            undone = NextUndoCommand;
             Undo();
-        }
+        } while (!ReferenceEquals(undone, finalCmd));
     }
 
     /// <summary>
@@ -209,7 +212,7 @@ public class UndoRedoManager : Component
     /// If an undo handler was specified, it will be used to perform the actual operation.
     /// Otherwise, the command instance is asked to perform the redo.
     /// </summary>
-    /// <param name="finalCmd">command in the redo history up to which the commands are redone</param>
+    /// <param name="finalCmd">command in the redo history up to which the commands are redone, including it</param>
     public void Redo(IUndoRedoCommand finalCmd)
     {
         if (!ManagerEnabled)
@@ -219,10 +222,12 @@ public class UndoRedoManager : Component
         if (_redoStack.All(x => x.cmd != finalCmd)) //if finalCmd is not in redo stack
             throw new ArgumentException("Argument finalCmd is not in redo stack.");
 
-        while (NextRedoCommand != finalCmd)
+        IUndoRedoCommand redone;
+        do
         {
+            redone = NextRedoCommand;
             Redo();
-        }
+        } while (!ReferenceEquals(redone, finalCmd));
     }
 
     /// <summary>
