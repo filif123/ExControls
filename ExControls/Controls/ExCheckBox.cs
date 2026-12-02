@@ -141,7 +141,7 @@ public class ExCheckBox : CheckBox, IExControl, ICheckableExControl, IThemeable
     }
 
     /// <summary>
-    /// Foreground color of text if Control is disabled
+    /// Color of the border and mark of CheckBox when mouse is over the Control.
     /// </summary>
     [Browsable(true)]
     [ExCategory(CategoryType.Appearance)]
