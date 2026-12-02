@@ -64,13 +64,7 @@ public class DataGridViewExCheckBoxColumn : DataGridViewCheckBoxColumn, IThemeab
             if (DefaultStyle == value)
                 return;
             DynCheckBoxCellTemplate.DefaultStyle = value;
-            if (DataGridView == null)
-                return;
-            var rows = DataGridView.Rows;
-            for (var i = 1; i < DataGridView.Rows.Count; i++)
-                if (rows.SharedRow(i).Cells[Index] is DataGridViewExCheckBoxCell cell)
-                    cell.DefaultStyle = value;
-            DataGridView.InvalidateColumn(Index);
+            ForEachCell(cell => cell.DefaultStyle = value);
         }
     }
 
@@ -89,13 +83,7 @@ public class DataGridViewExCheckBoxColumn : DataGridViewCheckBoxColumn, IThemeab
             if (BorderColor == value)
                 return;
             DynCheckBoxCellTemplate.BorderColor = value;
-            if (DataGridView == null)
-                return;
-            var rows = DataGridView.Rows;
-            for (var i = 1; i < DataGridView.Rows.Count; i++)
-                if (rows.SharedRow(i).Cells[Index] is DataGridViewExCheckBoxCell cell)
-                    cell.BorderColor = value;
-            DataGridView.InvalidateColumn(Index);
+            ForEachCell(cell => cell.BorderColor = value);
         }
     }
 
@@ -114,13 +102,7 @@ public class DataGridViewExCheckBoxColumn : DataGridViewCheckBoxColumn, IThemeab
             if (MarkColor == value)
                 return;
             DynCheckBoxCellTemplate.MarkColor = value;
-            if (DataGridView == null)
-                return;
-            var rows = DataGridView.Rows;
-            for (var i = 1; i < DataGridView.Rows.Count; i++)
-                if (rows.SharedRow(i).Cells[Index] is DataGridViewExCheckBoxCell cell)
-                    cell.MarkColor = value;
-            DataGridView.InvalidateColumn(Index);
+            ForEachCell(cell => cell.MarkColor = value);
         }
     }
 
@@ -139,13 +121,7 @@ public class DataGridViewExCheckBoxColumn : DataGridViewCheckBoxColumn, IThemeab
             if (SquareBackColor == value)
                 return;
             DynCheckBoxCellTemplate.SquareBackColor = value;
-            if (DataGridView == null)
-                return;
-            var rows = DataGridView.Rows;
-            for (var i = 1; i < DataGridView.Rows.Count; i++)
-                if (rows.SharedRow(i).Cells[Index] is DataGridViewExCheckBoxCell cell)
-                    cell.SquareBackColor = value;
-            DataGridView.InvalidateColumn(Index);
+            ForEachCell(cell => cell.SquareBackColor = value);
         }
     }
 
@@ -164,13 +140,19 @@ public class DataGridViewExCheckBoxColumn : DataGridViewCheckBoxColumn, IThemeab
             if (HighlightColor == value)
                 return;
             DynCheckBoxCellTemplate.HighlightColor = value;
-            if (DataGridView == null)
-                return;
-            var rows = DataGridView.Rows;
-            for (var i = 1; i < DataGridView.Rows.Count; i++)
-                if (rows.SharedRow(i).Cells[Index] is DataGridViewExCheckBoxCell cell)
-                    cell.HighlightColor = value;
-            DataGridView.InvalidateColumn(Index);
+            ForEachCell(cell => cell.HighlightColor = value);
         }
+    }
+
+    // nastavenie sablony dostanu aj bunky existujucich riadkov (vratane prveho)
+    private void ForEachCell(Action<DataGridViewExCheckBoxCell> action)
+    {
+        if (DataGridView == null)
+            return;
+        var rows = DataGridView.Rows;
+        for (var i = 0; i < rows.Count; i++)
+            if (rows.SharedRow(i).Cells[Index] is DataGridViewExCheckBoxCell cell)
+                action(cell);
+        DataGridView.InvalidateColumn(Index);
     }
 }
