@@ -4,6 +4,8 @@ namespace ExControls;
 internal static partial class Win32
 {
     public const int GWL_STYLE = -16;
+    public const uint SPI_GETHIGHCONTRAST = 0x0042;
+    public const uint HCF_HIGHCONTRASTON = 0x1;
 
     /// <summary>
     /// Window styles (only the used ones).
@@ -196,12 +198,15 @@ internal static partial class Win32
         NCLBUTTONDBLCLK = 0x00A3,
         SYSCOMMAND = 0x0112,
         CTLCOLORLISTBOX = 0x0134,
+        CB_SETITEMHEIGHT = 0x0153,
         LBUTTONDOWN = 0x0201,
         NCMOUSELEAVE = 0x02A2,
         PRINT = 0x0317,
         PRINTCLIENT = 0x0318,
         THEMECHANGED = 0x031A,
         DWMCOLORIZATIONCOLORCHANGED = 0x0320,
-        USER = 0x0400
+        USER = 0x0400,
+        // WM_MEASUREITEM odrazena od rodica WinForms (WM_REFLECT + WM_MEASUREITEM)
+        REFLECT_MEASUREITEM = 0x202C
     }
 }

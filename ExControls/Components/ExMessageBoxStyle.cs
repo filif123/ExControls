@@ -24,9 +24,20 @@ public class ExMessageBoxStyle
     public Font? ButtonsFont { get; set; }
 
     /// <summary>
-    /// Gets or sets whether default style of components in MessageBox is used.
+    /// Gets or sets the look of the buttons in MessageBox; <see langword="null" /> = Windows draws them.
     /// </summary>
-    public bool? DefaultStyle { get; set; }
+    public ExLook? Look { get; set; }
+
+    /// <summary>
+    /// Gets or sets whether Windows draws the buttons in MessageBox. Obsolete: use <see cref="Look" />.
+    /// </summary>
+    [Obsolete(ExLookCompat.DefaultStyleMessage)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    public bool? DefaultStyle
+    {
+        get => Look is null ? null : Look == ExLook.System;
+        set => Look = value is null ? null : ExLookCompat.FromDefaultStyle(value.Value, Look ?? ExLook.System);
+    }
 
     /// <summary>
     /// Gets or sets whether MessageBox's caption should be dark or with default color (dark caption works only in Windows 10).
@@ -77,4 +88,15 @@ public class ExMessageBoxStyle
     /// Gets or sets mouse-over color of MessageBox's buttons.
     /// </summary>
     public Color? ButtonMouseOverColor { get; set; }
+
+    /// <summary>
+    /// Gets or sets the border color of the focused button (see <see cref="ExFlatButtonAppearance.FocusBorderColor" />).
+    /// </summary>
+    public Color? ButtonFocusBorderColor { get; set; }
+
+    /// <summary>
+    /// Gets or sets the accent color of the buttons in the Windows 10 and Windows 11 looks: the border of the default
+    /// button and the hover and pressed states (see <see cref="ExButton.AccentColor" />).
+    /// </summary>
+    public Color? AccentColor { get; set; }
 }

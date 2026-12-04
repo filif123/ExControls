@@ -19,9 +19,11 @@ public class ExMaskedTextBox : MaskedTextBox, IExControl, IThemeable
     /// <inheritdoc />
     public void ApplyTheme(ExTheme theme)
     {
-        ExThemer.KeepDefaults(this, theme, nameof(BackColor), nameof(ForeColor), nameof(BorderColor), nameof(HighlightColor), nameof(DisabledBorderColor));
-        DefaultStyle = theme.UseSystemStyle;
-        if (theme.UseSystemStyle)
+        ExThemer.KeepDefaults(this, theme, nameof(BackColor), nameof(ForeColor), nameof(BorderColor), nameof(HighlightColor), nameof(DisabledBorderColor),
+            nameof(AccentColor));
+        ExThemer.KeepDefaults(this, theme, nameof(Look));
+        Look = ExThemer.ResolveLook(Look, theme);
+        if (theme.Look == ExLook.System)
             return;
 
         BackColor = theme.BoxBackColor;
@@ -29,14 +31,15 @@ public class ExMaskedTextBox : MaskedTextBox, IExControl, IThemeable
         BorderColor = theme.BorderColor;
         HighlightColor = theme.HighlightBackColor;
         DisabledBorderColor = theme.ButtonBackColor;
+        AccentColor = theme.AccentColor;
     }
-
-    private const int RGN_DIFF = 0x4;
 
     private Color _borderColor;
     private int _borderThickness;
 
-    private bool _defaultStyle;
+    private ExLook _look;
+
+    private bool IsSystemLook => _look == ExLook.System;
     private Color _disabledBorderColor;
     private Color _highlightColor;
     private bool _hover;
@@ -47,7 +50,6 @@ public class ExMaskedTextBox : MaskedTextBox, IExControl, IThemeable
     /// </summary>
     public ExMaskedTextBox()
     {
-        _defaultStyle = true;
         BorderStyle = BorderStyle.Fixed3D;
         _borderColor = Color.DimGray;
         _highlightColor = SystemColors.Highlight;
@@ -115,6 +117,25 @@ public class ExMaskedTextBox : MaskedTextBox, IExControl, IThemeable
     }
 
     /// <summary>
+    /// Border of the text box with focus in the Windows 10 look, its bottom line in the Windows 11 look (<see cref="Look" />).
+    /// </summary>
+    [Browsable(true)]
+    [ExCategory(CategoryType.Appearance)]
+    [DefaultValue(typeof(Color), "0, 103, 192")]
+    [ExDescription("Border of the text box with focus in the Windows 10 look, its bottom line in the Windows 11 look.")]
+    public Color AccentColor
+    {
+        get;
+        set
+        {
+            if (field == value)
+                return;
+            field = value;
+            Invalidate();
+        }
+    } = ExColors.Windows11Accent;
+
+    /// <summary>
     /// Width of the TextBox's border
     /// </summary>
     [Browsable(true)]
@@ -133,27 +154,60 @@ public class ExMaskedTextBox : MaskedTextBox, IExControl, IThemeable
         }
     }
 
-    /// <summary>Occurs when the <see cref="IExControl.DefaultStyle" /> property changes.</summary>
-    [ExCategory("Changed Property")]
-    [ExDescription("Occurs when the BorderColor property changes.")]
-    public event EventHandler? DefaultStyleChanged;
-
     /// <inheritdoc />
     [Browsable(true)]
     [ExCategory(CategoryType.Appearance)]
-    [DefaultValue(true)]
-    [ExDescription("Default style of the Control.")]
-    public bool DefaultStyle
+    [DefaultValue(ExLook.System)]
+    [ExDescription("Look of the control: Windows draws it (System) or it draws itself like a Windows 10 or Windows 11 control.")]
+    public ExLook Look
     {
-        get => _defaultStyle;
+        get => _look;
         set
         {
-            if (_defaultStyle == value)
+            if (_look == value)
                 return;
-            _defaultStyle = value;
-            BorderStyle = value ? BorderStyle.Fixed3D : BorderStyle.FixedSingle;
+            var wasSystem = IsSystemLook;
+            _look = value;
+            if (wasSystem != IsSystemLook)
+            {
+                BorderStyle = IsSystemLook ? BorderStyle.Fixed3D : BorderStyle.FixedSingle;
+            }
+
             Invalidate();
+            OnLookChanged();
         }
+    }
+
+    /// <summary>Occurs when the <see cref="Look" /> property changes.</summary>
+    [ExCategory("Changed Property")]
+    [ExDescription("Occurs when the Look property changes.")]
+    public event EventHandler? LookChanged;
+
+    /// <summary>Raises the <see cref="LookChanged" /> event.</summary>
+    protected virtual void OnLookChanged() => LookChanged?.Invoke(this, EventArgs.Empty);
+
+    /// <summary>
+    /// Gets or sets whether Windows draws the control. Obsolete: use <see cref="Look" />; <see langword="false" /> keeps
+    /// a custom look or sets the look of the running Windows version.
+    /// </summary>
+    [Obsolete(ExLookCompat.DefaultStyleMessage)]
+    [Browsable(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+    public bool DefaultStyle
+    {
+        get => IsSystemLook;
+        set => Look = ExLookCompat.FromDefaultStyle(value, Look);
+    }
+
+    /// <summary>Occurs when the <see cref="Look" /> property changes. Obsolete: use <see cref="LookChanged" />.</summary>
+    [Obsolete(ExLookCompat.DefaultStyleChangedMessage)]
+    [Browsable(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    public event EventHandler? DefaultStyleChanged
+    {
+        add => LookChanged += value;
+        remove => LookChanged -= value;
     }
 
     /// <inheritdoc />
@@ -161,7 +215,7 @@ public class ExMaskedTextBox : MaskedTextBox, IExControl, IThemeable
     {
         base.OnCreateControl();
 
-        if (!DefaultStyle)
+        if (!IsSystemLook)
         {
             SetStyle(ControlStyles.Opaque, true);
             SetStyle(ControlStyles.ResizeRedraw, true);
@@ -171,14 +225,14 @@ public class ExMaskedTextBox : MaskedTextBox, IExControl, IThemeable
     /// <inheritdoc />
     protected override void WndProc(ref Message m)
     {
-        if (!DefaultStyle && m.Msg == (int)Win32.WM.PAINT)
+        if (!IsSystemLook && m.Msg == (int)Win32.WM.PAINT)
         {
             base.WndProc(ref m);
             PaintInternal(ref m);
             return;
         }
 
-        if (!DefaultStyle && m.Msg == (int)Win32.WM.NCPAINT)
+        if (!IsSystemLook && m.Msg == (int)Win32.WM.NCPAINT)
             return;
 
         base.WndProc(ref m);
@@ -186,36 +240,19 @@ public class ExMaskedTextBox : MaskedTextBox, IExControl, IThemeable
 
     private void PaintInternal(ref Message m)
     {
-        //border
-        var hdc = Win32.GetWindowDC(Handle);
-        var rgn = Win32.CreateRectRgn(0, 0, Width, Height);
-        var border = _hover || _selected ? HighlightColor : BorderColor;
-        if (!Enabled) border = DisabledBorderColor;
-        var brush = Win32.CreateSolidBrush((uint)BGRtoInt(border.R, border.G, border.B));
-
-        Win32.CombineRgn(rgn, rgn, Win32.CreateRectRgn(BorderThickness, BorderThickness, Width - BorderThickness, Height - BorderThickness),
-            RGN_DIFF);
-
-        Win32.FillRgn(hdc, rgn, brush);
-
-        Win32.ReleaseDC(Handle, hdc);
-        Win32.DeleteObject(rgn);
-        Win32.DeleteObject(brush);
+        var state = !Enabled ? ExControlState.Disabled
+            : (_hover ? ExControlState.Hot : ExControlState.Normal) | (_selected ? ExControlState.Focused : ExControlState.Normal);
+        var colors = new BoxColors(BorderColor, HighlightColor, DisabledBorderColor, BackColor, ForeColor, AccentColor);
+        ExRenderer.PaintNonClient(this, (g, bounds) => ExRenderer.For(Look).DrawEditFrame(g, bounds, BorderThickness, state, colors));
 
         m.Result = IntPtr.Zero;
-    }
-
-    // ReSharper disable once InconsistentNaming
-    private static int BGRtoInt(int r, int g, int b)
-    {
-        return (r << 0) | (g << 8) | (b << 16);
     }
 
     /// <inheritdoc />
     protected override void OnMouseEnter(EventArgs e)
     {
         base.OnMouseEnter(e);
-        if (DefaultStyle)
+        if (IsSystemLook)
             return;
 
         if (!_hover)
@@ -229,7 +266,7 @@ public class ExMaskedTextBox : MaskedTextBox, IExControl, IThemeable
     protected override void OnMouseLeave(EventArgs e)
     {
         base.OnMouseLeave(e);
-        if (DefaultStyle)
+        if (IsSystemLook)
             return;
 
         if (_hover && !_selected)
@@ -243,7 +280,7 @@ public class ExMaskedTextBox : MaskedTextBox, IExControl, IThemeable
     protected override void OnGotFocus(EventArgs e)
     {
         base.OnGotFocus(e);
-        if (DefaultStyle)
+        if (IsSystemLook)
             return;
 
         if (!_selected)
@@ -258,7 +295,7 @@ public class ExMaskedTextBox : MaskedTextBox, IExControl, IThemeable
     protected override void OnLostFocus(EventArgs e)
     {
         base.OnLostFocus(e);
-        if (DefaultStyle)
+        if (IsSystemLook)
             return;
 
         if (_selected)
@@ -273,7 +310,7 @@ public class ExMaskedTextBox : MaskedTextBox, IExControl, IThemeable
     protected override void OnEnter(EventArgs e)
     {
         base.OnEnter(e);
-        if (DefaultStyle)
+        if (IsSystemLook)
             return;
 
         if (!_selected)
@@ -288,7 +325,7 @@ public class ExMaskedTextBox : MaskedTextBox, IExControl, IThemeable
     protected override void OnLeave(EventArgs e)
     {
         base.OnLeave(e);
-        if (DefaultStyle)
+        if (IsSystemLook)
             return;
 
         if (_selected)
@@ -297,11 +334,5 @@ public class ExMaskedTextBox : MaskedTextBox, IExControl, IThemeable
             _selected = false;
             Invalidate();
         }
-    }
-
-    /// <summary>Raises the <see cref="IExControl.DefaultStyleChanged" /> event.</summary>
-    protected virtual void OnDefaultStyleChanged()
-    {
-        DefaultStyleChanged?.Invoke(this, EventArgs.Empty);
     }
 }

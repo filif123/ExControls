@@ -9,7 +9,7 @@ public class ExCheckedListBoxTests
 {
     private static TestList CreateList()
     {
-        var list = new TestList { DefaultStyle = false, MultiColumn = true, ColumnWidth = 100, Size = new Size(300, 100) };
+        var list = new TestList { Look = ExLook.Windows10, MultiColumn = true, ColumnWidth = 100, Size = new Size(300, 100) };
         list.Items.AddRange(["A", "B", "C", "D", "E", "F", "G", "H"]);
         list.CreateControl();
         return list;

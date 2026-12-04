@@ -159,7 +159,7 @@ public class ExDockPanel : ContainerControl, IThemeable
         // obsah skor ako vlastne farby - prvok so zdedenou farbou si inak zapamata farbu temy ako povodnu
         ExThemer.Apply(Controls, theme);
         ExThemer.KeepDefaults(this, theme, nameof(BackColor), nameof(ForeColor));
-        if (!theme.UseSystemStyle)
+        if (theme.Look != ExLook.System)
         {
             BackColor = theme.PanelBackColor;
             ForeColor = theme.PanelForeColor;

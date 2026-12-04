@@ -153,7 +153,7 @@ public partial class ExDockManager
         }
 
         // vzhlad ponuk programu (obsluha ContextMenuStrip v ExThemer), inak vlastny podla temy
-        if (_theme is not null && !ExThemer.ApplyHandler(menu, _theme) && !_theme.UseSystemStyle)
+        if (_theme is not null && !ExThemer.ApplyHandler(menu, _theme) && _theme.Look != ExLook.System)
         {
             menu.BackColor = Colors.Box;
             menu.ForeColor = Colors.BoxFore;

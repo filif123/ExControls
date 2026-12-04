@@ -53,7 +53,7 @@ public class ExPropertyGrid : PropertyGrid, ISearchable, IThemeable
                      .SelectMany(c => c.Controls.Cast<Control>()))
             ExThemer.KeepDefaults(command, theme, nameof(BackColor), nameof(ForeColor));
 
-        if (!theme.UseSystemStyle)
+        if (theme.Look != ExLook.System)
         {
             BackColor = theme.PanelBackColor;
             ForeColor = theme.PanelForeColor;
@@ -82,7 +82,7 @@ public class ExPropertyGrid : PropertyGrid, ISearchable, IThemeable
     private static void ApplyToolStripTheme(ToolStrip strip, ExTheme theme)
     {
         ExThemer.KeepDefaults(strip, theme, nameof(BackColor), nameof(ForeColor), nameof(ToolStrip.Renderer));
-        if (ExThemer.ApplyHandler(strip, theme) || theme.UseSystemStyle)
+        if (ExThemer.ApplyHandler(strip, theme) || theme.Look == ExLook.System)
             return;
 
         strip.BackColor = theme.PanelBackColor;

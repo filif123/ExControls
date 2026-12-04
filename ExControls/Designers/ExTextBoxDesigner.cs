@@ -64,12 +64,12 @@ internal sealed class ExTextBoxDesigner : DesignerControlBase<ExTextBox>
             }
         }
 
-        public bool DefaultStyle
+        public ExLook Look
         {
-            get => Host.DefaultStyle;
+            get => Host.Look;
             set
             {
-                SetProperty(nameof(DefaultStyle), value);
+                SetProperty(nameof(Look), value);
                 DesignerActionService.Refresh(Host);
             }
         }
@@ -104,7 +104,7 @@ internal sealed class ExTextBoxDesigner : DesignerControlBase<ExTextBox>
                 new DesignerActionPropertyItem(nameof(Enabled), "Enabled", "Appearance"),
                 new DesignerActionPropertyItem(nameof(ReadOnly), "Read only", "Appearance"),
                 new DesignerActionPropertyItem(nameof(Multiline), "Multiline", "Appearance"),
-                new DesignerActionPropertyItem(nameof(DefaultStyle), "Default style", "Appearance")
+                new DesignerActionPropertyItem(nameof(Look), "Look", "Appearance")
             };
             return items;
         }

@@ -65,7 +65,7 @@ internal sealed class DockColors
     /// Farby podla temy.
     /// </summary>
     public static DockColors From(ExTheme? theme) =>
-        theme is null || theme.UseSystemStyle
+        theme is null || theme.Look == ExLook.System
             ? System
             : new DockColors
             {

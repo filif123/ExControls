@@ -19,7 +19,9 @@ public class ExRichTextBox : RichTextBox, IExControl, IThemeable
     private Color _borderColor;
     private BorderStyle _borderStyle;
     private int _borderThickness;
-    private bool _defaultStyle;
+    private ExLook _look;
+
+    private bool IsSystemLook => _look == ExLook.System;
     private Color _disabledBackColor;
     private Color _disabledBorderColor;
     private Color _disabledForeColor;
@@ -38,11 +40,13 @@ public class ExRichTextBox : RichTextBox, IExControl, IThemeable
     {
         ArgumentNullException.ThrowIfNull(theme);
 
-        ExThemer.KeepDefaults(this, theme, nameof(DefaultStyle), nameof(BackColor), nameof(ForeColor), nameof(BorderColor),
+        ExThemer.KeepDefaults(this, theme, nameof(Look), nameof(BackColor), nameof(ForeColor), nameof(BorderColor),
             nameof(HighlightColor), nameof(DisabledBorderColor), nameof(DisabledBackColor));
-        DefaultStyle = DefaultStyle && (theme.UseSystemStyle || BorderStyle == BorderStyle.None);
+        // bez okraja ostava systemovy vzhlad - vlastny vzhlad kresli len okraj
+        if (BorderStyle != BorderStyle.None)
+            Look = ExThemer.ResolveLook(Look, theme);
         this.SetDarkScrollBars(theme.DarkScrollBars);
-        if (theme.UseSystemStyle)
+        if (theme.Look == ExLook.System)
             return;
 
         BackColor = theme.BoxBackColor;
@@ -58,7 +62,6 @@ public class ExRichTextBox : RichTextBox, IExControl, IThemeable
     /// </summary>
     public ExRichTextBox()
     {
-        _defaultStyle = true;
         _borderStyle = base.BorderStyle;
         _borderColor = Color.DimGray;
         _highlightColor = SystemColors.Highlight;
@@ -71,9 +74,9 @@ public class ExRichTextBox : RichTextBox, IExControl, IThemeable
     }
 
     /// <summary>
-    /// Gets or sets the border style of the rich text box in the default style. When <see cref="DefaultStyle" /> is
+    /// Gets or sets the border style of the rich text box in the default style. When <see cref="Look" /> is
     /// <see langword="false" />, the native border is <see cref="System.Windows.Forms.BorderStyle.None" />, because the control
-    /// draws its own border; the value is kept and used again when <see cref="DefaultStyle" /> is turned back on.
+    /// draws its own border; the value is kept and used again when <see cref="Look" /> is turned back on.
     /// </summary>
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
     public new BorderStyle BorderStyle
@@ -85,7 +88,7 @@ public class ExRichTextBox : RichTextBox, IExControl, IThemeable
                 return;
 
             _borderStyle = value;
-            if (DefaultStyle)
+            if (IsSystemLook)
                 base.BorderStyle = value;
         }
     }
@@ -204,26 +207,61 @@ public class ExRichTextBox : RichTextBox, IExControl, IThemeable
         }
     }
 
-    /// <summary>Occurs when the <see cref="IExControl.DefaultStyle" /> property changed.</summary>
-    public event EventHandler? DefaultStyleChanged;
-
     /// <inheritdoc />
     [Browsable(true)]
     [ExCategory(CategoryType.Appearance)]
-    [DefaultValue(true)]
-    [ExDescription("Default style of the Control.")]
-    public bool DefaultStyle
+    [DefaultValue(ExLook.System)]
+    [ExDescription("Look of the control: Windows draws it (System) or it draws itself like a Windows 10 or Windows 11 control.")]
+    public ExLook Look
     {
-        get => _defaultStyle;
+        get => _look;
         set
         {
-            if (_defaultStyle == value)
+            if (_look == value)
                 return;
-            _defaultStyle = value;
-            // vlastny styl kresli ramik sam, predvoleny vrati ramik z BorderStyle
-            base.BorderStyle = value ? _borderStyle : BorderStyle.None;
+            var wasSystem = IsSystemLook;
+            _look = value;
+            if (wasSystem != IsSystemLook)
+            {
+                // vlastny vzhlad kresli ramik sam, systemovy vrati ramik z BorderStyle
+                base.BorderStyle = IsSystemLook ? _borderStyle : BorderStyle.None;
+            }
+
             Invalidate();
+            OnLookChanged();
         }
+    }
+
+    /// <summary>Occurs when the <see cref="Look" /> property changes.</summary>
+    [ExCategory("Changed Property")]
+    [ExDescription("Occurs when the Look property changes.")]
+    public event EventHandler? LookChanged;
+
+    /// <summary>Raises the <see cref="LookChanged" /> event.</summary>
+    protected virtual void OnLookChanged() => LookChanged?.Invoke(this, EventArgs.Empty);
+
+    /// <summary>
+    /// Gets or sets whether Windows draws the control. Obsolete: use <see cref="Look" />; <see langword="false" /> keeps
+    /// a custom look or sets the look of the running Windows version.
+    /// </summary>
+    [Obsolete(ExLookCompat.DefaultStyleMessage)]
+    [Browsable(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+    public bool DefaultStyle
+    {
+        get => IsSystemLook;
+        set => Look = ExLookCompat.FromDefaultStyle(value, Look);
+    }
+
+    /// <summary>Occurs when the <see cref="Look" /> property changes. Obsolete: use <see cref="LookChanged" />.</summary>
+    [Obsolete(ExLookCompat.DefaultStyleChangedMessage)]
+    [Browsable(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    public event EventHandler? DefaultStyleChanged
+    {
+        add => LookChanged += value;
+        remove => LookChanged -= value;
     }
 
     /// <inheritdoc />
@@ -231,13 +269,13 @@ public class ExRichTextBox : RichTextBox, IExControl, IThemeable
     {
         base.WndProc(ref m);
 
-        if (!DefaultStyle && m.Msg == Win32.WM.PAINT.ToInt())
+        if (!IsSystemLook && m.Msg == Win32.WM.PAINT.ToInt())
         {
             // Graphics z FromHwnd patri tomuto kodu (PaintEventArgs ho nevlastni) - uvolni ho using
             using var graphics = Graphics.FromHwnd(Handle);
             using var args = new PaintEventArgs(graphics, ClientRectangle);
             OnPaint(args);
-            if (!DefaultStyle)
+            if (!IsSystemLook)
                 m.Result = IntPtr.Zero;
         }
     }
@@ -246,7 +284,7 @@ public class ExRichTextBox : RichTextBox, IExControl, IThemeable
     /// <param name="e">A <see cref="System.Windows.Forms.PaintEventArgs" /> that contains the event data. </param>
     protected override void OnPaint(PaintEventArgs e)
     {
-        if (DefaultStyle)
+        if (IsSystemLook)
             return;
 
         if (!Enabled)
@@ -269,7 +307,7 @@ public class ExRichTextBox : RichTextBox, IExControl, IThemeable
     protected override void OnMouseEnter(EventArgs e)
     {
         base.OnMouseEnter(e);
-        if (DefaultStyle)
+        if (IsSystemLook)
             return;
 
         if (!_hover)
@@ -283,7 +321,7 @@ public class ExRichTextBox : RichTextBox, IExControl, IThemeable
     protected override void OnMouseLeave(EventArgs e)
     {
         base.OnMouseLeave(e);
-        if (DefaultStyle)
+        if (IsSystemLook)
             return;
 
         if (_hover && !_selected)
@@ -297,7 +335,7 @@ public class ExRichTextBox : RichTextBox, IExControl, IThemeable
     protected override void OnGotFocus(EventArgs e)
     {
         base.OnGotFocus(e);
-        if (DefaultStyle)
+        if (IsSystemLook)
             return;
 
         if (!_selected)
@@ -312,7 +350,7 @@ public class ExRichTextBox : RichTextBox, IExControl, IThemeable
     protected override void OnLostFocus(EventArgs e)
     {
         base.OnLostFocus(e);
-        if (DefaultStyle)
+        if (IsSystemLook)
             return;
 
         if (_selected)
@@ -327,7 +365,7 @@ public class ExRichTextBox : RichTextBox, IExControl, IThemeable
     protected override void OnEnter(EventArgs e)
     {
         base.OnEnter(e);
-        if (DefaultStyle)
+        if (IsSystemLook)
             return;
 
         if (!_selected)
@@ -342,7 +380,7 @@ public class ExRichTextBox : RichTextBox, IExControl, IThemeable
     protected override void OnLeave(EventArgs e)
     {
         base.OnLeave(e);
-        if (DefaultStyle)
+        if (IsSystemLook)
             return;
 
         if (_selected)
@@ -358,7 +396,7 @@ public class ExRichTextBox : RichTextBox, IExControl, IThemeable
     protected override void OnHScroll(EventArgs e)
     {
         base.OnHScroll(e);
-        if (!DefaultStyle) Invalidate();
+        if (!IsSystemLook) Invalidate();
     }
 
     /// <summary>Raises the <see cref="System.Windows.Forms.RichTextBox.VScroll" /> event.</summary>
@@ -366,12 +404,6 @@ public class ExRichTextBox : RichTextBox, IExControl, IThemeable
     protected override void OnVScroll(EventArgs e)
     {
         base.OnVScroll(e);
-        if (!DefaultStyle) Invalidate();
-    }
-
-    /// <summary>Raises the <see cref="IExControl.DefaultStyleChanged" /> event.</summary>
-    protected virtual void OnDefaultStyleChanged()
-    {
-        DefaultStyleChanged?.Invoke(this, EventArgs.Empty);
+        if (!IsSystemLook) Invalidate();
     }
 }

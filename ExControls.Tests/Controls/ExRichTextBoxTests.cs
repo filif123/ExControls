@@ -21,30 +21,30 @@ public class ExRichTextBoxTests
     [TestMethod]
     public void BorderStyle_VlastnyStyl_SystemovyRamikNoneHodnotaOstava()
     {
-        using var box = new ExRichTextBox { DefaultStyle = false, BorderStyle = BorderStyle.FixedSingle };
+        using var box = new ExRichTextBox { Look = ExLook.Windows10, BorderStyle = BorderStyle.FixedSingle };
 
         Assert.AreEqual(BorderStyle.FixedSingle, box.BorderStyle);
         Assert.AreEqual(BorderStyle.None, NativeBorderStyle(box));
     }
 
     [TestMethod]
-    public void DefaultStyle_NavratZVlastnehoStylu_VratiRamikZBorderStyle()
+    public void Look_NavratZVlastnehoStylu_VratiRamikZBorderStyle()
     {
-        // poradie ako v InitializeComponent: BorderStyle pred DefaultStyle
-        using var box = new ExRichTextBox { BorderStyle = BorderStyle.FixedSingle, DefaultStyle = false };
+        // poradie ako v InitializeComponent: BorderStyle pred Look
+        using var box = new ExRichTextBox { BorderStyle = BorderStyle.FixedSingle, Look = ExLook.Windows10 };
         Assert.AreEqual(BorderStyle.None, NativeBorderStyle(box));
 
-        box.DefaultStyle = true;
+        box.Look = ExLook.System;
 
         Assert.AreEqual(BorderStyle.FixedSingle, NativeBorderStyle(box));
     }
 
     [TestMethod]
-    public void DefaultStyle_BezZmenyBorderStyle_VratiPredvolenyRamik()
+    public void Look_BezZmenyBorderStyle_VratiPredvolenyRamik()
     {
-        using var box = new ExRichTextBox { DefaultStyle = false };
+        using var box = new ExRichTextBox { Look = ExLook.Windows10 };
 
-        box.DefaultStyle = true;
+        box.Look = ExLook.System;
 
         Assert.AreEqual(BorderStyle.Fixed3D, NativeBorderStyle(box));
     }

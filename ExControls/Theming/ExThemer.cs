@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+using Microsoft.Win32;
 
 namespace ExControls;
 
@@ -9,9 +11,63 @@ namespace ExControls;
 /// (DataGridView, ToolStrip, Panel…) the application registers a handler through <see cref="Register{T}" /> - the handler of
 /// the nearest registered base type is used. A control without a handler is not changed and its child controls are not visited.
 /// </summary>
+/// <remarks>
+/// A Windows contrast theme (Settings → Accessibility → Contrast themes) wins over the application themes: while it is on,
+/// <see cref="Apply(Control, ExTheme)" /> applies <see cref="ExTheme.CreateHighContrast" /> instead of the given theme. When
+/// it is turned on or off, the themes applied to the controls are applied again (see <see cref="FollowHighContrast" /> and
+/// <see cref="HighContrastChanged" />).
+/// </remarks>
 public static class ExThemer
 {
     private static readonly Dictionary<Type, Action<Control, ExTheme>> Handlers = new();
+
+    // temy pouzite na prvky (mimo temy z ApplyTheme inych prvkov) - po zapnuti alebo vypnuti vysokeho kontrastu sa pouziju znova
+    private static readonly List<WeakReference<Control>> Roots = [];
+    private static readonly ConditionalWeakTable<Control, ExTheme> RootThemes = new();
+    private static readonly object RootsLock = new();
+
+    [ThreadStatic]
+    private static int _depth;
+
+    private static bool _watching;
+    private static bool _highContrast;
+    private static bool _followHighContrast = true;
+
+    /// <summary>
+    /// Gets or sets whether a Windows contrast theme wins over the application themes: while it is on,
+    /// <see cref="Apply(Control, ExTheme)" /> applies <see cref="ExTheme.CreateHighContrast" /> instead of the given theme and
+    /// self-drawn controls take the system colors. Defaults to <see langword="true" />; <see langword="false" /> keeps the
+    /// application themes in high contrast. Changing it while a contrast theme is on applies the themes again.
+    /// </summary>
+    public static bool FollowHighContrast
+    {
+        get => _followHighContrast;
+        set
+        {
+            if (_followHighContrast == value)
+                return;
+            _followHighContrast = value;
+            if (SystemHighContrast())
+                Reapply();
+        }
+    }
+
+    /// <summary>
+    /// Gets whether a Windows contrast theme is on and the controls follow it (<see cref="FollowHighContrast" />).
+    /// </summary>
+    public static bool IsHighContrast => _followHighContrast && SystemHighContrast();
+
+    /// <summary>
+    /// Occurs when a Windows contrast theme is turned on or off, after the themes applied through
+    /// <see cref="Apply(Control, ExTheme)" /> were applied again (when <see cref="FollowHighContrast" /> is on), so the
+    /// application can restyle what it themes by itself. It is raised on the UI thread that applied the first theme.
+    /// </summary>
+    public static event EventHandler? HighContrastChanged;
+
+    /// <summary>
+    /// Zapnuty vysoky kontrast pre testy (<see langword="null" /> = podla Windows).
+    /// </summary>
+    internal static bool? HighContrastOverride { get; set; }
 
     /// <summary>
     /// Registers a theme handler for controls of type <typeparamref name="T" /> and derived types (unless they have their own).
@@ -39,7 +95,8 @@ public static class ExThemer
     }
 
     /// <summary>
-    /// Applies the theme to a control and its context menu.
+    /// Applies the theme to a control and its context menu. While a Windows contrast theme is on (<see cref="IsHighContrast" />)
+    /// the control gets <see cref="ExTheme.CreateHighContrast" /> instead; the given theme comes back when it is turned off.
     /// </summary>
     /// <param name="control">control to style</param>
     /// <param name="theme">theme to apply</param>
@@ -48,13 +105,26 @@ public static class ExThemer
         ArgumentNullException.ThrowIfNull(control);
         ArgumentNullException.ThrowIfNull(theme);
 
-        if (control is IThemeable themeable)
-            themeable.ApplyTheme(theme);
-        else
-            FindHandler(control.GetType())?.Invoke(control, theme);
+        // temu pre vysoky kontrast si nepamata - po jeho vypnuti by sa pouzila znova
+        if (_depth == 0 && !theme.IsHighContrast)
+            Remember(control, theme);
 
-        if (control.ContextMenuStrip is { } menu)
-            FindHandler(menu.GetType())?.Invoke(menu, theme);
+        var effective = !theme.IsHighContrast && IsHighContrast ? ExTheme.CreateHighContrast(theme) : theme;
+        _depth++;
+        try
+        {
+            if (control is IThemeable themeable)
+                themeable.ApplyTheme(effective);
+            else
+                FindHandler(control.GetType())?.Invoke(control, effective);
+
+            if (control.ContextMenuStrip is { } menu)
+                FindHandler(menu.GetType())?.Invoke(menu, effective);
+        }
+        finally
+        {
+            _depth--;
+        }
     }
 
     /// <summary>
@@ -97,7 +167,7 @@ public static class ExThemer
                 continue;
             }
 
-            if (!theme.UseSystemStyle)
+            if (theme.Look != ExLook.System)
                 continue;
 
             // vlastnost s resetom (zdedena alebo predvolena hodnota) sa resetuje - ak uz nastavena nie je, nemeni sa;
@@ -113,6 +183,15 @@ public static class ExThemer
             }
         }
     }
+
+    /// <summary>
+    /// Vzhlad prvku po teme: vlastny vzhlad temy prevezme, pri systemovom ostane vzhlad z navrhu (ten vrati
+    /// <see cref="KeepDefaults" /> s nazvom vlastnosti Look, volany pred touto metodou).
+    /// </summary>
+    /// <param name="current">vzhlad prvku po <see cref="KeepDefaults" /></param>
+    /// <param name="theme">pouzita tema</param>
+    internal static ExLook ResolveLook(ExLook current, ExTheme theme) =>
+        theme.IsHighContrast ? ExLook.System : theme.Look == ExLook.System ? current : theme.Look;
 
     /// <summary>
     /// Text color of a disabled control in the custom style: the text color faded towards the background, as the text of a
@@ -139,6 +218,77 @@ public static class ExThemer
     /// <param name="Value">hodnota pred prvou temou</param>
     /// <param name="NotSet">vlastnost nebola nastavena (zdedena alebo predvolena) - obnovi sa cez ResetValue</param>
     private sealed record SavedValue(object? Value, bool NotSet);
+
+    private static void Remember(Control control, ExTheme theme)
+    {
+        lock (RootsLock)
+        {
+            WatchHighContrast();
+            RootThemes.Remove(control);
+            RootThemes.Add(control, theme);
+            Roots.RemoveAll(reference => !reference.TryGetTarget(out var target) || target.IsDisposed);
+            if (!Roots.Exists(reference => reference.TryGetTarget(out var target) && target == control))
+                Roots.Add(new WeakReference<Control>(control));
+        }
+    }
+
+    // SystemEvents vola obsluhu na vlakne s kontextom synchronizacie, ktore ju prihlasilo (UI vlakno prvej temy)
+    private static void WatchHighContrast()
+    {
+        if (_watching)
+            return;
+        _watching = true;
+        _highContrast = SystemHighContrast();
+        SystemEvents.UserPreferenceChanged += OnUserPreferenceChanged;
+    }
+
+    /// <summary>
+    /// Zmena nastaveni Windows: po zapnuti alebo vypnuti vysokeho kontrastu pouzije temy prvkov znova a ohlasi zmenu.
+    /// </summary>
+    internal static void OnUserPreferenceChanged(object? sender, UserPreferenceChangedEventArgs e)
+    {
+        var on = SystemHighContrast();
+        if (on == _highContrast)
+            return;
+        _highContrast = on;
+        if (_followHighContrast)
+            Reapply();
+        HighContrastChanged?.Invoke(null, EventArgs.Empty);
+    }
+
+    private static void Reapply()
+    {
+        var roots = new List<(Control Control, ExTheme Theme)>();
+        lock (RootsLock)
+        {
+            foreach (var reference in Roots)
+                if (reference.TryGetTarget(out var control) && !control.IsDisposed && RootThemes.TryGetValue(control, out var theme))
+                    roots.Add((control, theme));
+        }
+
+        foreach (var (control, theme) in roots)
+        {
+            if (control.InvokeRequired)
+                control.BeginInvoke((System.Windows.Forms.MethodInvoker)(() =>
+                {
+                    if (!control.IsDisposed)
+                        Apply(control, theme);
+                }));
+            else
+                Apply(control, theme);
+        }
+    }
+
+    // SystemInformation.HighContrast si hodnotu pamata do vlastnej obsluhy zmeny nastaveni - pri zmene by bola stara
+    private static bool SystemHighContrast()
+    {
+        if (HighContrastOverride is { } value)
+            return value;
+
+        var data = new Win32.HIGHCONTRAST { cbSize = (uint)Marshal.SizeOf<Win32.HIGHCONTRAST>() };
+        return Win32.SystemParametersInfo(Win32.SPI_GETHIGHCONTRAST, data.cbSize, ref data, 0)
+            && (data.dwFlags & Win32.HCF_HIGHCONTRASTON) != 0;
+    }
 
     private static Action<Control, ExTheme>? FindHandler(Type? type)
     {

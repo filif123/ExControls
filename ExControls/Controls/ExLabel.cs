@@ -32,7 +32,7 @@ public class ExLabel : Label, IThemeable
         ExThemer.KeepDefaults(this, theme, nameof(DisabledForeColor));
         // farba popisov zo schemy plati aj pri systemovom vzhlade prvkov (ako obsluha Label v programoch)
         ForeColor = theme.LabelForeColor;
-        if (!theme.UseSystemStyle)
+        if (theme.Look != ExLook.System)
             DisabledForeColor = ExThemer.DisabledTextColor(theme.LabelForeColor, theme.PanelBackColor);
     }
 

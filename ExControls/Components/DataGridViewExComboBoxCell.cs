@@ -15,7 +15,6 @@ public class DataGridViewExComboBoxCell : DataGridViewComboBoxCell
     /// </summary>
     public DataGridViewExComboBoxCell()
     {
-        DefaultStyle = true;
         DropDownSelectedBackColor = SystemColors.Highlight;
         DropDownBackColor = Color.White;
 
@@ -34,9 +33,9 @@ public class DataGridViewExComboBoxCell : DataGridViewComboBoxCell
     public override Type EditType => typeof(DataGridViewExComboBoxEditingControl);
 
     /// <summary>
-    /// Default style of the Control
+    /// Gets or sets the look of the cell like <see cref="ExComboBox.Look" />.
     /// </summary>
-    public bool DefaultStyle
+    public ExLook Look
     {
         get;
         set
@@ -44,6 +43,17 @@ public class DataGridViewExComboBoxCell : DataGridViewComboBoxCell
             field = value;
             DataGridView?.InvalidateCell(ColumnIndex, RowIndex);
         }
+    }
+
+    /// <summary>
+    /// Gets or sets whether Windows draws the cell. Obsolete: use <see cref="Look" />.
+    /// </summary>
+    [Obsolete(ExLookCompat.DefaultStyleMessage)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    public bool DefaultStyle
+    {
+        get => Look == ExLook.System;
+        set => Look = ExLookCompat.FromDefaultStyle(value, Look);
     }
 
     /// <summary>
@@ -101,7 +111,7 @@ public class DataGridViewExComboBoxCell : DataGridViewComboBoxCell
     public override object Clone()
     {
         var cell = (DataGridViewExComboBoxCell)base.Clone();
-        cell.DefaultStyle = DefaultStyle;
+        cell.Look = Look;
         cell.DropDownSelectedBackColor = DropDownSelectedBackColor;
         cell.DropDownBackColor = DropDownBackColor;
         cell.StyleNormal = (ExComboBoxStyle)StyleNormal.Clone();
@@ -124,7 +134,7 @@ public class DataGridViewExComboBoxCell : DataGridViewComboBoxCell
         if (DataGridView?.EditingControl is not DataGridViewExComboBoxEditingControl ctl)
             return;
 
-        ctl.DefaultStyle = DefaultStyle;
+        ctl.Look = Look;
         ctl.DropDownSelectedRowBackColor = DropDownSelectedBackColor;
         ctl.DropDownBackColor = DropDownBackColor;
         ctl.StyleNormal = StyleNormal;
@@ -145,7 +155,7 @@ public class DataGridViewExComboBoxCell : DataGridViewComboBoxCell
         DataGridViewAdvancedBorderStyle advancedBorderStyle,
         DataGridViewPaintParts paintParts)
     {
-        if (DefaultStyle)
+        if (Look == ExLook.System)
         {
             base.Paint(graphics, clipBounds, cellBounds, rowIndex, elementState, value, formattedValue, errorText, cellStyle, advancedBorderStyle, paintParts);
             return;
@@ -177,23 +187,12 @@ public class DataGridViewExComboBoxCell : DataGridViewComboBoxCell
             if (StyleDisabled.ButtonRenderFirst.HasValue) bbfirst = StyleDisabled.ButtonRenderFirst.Value;
         }
 
-        using (var brushBack = new SolidBrush(back))
-            graphics.FillRectangle(brushBack, cellBounds);
+        var state = DataGridView.Enabled ? ExControlState.Normal : ExControlState.Disabled;
+        ExRenderer.For(Look).DrawComboBox(graphics, cellBounds, dropButton, state, false,
+            new ComboColors(back, border, arrow, backbut, borbut, bbfirst, Parent: cellStyle.BackColor));
 
-        using var penBorder = new Pen(border);
-
-        if (bbfirst)
-        {
-            ExButtonRenderer.DrawDropDownButton(graphics, dropButton, backbut, borbut, arrow);
-            graphics.DrawRectangle(penBorder, cellBounds.X, cellBounds.Y, cellBounds.Width - 1, cellBounds.Height - 1);
-        }
-        else
-        {
-            graphics.DrawRectangle(penBorder, cellBounds.X, cellBounds.Y, cellBounds.Width - 1, cellBounds.Height - 1);
-            ExButtonRenderer.DrawDropDownButton(graphics, dropButton, backbut, borbut, arrow);
-        }
-
-        TextRenderer.DrawText(graphics, formattedText, cellStyle.Font, textStart, fore, back,
+        // text bez pozadia - plocha comba vo vzhladoch je plocha tlacidla Windows, nie farba stylu
+        TextRenderer.DrawText(graphics, formattedText, cellStyle.Font, textStart, fore,
             DataGridView.RightToLeft == RightToLeft.Yes ? TextFormatFlags.Right : TextFormatFlags.Default);
 
         _drawing = false;

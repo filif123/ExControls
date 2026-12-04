@@ -29,8 +29,9 @@ public class ExCalendar : Control, IExControl, IThemeable
         ExThemer.KeepDefaults(this, theme, nameof(BackColor), nameof(ForeColor), nameof(HeaderForeColor), nameof(DayOfWeekForeColor),
             nameof(ArrowColor), nameof(BorderColor), nameof(TrailingForeColor), nameof(WeekNumberForeColor), nameof(DisabledForeColor),
             nameof(HoverBackColor), nameof(HighlightColor), nameof(HighlightForeColor), nameof(TodayBorderColor));
-        DefaultStyle = theme.UseSystemStyle;
-        if (theme.UseSystemStyle)
+        ExThemer.KeepDefaults(this, theme, nameof(Look));
+        Look = ExThemer.ResolveLook(Look, theme);
+        if (theme.Look == ExLook.System)
             return;
 
         BackColor = theme.BoxBackColor;
@@ -62,7 +63,9 @@ public class ExCalendar : Control, IExControl, IThemeable
         Today
     }
 
-    private bool _defaultStyle;
+    private ExLook _look;
+
+    private bool IsSystemLook => _look == ExLook.System;
     private DateTime _selectionDate;
     private DateTime _displayMonth;
     private DateTime _minDate;
@@ -121,7 +124,6 @@ public class ExCalendar : Control, IExControl, IThemeable
                  ControlStyles.ResizeRedraw | ControlStyles.Selectable | ControlStyles.UserMouse, true);
         SetStyle(ControlStyles.StandardDoubleClick, false);
 
-        _defaultStyle = true;
         _selectionDate = DateTime.Today;
         _displayMonth = new DateTime(_selectionDate.Year, _selectionDate.Month, 1);
         _minDate = new DateTime(1753, 1, 1);
@@ -426,25 +428,52 @@ public class ExCalendar : Control, IExControl, IThemeable
     /// <inheritdoc />
     [Browsable(true)]
     [ExCategory(CategoryType.Appearance)]
-    [DefaultValue(true)]
-    [ExDescription("Default style of the Control.")]
-    public bool DefaultStyle
+    [DefaultValue(ExLook.System)]
+    [ExDescription("Look of the control: Windows draws it (System) or it draws itself like a Windows 10 or Windows 11 control.")]
+    public ExLook Look
     {
-        get => _defaultStyle;
+        get => _look;
         set
         {
-            if (_defaultStyle == value)
+            if (_look == value)
                 return;
-            _defaultStyle = value;
+            _look = value;
             Invalidate();
-            OnDefaultStyleChanged();
+            OnLookChanged();
         }
     }
 
-    /// <summary>Occurs when the <see cref="IExControl.DefaultStyle" /> property changes.</summary>
+    /// <summary>Occurs when the <see cref="Look" /> property changes.</summary>
     [ExCategory("Changed Property")]
-    [ExDescription("Occurs when the DefaultStyle property changes.")]
-    public event EventHandler? DefaultStyleChanged;
+    [ExDescription("Occurs when the Look property changes.")]
+    public event EventHandler? LookChanged;
+
+    /// <summary>Raises the <see cref="LookChanged" /> event.</summary>
+    protected virtual void OnLookChanged() => LookChanged?.Invoke(this, EventArgs.Empty);
+
+    /// <summary>
+    /// Gets or sets whether Windows draws the control. Obsolete: use <see cref="Look" />; <see langword="false" /> keeps
+    /// a custom look or sets the look of the running Windows version.
+    /// </summary>
+    [Obsolete(ExLookCompat.DefaultStyleMessage)]
+    [Browsable(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+    public bool DefaultStyle
+    {
+        get => IsSystemLook;
+        set => Look = ExLookCompat.FromDefaultStyle(value, Look);
+    }
+
+    /// <summary>Occurs when the <see cref="Look" /> property changes. Obsolete: use <see cref="LookChanged" />.</summary>
+    [Obsolete(ExLookCompat.DefaultStyleChangedMessage)]
+    [Browsable(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    public event EventHandler? DefaultStyleChanged
+    {
+        add => LookChanged += value;
+        remove => LookChanged -= value;
+    }
 
     /// <inheritdoc />
     [DefaultValue(typeof(Color), "White")]
@@ -690,9 +719,6 @@ public class ExCalendar : Control, IExControl, IThemeable
     /// <summary>Raises the <see cref="DisplayMonthChanged" /> event.</summary>
     /// <param name="e">An <see cref="EventArgs" /> that contains the event data.</param>
     protected virtual void OnDisplayMonthChanged(EventArgs e) => DisplayMonthChanged?.Invoke(this, e);
-
-    /// <summary>Raises the <see cref="DefaultStyleChanged" /> event.</summary>
-    protected virtual void OnDefaultStyleChanged() => DefaultStyleChanged?.Invoke(this, EventArgs.Empty);
 
     #endregion
 
@@ -1014,7 +1040,7 @@ public class ExCalendar : Control, IExControl, IThemeable
 
     private Palette GetPalette()
     {
-        if (_defaultStyle)
+        if (IsSystemLook)
             return new Palette
             {
                 Back = SystemColors.Window,

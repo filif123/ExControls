@@ -414,7 +414,7 @@ public partial class ExDockManager : Control, IThemeable
 
         ExThemer.KeepDefaults(this, theme, nameof(BackColor), nameof(ForeColor));
         ExThemer.KeepDefaults(_document, theme, nameof(BackColor), nameof(ForeColor));
-        if (!theme.UseSystemStyle)
+        if (theme.Look != ExLook.System)
         {
             BackColor = theme.PanelBackColor;
             ForeColor = theme.PanelForeColor;

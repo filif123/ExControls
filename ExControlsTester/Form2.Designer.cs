@@ -51,7 +51,7 @@
             exTextBox1.BackColor = SystemColors.GrayText;
             exTextBox1.BorderColor = Color.SandyBrown;
             exTextBox1.BorderStyle = BorderStyle.FixedSingle;
-            exTextBox1.DefaultStyle = false;
+            exTextBox1.Look = ExLook.Windows10;
             exTextBox1.DisabledBackColor = SystemColors.Control;
             exTextBox1.DisabledBorderColor = SystemColors.InactiveBorder;
             exTextBox1.DisabledForeColor = SystemColors.GrayText;
@@ -68,7 +68,7 @@
             exListBox1.BackColor = SystemColors.GrayText;
             exListBox1.BorderColor = Color.IndianRed;
             exListBox1.BorderStyle = BorderStyle.FixedSingle;
-            exListBox1.DefaultStyle = false;
+            exListBox1.Look = ExLook.Windows10;
             exListBox1.DisabledBackColor = SystemColors.Control;
             exListBox1.DisabledBorderColor = SystemColors.InactiveBorder;
             exListBox1.DisabledForeColor = SystemColors.GrayText;
@@ -103,14 +103,14 @@
             // 
             // 
             // 
-            exDateTimePicker1.Calendar.DefaultStyle = false;
+            exDateTimePicker1.Calendar.Look = ExLook.Windows10;
             exDateTimePicker1.Calendar.HighlightColor = Color.Empty;
             exDateTimePicker1.Calendar.HighlightForeColor = Color.Empty;
             exDateTimePicker1.Calendar.Location = new Point(0, 0);
             exDateTimePicker1.Calendar.Name = "";
             exDateTimePicker1.Calendar.TabIndex = 0;
             exDateTimePicker1.Calendar.TodayBorderColor = Color.Empty;
-            exDateTimePicker1.DefaultStyle = false;
+            exDateTimePicker1.Look = ExLook.Windows10;
             exDateTimePicker1.DisabledBackColor = SystemColors.Control;
             exDateTimePicker1.DisabledForeColor = SystemColors.GrayText;
             exDateTimePicker1.HighlightColor = SystemColors.Highlight;

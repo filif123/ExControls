@@ -16,11 +16,12 @@ public class DataGridViewExComboBoxColumn : DataGridViewComboBoxColumn, IThemeab
             ExThemer.KeepDefaults(style, theme, nameof(ExComboBoxStyle.ForeColor), nameof(ExComboBoxStyle.BackColor),
                 nameof(ExComboBoxStyle.BorderColor), nameof(ExComboBoxStyle.ArrowColor), nameof(ExComboBoxStyle.ButtonBackColor),
                 nameof(ExComboBoxStyle.ButtonBorderColor), nameof(ExComboBoxStyle.ButtonRenderFirst));
-        DefaultStyle = theme.UseSystemStyle;
-        if (theme.UseSystemStyle)
+        ExThemer.KeepDefaults(this, theme, nameof(Look));
+        Look = ExThemer.ResolveLook(Look, theme);
+        if (theme.Look == ExLook.System)
             return;
 
-        DropDownBackColor = theme.PanelBackColor;
+        DropDownBackColor = theme.BoxBackColor;
         DropDownSelectedBackColor = theme.HighlightBackColor;
         StyleNormal.ForeColor = theme.ButtonForeColor;
         StyleNormal.BackColor = theme.ButtonBackColor;
@@ -42,7 +43,6 @@ public class DataGridViewExComboBoxColumn : DataGridViewComboBoxColumn, IThemeab
     public DataGridViewExComboBoxColumn()
     {
         CellTemplate = new DataGridViewExComboBoxCell();
-        DefaultStyle = true;
         DropDownSelectedBackColor = SystemColors.Highlight;
         DropDownBackColor = Color.White;
 
@@ -116,22 +116,35 @@ public class DataGridViewExComboBoxColumn : DataGridViewComboBoxColumn, IThemeab
     private DataGridViewExComboBoxCell ExComboBoxCellTemplate => (DataGridViewExComboBoxCell)CellTemplate!;
 
     /// <summary>
-    /// Default style of the Control
+    /// Gets or sets the look of the cells like <see cref="ExComboBox.Look" />.
     /// </summary>
     [Browsable(true)]
     [ExCategory(CategoryType.Appearance)]
-    [DefaultValue(true)]
-    [Description("Default style of the Control.")]
-    public bool DefaultStyle
+    [DefaultValue(ExLook.System)]
+    [Description("Look of the cells: Windows draws them (System) or they draw themselves like Windows 10 or Windows 11 controls.")]
+    public ExLook Look
     {
-        get => ExComboBoxCellTemplate.DefaultStyle;
+        get => ExComboBoxCellTemplate.Look;
         set
         {
-            if (DefaultStyle == value)
+            if (Look == value)
                 return;
-            ExComboBoxCellTemplate.DefaultStyle = value;
-            ForEachCell(cell => cell.DefaultStyle = value);
+            ExComboBoxCellTemplate.Look = value;
+            ForEachCell(cell => cell.Look = value);
         }
+    }
+
+    /// <summary>
+    /// Gets or sets whether Windows draws the cells of the column. Obsolete: use <see cref="Look" />.
+    /// </summary>
+    [Obsolete(ExLookCompat.DefaultStyleMessage)]
+    [Browsable(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+    public bool DefaultStyle
+    {
+        get => Look == ExLook.System;
+        set => Look = ExLookCompat.FromDefaultStyle(value, Look);
     }
 
     /// <summary>

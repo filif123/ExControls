@@ -29,6 +29,7 @@ public partial class TitleBarForm : ExForm
         miWindow.DropDownItems.Add(new ToolStripSeparator());
         miWindow.DropDownItems.Add("&Dock manager…", null, (_, _) => new DockForm().Show(this));
         miWindow.DropDownItems.Add("&Späť a znovu…", null, (_, _) => new UndoRedoForm().Show(this));
+        miWindow.DropDownItems.Add("&Vzhľady prvkov…", null, (_, _) => new LooksForm().Show(this));
         ApplyTesterTheme(miDarkTheme.Checked);
         UpdateState();
     }

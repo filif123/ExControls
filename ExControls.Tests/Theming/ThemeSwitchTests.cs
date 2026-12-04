@@ -21,7 +21,7 @@ public class ThemeSwitchTests
         MarkColor = Color.Orange, LabelForeColor = Color.Silver
     };
 
-    private static readonly ExTheme Light = new() { UseSystemStyle = true };
+    private static readonly ExTheme Light = new() { Look = ExLook.System };
 
     // RichTextBox zapise zmenu farby textu do RTF a do svojej historie spat - vedlajsi ucinok prvku, nie temy
     private static readonly HashSet<string> SideEffects = new(StringComparer.Ordinal) { "Rtf", "Modified", "CanUndo", "UndoActionName" };

@@ -19,7 +19,8 @@ public class ExThemerTests
     {
         PanelBackColor = Color.FromArgb(30, 30, 30), PanelForeColor = Color.White,
         ButtonBackColor = Color.FromArgb(60, 60, 60), ButtonForeColor = Color.Gainsboro,
-        BorderColor = Color.Gray, HighlightBackColor = Color.SteelBlue, BoxBackColor = Color.Black, BoxForeColor = Color.White
+        BorderColor = Color.Gray, HighlightBackColor = Color.SteelBlue, BoxBackColor = Color.Black, BoxForeColor = Color.White,
+        AccentColor = Color.Orange
     };
 
     [ClassInitialize]
@@ -40,9 +41,9 @@ public class ExThemerTests
 
         ExThemer.Apply(button, Dark);
 
-        Assert.IsFalse(button.DefaultStyle);
+        Assert.AreNotEqual(ExLook.System, button.Look);
         Assert.AreEqual(Dark.ButtonBackColor, button.BackColor);
-        Assert.AreEqual(Dark.HighlightBackColor, button.ExFlatAppearance.MouseOverBackColor);
+        Assert.AreEqual(Dark.AccentColor, button.AccentColor);
     }
 
     [TestMethod]
@@ -51,9 +52,9 @@ public class ExThemerTests
         using var button = new ExButton();
         var before = button.BackColor;
 
-        ExThemer.Apply(button, new ExTheme { UseSystemStyle = true, ButtonBackColor = Color.Red });
+        ExThemer.Apply(button, new ExTheme { Look = ExLook.System, ButtonBackColor = Color.Red });
 
-        Assert.IsTrue(button.DefaultStyle);
+        Assert.AreEqual(ExLook.System, button.Look);
         Assert.AreEqual(before, button.BackColor);
     }
 

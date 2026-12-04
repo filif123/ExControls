@@ -27,12 +27,12 @@ internal sealed class ExGroupBoxDesigner : DesignerParentControlBase<ExGroupBox>
             }
         }
 
-        public bool DefaultStyle
+        public ExLook Look
         {
-            get => Host.DefaultStyle;
+            get => Host.Look;
             set
             {
-                SetProperty(nameof(DefaultStyle), value);
+                SetProperty(nameof(Look), value);
                 DesignerActionService.Refresh(Host);
             }
         }
@@ -53,7 +53,7 @@ internal sealed class ExGroupBoxDesigner : DesignerParentControlBase<ExGroupBox>
             {
                 new DesignerActionHeaderItem("Basic"),
                 new DesignerActionPropertyItem(nameof(Text), "Header text:", "Basic"),
-                new DesignerActionPropertyItem(nameof(DefaultStyle), "Default style", "Basic"),
+                new DesignerActionPropertyItem(nameof(Look), "Look", "Basic"),
                 new DesignerActionPropertyItem(nameof(Dock), "Dock:", string.Empty)
             };
             return items;

@@ -76,8 +76,8 @@ public class ExDropDownButton : ExButton
     {
         base.ApplyTheme(theme);
         // sipka ma farbu textu tlacidla - inak by v tmavej teme ostala cierna
-        ArrowColor = theme.UseSystemStyle ? SystemColors.ControlText : theme.ButtonForeColor;
-        DisabledArrowColor = theme.UseSystemStyle ? SystemColors.GrayText : Color.FromArgb(110, theme.ButtonForeColor);
+        ArrowColor = theme.Look == ExLook.System ? SystemColors.ControlText : theme.ButtonForeColor;
+        DisabledArrowColor = theme.Look == ExLook.System ? SystemColors.GrayText : Color.FromArgb(110, theme.ButtonForeColor);
         // ponuka nie je ContextMenuStrip ziadneho prvku, tema by ju inak nenasla
         if (DropDownMenu is not null)
             ExThemer.Apply(DropDownMenu, theme);
@@ -100,14 +100,13 @@ public class ExDropDownButton : ExButton
     {
         base.OnPaint(pevent);
 
-        if (DropDownMenu == null) 
+        if (DropDownMenu == null)
             return;
-        
-        var arrowX = ClientRectangle.Width - 14;
-        var arrowY = ClientRectangle.Height / 2 - 1;
 
-        using var brush = Enabled ? new SolidBrush(ArrowColor) : new SolidBrush(DisabledArrowColor);
-        var arrows = new Point[] { new(arrowX, arrowY), new(arrowX + 7, arrowY), new(arrowX + 3, arrowY + 4) };
-        pevent.Graphics.FillPolygon(brush, arrows);
+        // sipka ako v combo boxe vzhladu (v systemovom vzhlade podla verzie Windows) pri pravom okraji
+        var width = LogicalToDeviceUnits(21);
+        var bounds = new Rectangle(ClientRectangle.Width - width, 0, width, ClientRectangle.Height);
+        var look = Look == ExLook.System ? ExTools.WindowsLook : Look;
+        ExRenderer.For(look).DrawDropDownArrow(pevent.Graphics, bounds, Enabled ? ArrowColor : DisabledArrowColor, DeviceDpi / 96f);
     }
 }

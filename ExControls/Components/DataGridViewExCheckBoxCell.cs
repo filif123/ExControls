@@ -12,17 +12,18 @@ public class DataGridViewExCheckBoxCell : DataGridViewCheckBoxCell
     /// </summary>
     public DataGridViewExCheckBoxCell()
     {
-        DefaultStyle = true;
         BorderColor = Color.Black;
         MarkColor = Color.Black;
         SquareBackColor = Color.White;
         HighlightColor = Color.FromArgb(0, 120, 215);
+        AccentColor = ExColors.Windows11Accent;
+        AccentForeColor = Color.White;
     }
 
     /// <summary>
-    /// Default style of the Control
+    /// Gets or sets the look of the cell like <see cref="ExCheckBox.Look" />.
     /// </summary>
-    public bool DefaultStyle
+    public ExLook Look
     {
         get;
         set
@@ -30,6 +31,17 @@ public class DataGridViewExCheckBoxCell : DataGridViewCheckBoxCell
             field = value;
             DataGridView?.InvalidateColumn(ColumnIndex);
         }
+    }
+
+    /// <summary>
+    /// Gets or sets whether Windows draws the cell. Obsolete: use <see cref="Look" />.
+    /// </summary>
+    [Obsolete(ExLookCompat.DefaultStyleMessage)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    public bool DefaultStyle
+    {
+        get => Look == ExLook.System;
+        set => Look = ExLookCompat.FromDefaultStyle(value, Look);
     }
 
     /// <summary>
@@ -84,15 +96,43 @@ public class DataGridViewExCheckBoxCell : DataGridViewCheckBoxCell
         }
     }
 
+    /// <summary>
+    /// Fill of a checked box in the Windows 11 look, border and mark under the mouse in the Windows 10 look (<see cref="Look" />).
+    /// </summary>
+    public Color AccentColor
+    {
+        get;
+        set
+        {
+            field = value;
+            DataGridView?.InvalidateColumn(ColumnIndex);
+        }
+    }
+
+    /// <summary>
+    /// Mark on the <see cref="AccentColor" /> fill in the Windows 11 look (<see cref="Look" />).
+    /// </summary>
+    public Color AccentForeColor
+    {
+        get;
+        set
+        {
+            field = value;
+            DataGridView?.InvalidateColumn(ColumnIndex);
+        }
+    }
+
     /// <inheritdoc />
     public override object Clone()
     {
         var cell = (DataGridViewExCheckBoxCell)base.Clone();
-        cell.DefaultStyle = DefaultStyle;
+        cell.Look = Look;
         cell.BorderColor = BorderColor;
         cell.MarkColor = MarkColor;
         cell.SquareBackColor = SquareBackColor;
         cell.HighlightColor = HighlightColor;
+        cell.AccentColor = AccentColor;
+        cell.AccentForeColor = AccentForeColor;
         return cell;
     }
 
@@ -105,7 +145,7 @@ public class DataGridViewExCheckBoxCell : DataGridViewCheckBoxCell
         DataGridViewAdvancedBorderStyle advancedBorderStyle,
         DataGridViewPaintParts paintParts)
     {
-        if (DefaultStyle)
+        if (Look == ExLook.System)
         {
             base.Paint(graphics, clipBounds, cellBounds, rowIndex, elementState, value, formattedValue, errorText, cellStyle, advancedBorderStyle, paintParts);
             return;
@@ -123,49 +163,21 @@ public class DataGridViewExCheckBoxCell : DataGridViewCheckBoxCell
         if ((paintParts & DataGridViewPaintParts.Border) == DataGridViewPaintParts.Border)
             PaintBorder(graphics, clipBounds, cellBounds, cellStyle, advancedBorderStyle);
 
-        var pt = GetCheckBoxPoint(cellBounds);
-        var rect = new Rectangle(pt, new Size(16, 16));
-        using var background = new SolidBrush(SquareBackColor);
-        graphics.FillRectangle(background, rect);
-
-        Color colorMark;
-        if (_hover)
-            colorMark = HighlightColor;
-        else
-            colorMark = elementState != DataGridViewElementStates.ReadOnly ? MarkColor : Color.DimGray;
-
-        Color colorBorder;
-        if (_hover)
-            colorBorder = HighlightColor;
-        else
-            colorBorder = elementState != DataGridViewElementStates.ReadOnly ? BorderColor : Color.DimGray;
-
-        var bs = ButtonState.Normal;
-
-        if (formattedValue is bool val) 
-            bs = !val ? ButtonState.Normal : ButtonState.Checked;
-
-        //mark
-        if (bs == ButtonState.Checked)
-        {
-            using var brushMark = new SolidBrush(colorMark);
-            using var penMark = new Pen(brushMark, 2);
-            graphics.DrawLine(penMark, pt.X + 3, pt.Y + 8, pt.X + 6, pt.Y + 11);
-            graphics.DrawLine(penMark, pt.X + 6, pt.Y + 11, pt.X + 12, pt.Y + 5);
-            graphics.FillRectangle(brushMark, pt.X + 6, pt.Y + 12, 1, 1);
-        }
-
-        //border
-        using var border = new SolidBrush(colorBorder);
-        using var penborder = new Pen(border);
-        var rectb = new Rectangle(pt, new Size(15, 15));
-        graphics.DrawRectangle(penborder, rectb);
+        var renderer = ExRenderer.For(Look);
+        var size = renderer.GetCheckBoxSize((DataGridView?.DeviceDpi ?? 96) / 96f);
+        var box = new Rectangle(GetCheckBoxPoint(cellBounds, size), size);
+        // bunka len na citanie ma znacku sivu ako zakazany checkbox
+        var state = _hover ? ExControlState.Hot
+            : elementState == DataGridViewElementStates.ReadOnly ? ExControlState.Disabled
+            : ExControlState.Normal;
+        var check = formattedValue is true ? CheckState.Checked : CheckState.Unchecked;
+        renderer.DrawCheckBox(graphics, box, check, state, new CheckColors(BorderColor, SquareBackColor, MarkColor, HighlightColor, Color.DimGray, AccentColor, AccentForeColor));
     }
 
-    private static Point GetCheckBoxPoint(Rectangle cellBounds)
+    private static Point GetCheckBoxPoint(Rectangle cellBounds, Size size)
     {
-        var x = cellBounds.Width / 2 - 8;
-        var y = cellBounds.Height / 2 - 8;
+        var x = cellBounds.Width / 2 - size.Width / 2;
+        var y = cellBounds.Height / 2 - size.Height / 2;
 
         if (x < 0) x = 0;
         if (y < 0) y = 0;
@@ -176,7 +188,7 @@ public class DataGridViewExCheckBoxCell : DataGridViewCheckBoxCell
     /// <inheritdoc />
     protected override void OnMouseMove(DataGridViewCellMouseEventArgs e)
     {
-        if (DefaultStyle)
+        if (Look == ExLook.System)
         {
             base.OnMouseMove(e);
             return;
@@ -192,7 +204,7 @@ public class DataGridViewExCheckBoxCell : DataGridViewCheckBoxCell
     /// <inheritdoc />
     protected override void OnMouseLeave(int rowIndex)
     {
-        if (DefaultStyle)
+        if (Look == ExLook.System)
         {
             base.OnMouseLeave(rowIndex);
             return;

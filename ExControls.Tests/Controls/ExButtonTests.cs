@@ -1,43 +1,29 @@
 namespace ExControls.Tests.Controls;
 
 /// <summary>
-/// Border of ExButton in the custom style: focus and hover temporarily change the border color, BorderColor meanwhile returns
-/// the original color and the original border comes back afterwards.
+/// ExButton in the Windows 10 look: the button under the mouse gets the border color from ExFlatAppearance, BorderColor keeps
+/// the original color and the original border comes back afterwards; the disabled text stays readable.
 /// </summary>
 [TestClass]
 public class ExButtonTests
 {
     [TestMethod]
-    public void Zameranie_RamikFarbouZamerania_BorderColorVraciPovodnu()
+    public void PrechodMysou_OkrajFarbouPodMysouAPoOdchodePovodny()
     {
         using var button = CreateButton();
 
-        button.RaiseGotFocus();
-
-        Assert.AreEqual(Color.Blue, NativeBorderColor(button));
-        Assert.AreEqual(Color.Red, button.ExFlatAppearance.BorderColor);
-    }
-
-    [TestMethod]
-    public void PrechodMysouPocasZamerania_PoOdchodeMysiAStrateZamerania_PovodnyRamik()
-    {
-        using var button = CreateButton();
-
-        button.RaiseGotFocus();
         button.RaiseMouseEnter();
-        Assert.AreEqual(Color.Green, NativeBorderColor(button));
-        button.RaiseMouseLeave();
-        Assert.AreEqual(Color.Blue, NativeBorderColor(button));
-        button.RaiseLostFocus();
-
-        Assert.AreEqual(Color.Red, NativeBorderColor(button));
+        Assert.AreEqual(Color.Green.ToArgb(), BorderPixel(button));
         Assert.AreEqual(Color.Red, button.ExFlatAppearance.BorderColor);
+        button.RaiseMouseLeave();
+
+        Assert.AreEqual(Color.Red.ToArgb(), BorderPixel(button));
     }
 
     [TestMethod]
     public void NeaktivneTlacidlo_VlastnyVzhladNaTmavomPozadi_TextJeSvetlejsiAkoPozadie()
     {
-        using var button = new ExButton { DefaultStyle = false, Enabled = false, Text = "Odstranit", Size = new Size(120, 30) };
+        using var button = new ExButton { Look = ExLook.Windows10, Enabled = false, Text = "Odstranit", Size = new Size(120, 30) };
         button.BackColor = Color.FromArgb(45, 45, 48);
         button.ForeColor = Color.FromArgb(241, 241, 241);
         button.ExFlatAppearance.BorderColor = Color.FromArgb(67, 67, 70);
@@ -69,22 +55,23 @@ public class ExButtonTests
 
     private static TestButton CreateButton()
     {
-        var button = new TestButton { DefaultStyle = false };
+        var button = new TestButton { Look = ExLook.Windows10, Size = new Size(80, 30) };
         button.ExFlatAppearance.BorderColor = Color.Red;
         button.ExFlatAppearance.MouseOverBorderColor = Color.Green;
         button.ExFlatAppearance.FocusBorderColor = Color.Blue;
         return button;
     }
 
-    // skutocna farba ramika - ExButton.FlatAppearance je zastarana, preto cez ButtonBase
-    private static Color NativeBorderColor(ButtonBase button) => button.FlatAppearance.BorderColor;
+    // farba v strede laveho okraja tlacidla nakresleneho do bitmapy
+    private static int BorderPixel(Control button)
+    {
+        using var bitmap = new Bitmap(button.Width, button.Height);
+        button.DrawToBitmap(bitmap, new Rectangle(Point.Empty, bitmap.Size));
+        return bitmap.GetPixel(0, button.Height / 2).ToArgb();
+    }
 
     private sealed class TestButton : ExButton
     {
-        public void RaiseGotFocus() => OnGotFocus(EventArgs.Empty);
-
-        public void RaiseLostFocus() => OnLostFocus(EventArgs.Empty);
-
         public void RaiseMouseEnter() => OnMouseEnter(EventArgs.Empty);
 
         public void RaiseMouseLeave() => OnMouseLeave(EventArgs.Empty);

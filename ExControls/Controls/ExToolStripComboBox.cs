@@ -17,21 +17,23 @@ public class ExToolStripComboBox : ToolStripControlHost, IThemeable
     public void ApplyTheme(ExTheme theme)
     {
         ExThemer.KeepDefaults(ComboBox, theme, nameof(ComboBox.BackColor), nameof(ComboBox.ForeColor),
-            nameof(ComboBox.DropDownSelectedRowBackColor), nameof(ComboBox.DropDownBackColor));
+            nameof(ComboBox.DropDownSelectedRowBackColor), nameof(ComboBox.DropDownSelectedRowForeColor), nameof(ComboBox.DropDownBackColor));
         ExThemer.KeepDefaults(ComboBox.StyleNormal, theme, nameof(ExComboBoxStyle.BackColor), nameof(ExComboBoxStyle.ForeColor),
             nameof(ExComboBoxStyle.BorderColor), nameof(ExComboBoxStyle.ArrowColor));
         ExThemer.KeepDefaults(ComboBox.StyleSelected, theme, nameof(ExComboBoxStyle.BorderColor), nameof(ExComboBoxStyle.ButtonRenderFirst),
             nameof(ExComboBoxStyle.ButtonBackColor), nameof(ExComboBoxStyle.ButtonBorderColor));
         ExThemer.KeepDefaults(ComboBox.StyleHighlight, theme, nameof(ExComboBoxStyle.BorderColor), nameof(ExComboBoxStyle.ButtonBorderColor));
-        ComboBox.DefaultStyle = theme.UseSystemStyle;
-        if (theme.UseSystemStyle)
+        ExThemer.KeepDefaults(ComboBox, theme, nameof(ComboBox.Look));
+        ComboBox.Look = ExThemer.ResolveLook(ComboBox.Look, theme);
+        if (theme.Look == ExLook.System)
             return;
 
         // v paneli nastrojov ma pole farby tlacidla
         ComboBox.BackColor = theme.ButtonBackColor;
         ComboBox.ForeColor = theme.ButtonForeColor;
         ComboBox.DropDownSelectedRowBackColor = theme.HighlightBackColor;
-        ComboBox.DropDownBackColor = theme.PanelBackColor;
+        ComboBox.DropDownSelectedRowForeColor = theme.HighlightForeColor;
+        ComboBox.DropDownBackColor = theme.BoxBackColor;
         ComboBox.StyleNormal.BorderColor = theme.BorderColor;
         ComboBox.StyleNormal.ArrowColor = theme.BoxForeColor;
         ComboBox.StyleSelected.BorderColor = theme.HighlightBackColor;

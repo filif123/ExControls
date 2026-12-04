@@ -1,4 +1,3 @@
-using System.Drawing.Drawing2D;
 using ExControls.Controls;
 // ReSharper disable ClassWithVirtualMembersNeverInherited.Global
 // ReSharper disable MemberCanBePrivate.Global
@@ -21,24 +20,29 @@ public class ExRadioButton : RadioButton, IExControl, ICheckableExControl, IThem
     /// <inheritdoc />
     public void ApplyTheme(ExTheme theme)
     {
-        ExThemer.KeepDefaults(this, theme, nameof(BorderColor), nameof(BoxBackColor), nameof(MarkColor), nameof(HighlightColor));
-        DefaultStyle = theme.UseSystemStyle;
-        if (theme.UseSystemStyle)
+        ExThemer.KeepDefaults(this, theme, nameof(BorderColor), nameof(BoxBackColor), nameof(MarkColor), nameof(HighlightColor),
+            nameof(AccentColor), nameof(AccentForeColor));
+        ExThemer.KeepDefaults(this, theme, nameof(Look));
+        Look = ExThemer.ResolveLook(Look, theme);
+        if (theme.Look == ExLook.System)
             return;
 
         BorderColor = theme.MarkColor;
         BoxBackColor = theme.PanelBackColor;
         MarkColor = theme.MarkColor;
         HighlightColor = theme.HighlightBackColor;
+        AccentColor = theme.AccentColor;
+        AccentForeColor = theme.AccentForeColor;
     }
 
-    private const int BoxSize = 16;
     private const int BoxOffset = 3;
 
     private Color _borderColor;
     private Color _boxBackColor;
 
-    private bool _defaultStyle;
+    private ExLook _look;
+
+    private bool IsSystemLook => _look == ExLook.System;
     private Color _disabledForeColor;
     private Color _highlightColor;
     private bool _hover;
@@ -49,7 +53,6 @@ public class ExRadioButton : RadioButton, IExControl, ICheckableExControl, IThem
     /// </summary>
     public ExRadioButton()
     {
-        _defaultStyle = true;
         _borderColor = Color.Black;
         _markColor = Color.Black;
         _boxBackColor = Color.White;
@@ -160,27 +163,92 @@ public class ExRadioButton : RadioButton, IExControl, ICheckableExControl, IThem
         }
     }
 
-    /// <summary>Occurs when the <see cref="IExControl.DefaultStyle" /> property changes.</summary>
-    [ExCategory("Changed Property")]
-    [ExDescription("Occurs when the BorderColor property changes.")]
-    public event EventHandler? DefaultStyleChanged;
+    /// <summary>
+    /// Fill of a selected radio button in the Windows 11 look, border and dot under the mouse in the Windows 10 look (<see cref="Look" />).
+    /// </summary>
+    [Browsable(true)]
+    [ExCategory(CategoryType.Appearance)]
+    [DefaultValue(typeof(Color), "0, 103, 192")]
+    [ExDescription("Fill of a selected radio button in the Windows 11 look, border and dot under the mouse in the Windows 10 look.")]
+    public Color AccentColor
+    {
+        get;
+        set
+        {
+            if (field == value)
+                return;
+            field = value;
+            Invalidate();
+        }
+    } = ExColors.Windows11Accent;
+
+    /// <summary>
+    /// Mark on the <see cref="AccentColor" /> fill in the Windows 11 look (<see cref="Look" />).
+    /// </summary>
+    [Browsable(true)]
+    [ExCategory(CategoryType.Appearance)]
+    [DefaultValue(typeof(Color), "White")]
+    [ExDescription("Mark on the accent fill in the Windows 11 look.")]
+    public Color AccentForeColor
+    {
+        get;
+        set
+        {
+            if (field == value)
+                return;
+            field = value;
+            Invalidate();
+        }
+    } = Color.White;
 
     /// <inheritdoc />
     [Browsable(true)]
     [ExCategory(CategoryType.Appearance)]
-    [DefaultValue(true)]
-    [ExDescription("Default style of the Control.")]
-    public bool DefaultStyle
+    [DefaultValue(ExLook.System)]
+    [ExDescription("Look of the control: Windows draws it (System) or it draws itself like a Windows 10 or Windows 11 control.")]
+    public ExLook Look
     {
-        get => _defaultStyle;
+        get => _look;
         set
         {
-            if (_defaultStyle == value)
+            if (_look == value)
                 return;
-            _defaultStyle = value;
+            _look = value;
             Invalidate();
-            OnDefaultStyleChanged();
+            OnLookChanged();
         }
+    }
+
+    /// <summary>Occurs when the <see cref="Look" /> property changes.</summary>
+    [ExCategory("Changed Property")]
+    [ExDescription("Occurs when the Look property changes.")]
+    public event EventHandler? LookChanged;
+
+    /// <summary>Raises the <see cref="LookChanged" /> event.</summary>
+    protected virtual void OnLookChanged() => LookChanged?.Invoke(this, EventArgs.Empty);
+
+    /// <summary>
+    /// Gets or sets whether Windows draws the control. Obsolete: use <see cref="Look" />; <see langword="false" /> keeps
+    /// a custom look or sets the look of the running Windows version.
+    /// </summary>
+    [Obsolete(ExLookCompat.DefaultStyleMessage)]
+    [Browsable(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+    public bool DefaultStyle
+    {
+        get => IsSystemLook;
+        set => Look = ExLookCompat.FromDefaultStyle(value, Look);
+    }
+
+    /// <summary>Occurs when the <see cref="Look" /> property changes. Obsolete: use <see cref="LookChanged" />.</summary>
+    [Obsolete(ExLookCompat.DefaultStyleChangedMessage)]
+    [Browsable(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    public event EventHandler? DefaultStyleChanged
+    {
+        add => LookChanged += value;
+        remove => LookChanged -= value;
     }
 
     /// <summary>Occurs when the <see cref="DisabledForeColor" /> property changes.</summary>
@@ -213,7 +281,7 @@ public class ExRadioButton : RadioButton, IExControl, ICheckableExControl, IThem
     {
         base.OnCreateControl();
 
-        if (DefaultStyle) return;
+        if (IsSystemLook) return;
 
         SetStyle(ControlStyles.UserPaint, true);
         SetStyle(ControlStyles.ResizeRedraw, true);
@@ -222,41 +290,22 @@ public class ExRadioButton : RadioButton, IExControl, ICheckableExControl, IThem
     /// <inheritdoc />
     protected override void OnPaint(PaintEventArgs pevent)
     {
-        if (DefaultStyle || Appearance == Appearance.Button) //TODO support Button appearance
+        if (IsSystemLook || Appearance == Appearance.Button) //TODO support Button appearance
         {
             base.OnPaint(pevent);
             return;
         }
-        pevent.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
         pevent.Graphics.Clear(BackColor);
 
-        //Colors preparing
-        var colorMark = _hover ? HighlightColor : Enabled ? MarkColor : DisabledForeColor;
-        var colorBorder = _hover ? HighlightColor : Enabled ? BorderColor : DisabledForeColor;
-        var colorText = Enabled ? ForeColor : DisabledForeColor;
-        using var brushMark = new SolidBrush(colorMark);
-        using var background = new SolidBrush(BoxBackColor);
-        using var border = new SolidBrush(colorBorder);
-        using var penBorder = new Pen(border);
+        var renderer = ExRenderer.For(Look);
+        var rects = ExButtonRenderer.GetBoxAndTextRectangle(pevent.Graphics, this, renderer.GetRadioButtonSize(DeviceDpi / 96f).Width, BoxOffset);
+        TextRenderer.DrawText(pevent.Graphics, Text, Font, rects.TextRectangle.Location, Enabled ? ForeColor : DisabledForeColor);
 
-        //Positons and Size preparing
-        var rects = ExButtonRenderer.GetBoxAndTextRectangle(pevent.Graphics, this, BoxSize, BoxOffset);
-        var boxRec = rects.BoxRectangle;
-        boxRec.X += 1;
-        var textRec = rects.TextRectangle;
-        var rectBorder = new Rectangle(boxRec.Location, new Size(boxRec.Width - 1, boxRec.Height - 1));
-
-        //Text render
-        TextRenderer.DrawText(pevent.Graphics, Text, Font, textRec.Location, colorText);
-
-        //Box background render
-        pevent.Graphics.FillEllipse(background, boxRec);
-
-        //Box border render
-        pevent.Graphics.DrawEllipse(penBorder, rectBorder);
-
-        //Mark render
-        if (Checked) pevent.Graphics.FillEllipse(brushMark, boxRec.X + 3, boxRec.Y + 3, boxRec.Width - 7, boxRec.Height - 7);
+        var box = rects.BoxRectangle;
+        box.X += 1;
+        var state = _hover ? ExControlState.Hot : Enabled ? ExControlState.Normal : ExControlState.Disabled;
+        renderer.DrawRadioButton(pevent.Graphics, box, Checked, state,
+            new CheckColors(BorderColor, BoxBackColor, MarkColor, HighlightColor, DisabledForeColor, AccentColor, AccentForeColor));
     }
 
     /// <inheritdoc />
@@ -278,9 +327,6 @@ public class ExRadioButton : RadioButton, IExControl, ICheckableExControl, IThem
         _hover = false;
         Invalidate();
     }
-
-    /// <summary>Raises the <see cref="IExControl.DefaultStyleChanged" /> event.</summary>
-    protected virtual void OnDefaultStyleChanged() => DefaultStyleChanged?.Invoke(this, EventArgs.Empty);
 
     /// <summary>Raises the <see cref="DisabledForeColorChanged" /> event.</summary>
     protected virtual void OnDisabledForeColorChanged() => DisabledForeColorChanged?.Invoke(this, EventArgs.Empty);

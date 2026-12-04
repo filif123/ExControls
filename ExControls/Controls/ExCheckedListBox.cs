@@ -20,9 +20,10 @@ public class ExCheckedListBox : CheckedListBox, IExControl, IThemeable
     public void ApplyTheme(ExTheme theme)
     {
         ExThemer.KeepDefaults(this, theme, nameof(BackColor), nameof(ForeColor), nameof(BorderColor), nameof(SquareBackColor),
-            nameof(MarkColor), nameof(BorderStyle), nameof(FocusedBackColor), nameof(HighlightColor));
-        DefaultStyle = theme.UseSystemStyle;
-        if (!theme.UseSystemStyle)
+            nameof(MarkColor), nameof(BorderStyle), nameof(FocusedBackColor), nameof(HighlightColor), nameof(AccentColor), nameof(AccentForeColor));
+        ExThemer.KeepDefaults(this, theme, nameof(Look));
+        Look = ExThemer.ResolveLook(Look, theme);
+        if (theme.Look != ExLook.System)
         {
             BackColor = theme.BoxBackColor;
             ForeColor = theme.BoxForeColor;
@@ -34,15 +35,19 @@ public class ExCheckedListBox : CheckedListBox, IExControl, IThemeable
                 BorderStyle = BorderStyle.FixedSingle;
             FocusedBackColor = theme.BorderColor;
             HighlightColor = theme.HighlightBackColor;
+            AccentColor = theme.AccentColor;
+            AccentForeColor = theme.AccentForeColor;
         }
 
-        this.SetBorderColor(!theme.UseSystemStyle && BorderStyle != BorderStyle.None ? theme.BorderColor : null);
+        this.SetBorderColor(theme.Look != ExLook.System && BorderStyle != BorderStyle.None ? theme.BorderColor : null);
         this.SetDarkScrollBars(theme.DarkScrollBars);
     }
 
     private Color _borderColor;
 
-    private bool _defaultStyle;
+    private ExLook _look;
+
+    private bool IsSystemLook => _look == ExLook.System;
     private Color _disabledForeColor;
     private Color _focusedBackColor;
     private Color _highlightColor;
@@ -55,7 +60,6 @@ public class ExCheckedListBox : CheckedListBox, IExControl, IThemeable
     /// </summary>
     public ExCheckedListBox()
     {
-        _defaultStyle = true;
         _borderColor = Color.Black;
         _markColor = Color.Black;
         _squareBackColor = Color.White;
@@ -168,25 +172,98 @@ public class ExCheckedListBox : CheckedListBox, IExControl, IThemeable
         }
     }
 
-    /// <summary>Occurs when the <see cref="IExControl.DefaultStyle" /> property changes.</summary>
-    [ExCategory("Changed Property")]
-    [ExDescription("Occurs when the BorderColor property changes.")]
-    public event EventHandler? DefaultStyleChanged;
+    /// <summary>
+    /// Fill of a checked box in the Windows 11 look, border and mark under the mouse in the Windows 10 look (<see cref="Look" />).
+    /// </summary>
+    [Browsable(true)]
+    [ExCategory(CategoryType.Appearance)]
+    [DefaultValue(typeof(Color), "0, 103, 192")]
+    [ExDescription("Fill of a checked box in the Windows 11 look, border and mark under the mouse in the Windows 10 look.")]
+    public Color AccentColor
+    {
+        get;
+        set
+        {
+            if (field == value)
+                return;
+            field = value;
+            Invalidate();
+        }
+    } = ExColors.Windows11Accent;
+
+    /// <summary>
+    /// Mark on the <see cref="AccentColor" /> fill in the Windows 11 look (<see cref="Look" />).
+    /// </summary>
+    [Browsable(true)]
+    [ExCategory(CategoryType.Appearance)]
+    [DefaultValue(typeof(Color), "White")]
+    [ExDescription("Mark on the accent fill in the Windows 11 look.")]
+    public Color AccentForeColor
+    {
+        get;
+        set
+        {
+            if (field == value)
+                return;
+            field = value;
+            Invalidate();
+        }
+    } = Color.White;
 
     /// <inheritdoc />
     [Browsable(true)]
     [ExCategory(CategoryType.Appearance)]
-    [DefaultValue(true)]
-    [ExDescription("Default style of the Control.")]
-    public bool DefaultStyle
+    [DefaultValue(ExLook.System)]
+    [ExDescription("Look of the control: Windows draws it (System) or it draws itself like a Windows 10 or Windows 11 control.")]
+    public ExLook Look
     {
-        get => _defaultStyle;
+        get => _look;
         set
         {
-            _defaultStyle = value;
-            DrawMode = value ? DrawMode.Normal : DrawMode.OwnerDrawFixed;
+            if (_look == value)
+                return;
+            var wasSystem = IsSystemLook;
+            _look = value;
+            if (wasSystem != IsSystemLook)
+            {
+                DrawMode = IsSystemLook ? DrawMode.Normal : DrawMode.OwnerDrawFixed;
+            }
+
             Invalidate();
+            OnLookChanged();
         }
+    }
+
+    /// <summary>Occurs when the <see cref="Look" /> property changes.</summary>
+    [ExCategory("Changed Property")]
+    [ExDescription("Occurs when the Look property changes.")]
+    public event EventHandler? LookChanged;
+
+    /// <summary>Raises the <see cref="LookChanged" /> event.</summary>
+    protected virtual void OnLookChanged() => LookChanged?.Invoke(this, EventArgs.Empty);
+
+    /// <summary>
+    /// Gets or sets whether Windows draws the control. Obsolete: use <see cref="Look" />; <see langword="false" /> keeps
+    /// a custom look or sets the look of the running Windows version.
+    /// </summary>
+    [Obsolete(ExLookCompat.DefaultStyleMessage)]
+    [Browsable(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+    public bool DefaultStyle
+    {
+        get => IsSystemLook;
+        set => Look = ExLookCompat.FromDefaultStyle(value, Look);
+    }
+
+    /// <summary>Occurs when the <see cref="Look" /> property changes. Obsolete: use <see cref="LookChanged" />.</summary>
+    [Obsolete(ExLookCompat.DefaultStyleChangedMessage)]
+    [Browsable(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    public event EventHandler? DefaultStyleChanged
+    {
+        add => LookChanged += value;
+        remove => LookChanged -= value;
     }
 
     /// <inheritdoc />
@@ -194,7 +271,7 @@ public class ExCheckedListBox : CheckedListBox, IExControl, IThemeable
     {
         base.OnCreateControl();
 
-        if (!DefaultStyle)
+        if (!IsSystemLook)
             SetStyle(ControlStyles.ResizeRedraw, true);
         else
             SetStyle(ControlStyles.ResizeRedraw, true);
@@ -203,7 +280,7 @@ public class ExCheckedListBox : CheckedListBox, IExControl, IThemeable
     /// <inheritdoc />
     protected override void OnDrawItem(DrawItemEventArgs e)
     {
-        if (DefaultStyle)
+        if (IsSystemLook)
         {
             base.OnDrawItem(e);
             return;
@@ -216,32 +293,15 @@ public class ExCheckedListBox : CheckedListBox, IExControl, IThemeable
         using var bc = new SolidBrush(focus ? FocusedBackColor : BackColor);
         e.Graphics.FillRectangle(bc, r);
 
-        TextRenderer.DrawText(e.Graphics, Items[e.Index].ToString(), Font, new Point(r.X + 19, r.Y), Enabled ? ForeColor : DisabledForeColor);
+        var renderer = ExRenderer.For(Look);
+        var size = renderer.GetCheckBoxSize(DeviceDpi / 96f);
+        // stvorcek zvisle v strede polozky
+        var box = new Rectangle(r.X + 1, e.Bounds.Y + (e.Bounds.Height - size.Height) / 2, size.Width, size.Height);
+        TextRenderer.DrawText(e.Graphics, Items[e.Index].ToString(), Font, new Point(box.Right + 2, r.Y), Enabled ? ForeColor : DisabledForeColor);
 
-        var pt = new Point(r.X + 1, r.Y + 1);
-        var rect = new Rectangle(pt, new Size(16, 16));
-
-        using var background = new SolidBrush(SquareBackColor);
-        e.Graphics.FillRectangle(background, rect);
-
-        var colorMark = _hoverIndex == e.Index ? HighlightColor : Enabled ? MarkColor : DisabledForeColor;
-        var colorBorder = _hoverIndex == e.Index ? HighlightColor : Enabled ? BorderColor : DisabledForeColor;
-
-        //mark
-        if (GetItemCheckState(e.Index) == CheckState.Checked)
-        {
-            using var brushMark = new SolidBrush(colorMark);
-            using var penMark = new Pen(brushMark, 2);
-            e.Graphics.DrawLine(penMark, r.X + 3 + 1, r.Y + 7 + 1, r.X + 6 + 1, r.Y + 10 + 1);
-            e.Graphics.DrawLine(penMark, r.X + 6 + 1, r.Y + 10 + 1, r.X + 12 + 1, r.Y + 4 + 1);
-            e.Graphics.FillRectangle(brushMark, r.X + 6 + 1, r.Y + 12, 1, 1);
-        }
-
-        //border
-        using var border = new SolidBrush(colorBorder);
-        using var penborder = new Pen(border);
-        var rectb = new Rectangle(pt, new Size(15, 15));
-        e.Graphics.DrawRectangle(penborder, rectb);
+        var state = _hoverIndex == e.Index ? ExControlState.Hot : Enabled ? ExControlState.Normal : ExControlState.Disabled;
+        renderer.DrawCheckBox(e.Graphics, box, GetItemCheckState(e.Index), state,
+            new CheckColors(BorderColor, SquareBackColor, MarkColor, HighlightColor, DisabledForeColor, AccentColor, AccentForeColor));
     }
 
     /// <inheritdoc />
@@ -249,7 +309,7 @@ public class ExCheckedListBox : CheckedListBox, IExControl, IThemeable
     {
         // udalost MouseMove aj vo vlastnom style (napr. napoveda polozky v okne)
         base.OnMouseMove(e);
-        if (DefaultStyle)
+        if (IsSystemLook)
             return;
 
         var index = IndexFromPoint(e.Location);
@@ -278,13 +338,7 @@ public class ExCheckedListBox : CheckedListBox, IExControl, IThemeable
     protected override void OnMouseLeave(EventArgs e)
     {
         base.OnMouseLeave(e);
-        if (!DefaultStyle)
+        if (!IsSystemLook)
             SetHoverIndex(-1);
-    }
-
-    /// <summary>Raises the <see cref="IExControl.DefaultStyleChanged" /> event.</summary>
-    protected virtual void OnDefaultStyleChanged()
-    {
-        DefaultStyleChanged?.Invoke(this, EventArgs.Empty);
     }
 }

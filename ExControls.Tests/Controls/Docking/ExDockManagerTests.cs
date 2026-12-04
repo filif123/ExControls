@@ -338,7 +338,7 @@ public class ExDockManagerTests
         Assert.AreEqual(dark.PanelBackColor, manager.Document.BackColor);
         Assert.AreEqual(dark.PanelBackColor, manager.Colors.Back);
 
-        manager.ApplyTheme(new ExTheme { UseSystemStyle = true });
+        manager.ApplyTheme(new ExTheme { Look = ExLook.System });
 
         Assert.AreEqual(SystemColors.Control, analysis.BackColor);
         Assert.AreEqual(SystemColors.Control, manager.Colors.Back);

@@ -31,10 +31,10 @@ public class ExTreeView : TreeView, IThemeable
         ExThemer.KeepDefaults(this, theme, nameof(BorderStyle));
         BackColor = theme.BoxBackColor;
         ForeColor = theme.BoxForeColor;
-        if (!theme.UseSystemStyle && BorderStyle != BorderStyle.None)
+        if (theme.Look != ExLook.System && BorderStyle != BorderStyle.None)
             BorderStyle = BorderStyle.FixedSingle;
 
-        this.SetBorderColor(!theme.UseSystemStyle && BorderStyle != BorderStyle.None ? theme.BorderColor : null);
+        this.SetBorderColor(theme.Look != ExLook.System && BorderStyle != BorderStyle.None ? theme.BorderColor : null);
         this.SetDarkScrollBars(theme.DarkScrollBars);
     }
 

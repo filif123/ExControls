@@ -17,17 +17,18 @@ public class ExNumericUpDown : NumericUpDown, IExControl, IThemeable
     /// <inheritdoc />
     public void ApplyTheme(ExTheme theme)
     {
-        ExThemer.KeepDefaults(this, theme, nameof(BorderStyle), nameof(BackColor), nameof(ForeColor), nameof(ArrowsColor), nameof(BorderColor), nameof(HighlightColor), nameof(SelectedButtonColor));
-        DefaultStyle = theme.UseSystemStyle;
-        if (theme.UseSystemStyle)
+        ExThemer.KeepDefaults(this, theme, nameof(BorderStyle), nameof(BackColor), nameof(ForeColor), nameof(ArrowsColor), nameof(BorderColor),
+            nameof(AccentColor));
+        ExThemer.KeepDefaults(this, theme, nameof(Look));
+        Look = ExThemer.ResolveLook(Look, theme);
+        if (theme.Look == ExLook.System)
             return;
 
         BackColor = theme.BoxBackColor;
         ForeColor = theme.BoxForeColor;
         ArrowsColor = theme.ButtonForeColor;
         BorderColor = theme.BorderColor;
-        HighlightColor = theme.HighlightBackColor;
-        SelectedButtonColor = theme.HighlightBackColor;
+        AccentColor = theme.AccentColor;
     }
 
     private readonly UpDownButtons _newButtonUpDown;
@@ -35,7 +36,9 @@ public class ExNumericUpDown : NumericUpDown, IExControl, IThemeable
     private Color _arrowsColor;
     private Color _borderColor;
 
-    private bool _defaultStyle;
+    private ExLook _look;
+
+    private bool IsSystemLook => _look == ExLook.System;
     private Color _highlightColor;
     private bool _hover;
     private bool _selected;
@@ -56,9 +59,7 @@ public class ExNumericUpDown : NumericUpDown, IExControl, IThemeable
         _newButtonUpDown.TabStop = false;
         _newButtonUpDown.Size = new Size(defaultButtonsWidth, PreferredHeight);
         _newButtonUpDown.UpDown += OnUpDown;
-        _newButtonUpDown.Dock = DockStyle.Right;
 
-        _defaultStyle = true;
         _borderColor = Color.Gainsboro;
         _arrowsColor = Color.Black;
         _highlightColor = SystemColors.Highlight;
@@ -70,7 +71,8 @@ public class ExNumericUpDown : NumericUpDown, IExControl, IThemeable
     }
 
     /// <summary>
-    /// Color of the Control's border when mouse is over the Control
+    /// Color of the Control's border when mouse is over the Control. Not used by the Windows 10 and Windows 11 looks
+    /// (<see cref="Look" />): the border does not change, like in Windows.
     /// </summary>
     [Browsable(true)]
     [ExCategory(CategoryType.Appearance)]
@@ -121,7 +123,8 @@ public class ExNumericUpDown : NumericUpDown, IExControl, IThemeable
     }
 
     /// <summary>
-    /// Color the Up and Down buttons when they are selected
+    /// Color the Up and Down buttons when they are selected. Not used by the Windows 10 and Windows 11 looks
+    /// (<see cref="Look" />): the pressed button is drawn like in Windows.
     /// </summary>
     [Browsable(true)]
     [ExCategory(CategoryType.Appearance)]
@@ -136,6 +139,26 @@ public class ExNumericUpDown : NumericUpDown, IExControl, IThemeable
             Invalidate();
         }
     }
+
+    /// <summary>
+    /// Border of the Up and Down buttons under the mouse in the Windows 10 and Windows 11 looks (<see cref="Look" />); the
+    /// background under the mouse is tinted with it.
+    /// </summary>
+    [Browsable(true)]
+    [ExCategory(CategoryType.Appearance)]
+    [DefaultValue(typeof(Color), "0, 103, 192")]
+    [ExDescription("Border of the Up and Down buttons under the mouse in the Windows 10 and Windows 11 looks.")]
+    public Color AccentColor
+    {
+        get;
+        set
+        {
+            if (field == value)
+                return;
+            field = value;
+            Invalidate(true);
+        }
+    } = ExColors.Windows11Accent;
 
     /// <summary>Gets or sets the background color for the text box portion of the spin box (also known as an up-down control).</summary>
     /// <returns>A <see cref="System.Drawing.Color" /> that represents the background color of the text box portion of the spin box.</returns>
@@ -153,37 +176,72 @@ public class ExNumericUpDown : NumericUpDown, IExControl, IThemeable
         }
     }
 
-    /// <summary>Occurs when the <see cref="IExControl.DefaultStyle" /> property changes.</summary>
-    [ExCategory("Changed Property")]
-    [ExDescription("Occurs when the BorderColor property changes.")]
-    public event EventHandler? DefaultStyleChanged;
-
     /// <inheritdoc />
     [Browsable(true)]
     [ExCategory(CategoryType.Appearance)]
-    [DefaultValue(true)]
-    [ExDescription("Default style of the Control.")]
-    public bool DefaultStyle
+    [DefaultValue(ExLook.System)]
+    [ExDescription("Look of the control: Windows draws it (System) or it draws itself like a Windows 10 or Windows 11 control.")]
+    public ExLook Look
     {
-        get => _defaultStyle;
+        get => _look;
         set
         {
-            _defaultStyle = value;
-
-            if (value)
+            if (_look == value)
+                return;
+            var wasSystem = IsSystemLook;
+            _look = value;
+            if (wasSystem != IsSystemLook)
             {
-                Controls.Remove(_newButtonUpDown);
-                Controls.Add(_originalButtonUpDown);
-            }
-            else
-            {
-                Controls.Remove(_originalButtonUpDown);
-                Controls.Add(_newButtonUpDown);
-                BorderStyle = BorderStyle.FixedSingle;
+                if (IsSystemLook)
+                {
+                    Controls.Remove(_newButtonUpDown);
+                    Controls.Add(_originalButtonUpDown);
+                }
+                else
+                {
+                    Controls.Remove(_originalButtonUpDown);
+                    Controls.Add(_newButtonUpDown);
+                    BorderStyle = BorderStyle.FixedSingle;
+                }
             }
 
-            Invalidate();
+            PerformLayout();
+
+            Invalidate(true);
+            OnLookChanged();
         }
+    }
+
+    /// <summary>Occurs when the <see cref="Look" /> property changes.</summary>
+    [ExCategory("Changed Property")]
+    [ExDescription("Occurs when the Look property changes.")]
+    public event EventHandler? LookChanged;
+
+    /// <summary>Raises the <see cref="LookChanged" /> event.</summary>
+    protected virtual void OnLookChanged() => LookChanged?.Invoke(this, EventArgs.Empty);
+
+    /// <summary>
+    /// Gets or sets whether Windows draws the control. Obsolete: use <see cref="Look" />; <see langword="false" /> keeps
+    /// a custom look or sets the look of the running Windows version.
+    /// </summary>
+    [Obsolete(ExLookCompat.DefaultStyleMessage)]
+    [Browsable(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+    public bool DefaultStyle
+    {
+        get => IsSystemLook;
+        set => Look = ExLookCompat.FromDefaultStyle(value, Look);
+    }
+
+    /// <summary>Occurs when the <see cref="Look" /> property changes. Obsolete: use <see cref="LookChanged" />.</summary>
+    [Obsolete(ExLookCompat.DefaultStyleChangedMessage)]
+    [Browsable(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    public event EventHandler? DefaultStyleChanged
+    {
+        add => LookChanged += value;
+        remove => LookChanged -= value;
     }
 
     private void TextBox_MouseEnter(object? sender, EventArgs e) => UpdateHover();
@@ -197,7 +255,7 @@ public class ExNumericUpDown : NumericUpDown, IExControl, IThemeable
     /// </summary>
     private void UpdateHover()
     {
-        if (DefaultStyle)
+        if (IsSystemLook)
             return;
 
         var hover = _selected || (IsHandleCreated && ClientRectangle.Contains(PointToClient(MousePosition)));
@@ -227,23 +285,46 @@ public class ExNumericUpDown : NumericUpDown, IExControl, IThemeable
     {
         base.OnPaint(e);
 
-        if (DefaultStyle)
+        if (IsSystemLook)
             return;
 
         DrawInternal(e.Graphics);
     }
 
+    // ram sa pod mysou ani s fokusom nemeni (ako NumericUpDown vo Windows), zakazany je svetlejsi
     private void DrawInternal(Graphics g)
     {
         g.Clear(BackColor);
-        using var p = new Pen(_hover || _selected ? HighlightColor : BorderColor);
-        g.DrawRectangle(p, 0, 0, Width - 1, Height - 1);
+        DrawFrame(g, ClientRectangle);
+    }
+
+    // ram pola (vo vzhlade Windows 11 zaobleny); tlacidla ho kreslia tiez - posunuty do svojich suradnic
+    private void DrawFrame(Graphics g, Rectangle bounds) =>
+        ExRenderer.For(Look).DrawFieldFrame(g, bounds, Parent?.BackColor ?? BackColor,
+            Enabled ? BorderColor : ExColors.Blend(BorderColor, BackColor, 0.5), DeviceDpi / 96f);
+
+    /// <inheritdoc />
+    protected override void OnLayout(LayoutEventArgs e)
+    {
+        base.OnLayout(e);
+
+        // vola sa uz z konstruktora NumericUpDown, pred vytvorenim tlacidiel
+        if (_newButtonUpDown is null || _originalButtonUpDown is null)
+            return;
+
+        // tlacidla na mieste povodnych (sirka podla DPI, strana podla UpDownAlign) vo vnutri ramu ako vo Windows s temou -
+        // bez temy by povodne siahali cez ram, ukotvene vpravo by ram prekryli
+        var border = BorderStyle == BorderStyle.None ? 0 : 1;
+        var inner = Rectangle.Inflate(ClientRectangle, -border, -border);
+        var original = _originalButtonUpDown.Bounds;
+        _newButtonUpDown.Bounds = Rectangle.FromLTRB(Math.Max(original.Left, inner.Left), inner.Top,
+            Math.Min(original.Right, inner.Right), inner.Bottom);
     }
 
     /// <inheritdoc />
     protected override void OnMouseEnter(EventArgs e)
     {
-        if (DefaultStyle)
+        if (IsSystemLook)
         {
             base.OnMouseEnter(e);
             return;
@@ -255,7 +336,7 @@ public class ExNumericUpDown : NumericUpDown, IExControl, IThemeable
     /// <inheritdoc />
     protected override void OnMouseLeave(EventArgs e)
     {
-        if (DefaultStyle)
+        if (IsSystemLook)
         {
             base.OnMouseLeave(e);
             return;
@@ -267,7 +348,7 @@ public class ExNumericUpDown : NumericUpDown, IExControl, IThemeable
     /// <inheritdoc />
     protected override void OnGotFocus(EventArgs e)
     {
-        if (DefaultStyle)
+        if (IsSystemLook)
         {
             base.OnGotFocus(e);
             return;
@@ -284,7 +365,7 @@ public class ExNumericUpDown : NumericUpDown, IExControl, IThemeable
     /// <inheritdoc />
     protected override void OnLostFocus(EventArgs e)
     {
-        if (DefaultStyle)
+        if (IsSystemLook)
         {
             base.OnLostFocus(e);
             return;
@@ -301,7 +382,7 @@ public class ExNumericUpDown : NumericUpDown, IExControl, IThemeable
     /// <inheritdoc />
     protected override void OnEnter(EventArgs e)
     {
-        if (DefaultStyle)
+        if (IsSystemLook)
         {
             base.OnEnter(e);
             return;
@@ -318,7 +399,7 @@ public class ExNumericUpDown : NumericUpDown, IExControl, IThemeable
     /// <inheritdoc />
     protected override void OnLeave(EventArgs e)
     {
-        if (DefaultStyle)
+        if (IsSystemLook)
         {
             base.OnLeave(e);
             return;
@@ -330,12 +411,6 @@ public class ExNumericUpDown : NumericUpDown, IExControl, IThemeable
             _hover = IsHandleCreated && ClientRectangle.Contains(PointToClient(MousePosition));
             Invalidate(true);
         }
-    }
-
-    /// <summary>Raises the <see cref="IExControl.DefaultStyleChanged" /> event.</summary>
-    protected virtual void OnDefaultStyleChanged()
-    {
-        DefaultStyleChanged?.Invoke(this, EventArgs.Empty);
     }
 
     private sealed class UpDownButtons : Control
@@ -522,53 +597,23 @@ public class ExNumericUpDown : NumericUpDown, IExControl, IThemeable
         {
             g.Clear(_parent.BackColor);
 
-            if (_pushed != ButtonId.None)
-            {
-                using var selected = new SolidBrush(_parent.SelectedButtonColor);
-                if (_pushed == ButtonId.Up)
-                    g.FillRectangle(selected, 0, 0, Width, Height / 2);
-                else
-                    g.FillRectangle(selected, 0, Height / 2, Width - 1, Height / 2);
-            }
+            var renderer = ExRenderer.For(_parent.Look);
+            var colors = new ButtonColors(_parent.BackColor, _parent.BorderColor, _parent.AccentColor, _parent.BackColor);
+            var scale = DeviceDpi / 96f;
+            var (up, down) = renderer.SplitSpin(ClientRectangle);
+            renderer.DrawSpinButton(g, up, true, StateOf(ButtonId.Up), colors, _parent.ArrowsColor, scale);
+            renderer.DrawSpinButton(g, down, false, StateOf(ButtonId.Down), colors, _parent.ArrowsColor, scale);
+            // zaoblene rohy ramu pola zasahuju do tlacidiel
+            _parent.DrawFrame(g, new Rectangle(-Left, -Top, _parent.Width, _parent.Height));
+        }
 
-            using var sbUnhovered = new SolidBrush(_parent.BorderColor);
-            using var sbHovered = new SolidBrush(_parent.HighlightColor);
-            using var pUn = new Pen(sbUnhovered);
-            using var pHo = new Pen(sbHovered);
+        private ExControlState StateOf(ButtonId button)
+        {
+            if (!_parent.Enabled)
+                return ExControlState.Disabled;
 
-            switch (_mouseOver)
-            {
-                case ButtonId.Up:
-                    g.DrawRectangle(pUn, 0, Height / 2, Width - 1, Height / 2 - 1);
-                    g.DrawRectangle(pHo, 0, 0, Width - 1, Height / 2);
-                    break;
-                case ButtonId.Down:
-                    g.DrawRectangle(pUn, 0, 0, Width - 1, Height / 2);
-                    g.DrawRectangle(pHo, 0, Height / 2, Width - 1, Height / 2 - 1);
-                    break;
-                case ButtonId.None:
-                    g.DrawRectangle(pUn, 0, 0, Width - 1, Height / 2);
-                    g.DrawRectangle(pUn, 0, Height / 2, Width - 1, Height / 2 - 1);
-                    break;
-            }
-
-            if (_parent._hover)
-            {
-                g.DrawRectangle(pHo, 0, 0, Width - 1, Height - 1);
-                //g.DrawLine(pUn, 0, 1, 0, Height - 2);
-            }
-
-            var arrowX = ClientRectangle.Width - 12;
-            var arrowYu = ClientRectangle.Height / 2 - 4;
-            var arrowYd = ClientRectangle.Height / 2 + 4;
-
-            using Brush brush = new SolidBrush(_parent.Enabled ? _parent.ArrowsColor : Color.DimGray);
-
-            Point[] arrowUp = { new(arrowX, arrowYu), new(arrowX + 6, arrowYu), new(arrowX + 3, arrowYu - 4) };
-            Point[] arrowDown = { new(arrowX + 1, arrowYd), new(arrowX + 6, arrowYd), new(arrowX + 3, arrowYd + 3) };
-
-            g.FillPolygon(brush, arrowUp);
-            g.FillPolygon(brush, arrowDown);
+            var state = _mouseOver == button ? ExControlState.Hot : ExControlState.Normal;
+            return _pushed == button ? state | ExControlState.Pressed : state;
         }
 
         private void OnUpDown(UpDownEventArgs upevent)

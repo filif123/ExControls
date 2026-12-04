@@ -21,7 +21,7 @@ public class DataGridViewExCheckBoxColumnTests
         for (var row = 0; row < grid.Rows.Count; row++)
         {
             var cell = (DataGridViewExCheckBoxCell)grid.Rows.SharedRow(row).Cells[column.Index];
-            Assert.IsFalse(cell.DefaultStyle, $"row {row}");
+            Assert.AreNotEqual(ExLook.System, cell.Look, $"row {row}");
             Assert.AreEqual(Color.Red, cell.BorderColor, $"row {row}");
             Assert.AreEqual(Color.Green, cell.MarkColor, $"row {row}");
             Assert.AreEqual(Color.Blue, cell.SquareBackColor, $"row {row}");

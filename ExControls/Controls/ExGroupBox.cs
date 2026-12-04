@@ -24,7 +24,8 @@ public class ExGroupBox : GroupBox, IExControl, IThemeable
     public void ApplyTheme(ExTheme theme)
     {
         ExThemer.Apply(Controls, theme);
-        DefaultStyle = theme.UseSystemStyle;
+        ExThemer.KeepDefaults(this, theme, nameof(Look));
+        Look = ExThemer.ResolveLook(Look, theme);
         BackColor = theme.PanelBackColor;
         ForeColor = theme.PanelForeColor;
         BorderThickness = 1;
@@ -33,7 +34,14 @@ public class ExGroupBox : GroupBox, IExControl, IThemeable
 
     private Color _borderColor;
     private int _borderThickness;
-    private bool _defaultStyle;
+
+    // poloha nadpisu pri 96 dpi podla GroupBoxRenderer
+    private const int CaptionTextX = 6;
+    private const int CaptionGapX = 8;
+
+    private ExLook _look;
+
+    private bool IsSystemLook => _look == ExLook.System;
     private Color _disabledForeColor;
 
     /// <summary>
@@ -41,7 +49,6 @@ public class ExGroupBox : GroupBox, IExControl, IThemeable
     /// </summary>
     public ExGroupBox()
     {
-        _defaultStyle = true;
         _borderThickness = 1;
         _borderColor = Color.LightGray;
         _disabledForeColor = SystemColors.GrayText;
@@ -127,27 +134,54 @@ public class ExGroupBox : GroupBox, IExControl, IThemeable
         }
     }
 
-    /// <summary>Occurs when the <see cref="DefaultStyle" /> property changes.</summary>
-    [ExCategory("Changed Property")]
-    [ExDescription("Occurs when the DefaultStyle property changes.")]
-    public event EventHandler? DefaultStyleChanged;
-
     /// <inheritdoc />
     [Browsable(true)]
     [ExCategory(CategoryType.Appearance)]
-    [DefaultValue(true)]
-    [ExDescription("Default style of the Control.")]
-    public bool DefaultStyle
+    [DefaultValue(ExLook.System)]
+    [ExDescription("Look of the control: Windows draws it (System) or it draws itself like a Windows 10 or Windows 11 control.")]
+    public ExLook Look
     {
-        get => _defaultStyle;
+        get => _look;
         set
         {
-            if (_defaultStyle == value)
+            if (_look == value)
                 return;
-            _defaultStyle = value;
+            _look = value;
             Invalidate();
-            OnDefaultStyleChanged();
+            OnLookChanged();
         }
+    }
+
+    /// <summary>Occurs when the <see cref="Look" /> property changes.</summary>
+    [ExCategory("Changed Property")]
+    [ExDescription("Occurs when the Look property changes.")]
+    public event EventHandler? LookChanged;
+
+    /// <summary>Raises the <see cref="LookChanged" /> event.</summary>
+    protected virtual void OnLookChanged() => LookChanged?.Invoke(this, EventArgs.Empty);
+
+    /// <summary>
+    /// Gets or sets whether Windows draws the control. Obsolete: use <see cref="Look" />; <see langword="false" /> keeps
+    /// a custom look or sets the look of the running Windows version.
+    /// </summary>
+    [Obsolete(ExLookCompat.DefaultStyleMessage)]
+    [Browsable(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+    public bool DefaultStyle
+    {
+        get => IsSystemLook;
+        set => Look = ExLookCompat.FromDefaultStyle(value, Look);
+    }
+
+    /// <summary>Occurs when the <see cref="Look" /> property changes. Obsolete: use <see cref="LookChanged" />.</summary>
+    [Obsolete(ExLookCompat.DefaultStyleChangedMessage)]
+    [Browsable(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    public event EventHandler? DefaultStyleChanged
+    {
+        add => LookChanged += value;
+        remove => LookChanged -= value;
     }
 
     /// <summary>Occurs when the <see cref="BorderColor" /> property changes.</summary>
@@ -178,38 +212,31 @@ public class ExGroupBox : GroupBox, IExControl, IThemeable
     /// <inheritdoc />
     protected override void OnPaint(PaintEventArgs e)
     {
-        if (DefaultStyle)
+        if (IsSystemLook)
         {
             base.OnPaint(e);
             return;
         }
 
-        using Brush borderBrush = new SolidBrush(BorderColor);
-        using var borderPen = new Pen(borderBrush, BorderThickness);
+        using var borderPen = new Pen(BorderColor, BorderThickness);
         borderPen.DashStyle = BorderStyle;
-        SizeF strSize = TextRenderer.MeasureText(e.Graphics, Text, Font);
-        var rect = new Rectangle(ClientRectangle.X, ClientRectangle.Y + (int)(strSize.Height / 2), ClientRectangle.Width - 1,
-            ClientRectangle.Height - (int)(strSize.Height / 2) - 1);
-
         OnLineDrawing(new LinePenEventArgs(borderPen));
 
-        // Clear text and border
-        e.Graphics.Clear(BackColor);
+        var g = e.Graphics;
+        g.Clear(BackColor);
 
-        // Draw text
-        TextRenderer.DrawText(e.Graphics, Text, Font, new Point(Padding.Left, 0), Enabled ? ForeColor : DisabledForeColor);
+        // nadpis a medzera v ramiku ako GroupBox vo Windows: text od 6 px (TextRenderer pridava okraj), ciara prerusena
+        // od 8 px po koniec textu
+        var caption = Rectangle.Empty;
+        if (!string.IsNullOrEmpty(Text))
+        {
+            var textSize = TextRenderer.MeasureText(g, Text, Font);
+            TextRenderer.DrawText(g, Text, Font, new Point(LogicalToDeviceUnits(CaptionTextX), 0), Enabled ? ForeColor : DisabledForeColor);
+            caption = new Rectangle(LogicalToDeviceUnits(CaptionGapX), 0, Math.Max(0, textSize.Width - 3), textSize.Height);
+        }
 
-        // Drawing Border
-        //Left
-        e.Graphics.DrawLine(borderPen, rect.Location, new Point(rect.X, rect.Y + rect.Height));
-        //Right
-        e.Graphics.DrawLine(borderPen, new Point(rect.X + rect.Width, rect.Y), new Point(rect.X + rect.Width, rect.Y + rect.Height));
-        //Bottom
-        e.Graphics.DrawLine(borderPen, new Point(rect.X, rect.Y + rect.Height), new Point(rect.X + rect.Width, rect.Y + rect.Height));
-        //Top1
-        e.Graphics.DrawLine(borderPen, new Point(rect.X, rect.Y), new Point(rect.X + Padding.Left, rect.Y));
-        //Top2
-        e.Graphics.DrawLine(borderPen, new Point(rect.X + Padding.Left + (int)strSize.Width, rect.Y), new Point(rect.X + rect.Width, rect.Y));
+        var top = Font.Height / 2;
+        ExRenderer.For(Look).DrawGroupBox(g, new Rectangle(0, top, Width, Height - top), caption, borderPen);
     }
 
     /// <summary>Raises the <see cref="BorderColorChanged" /> event.</summary>
@@ -222,12 +249,6 @@ public class ExGroupBox : GroupBox, IExControl, IThemeable
     protected virtual void OnBorderThicknessChanged()
     {
         BorderThicknessChanged?.Invoke(this, EventArgs.Empty);
-    }
-
-    /// <summary>Raises the <see cref="DefaultStyleChanged" /> event.</summary>
-    protected virtual void OnDefaultStyleChanged()
-    {
-        DefaultStyleChanged?.Invoke(this, EventArgs.Empty);
     }
 
     /// <summary>Raises the <see cref="BorderStyleChanged" /> event.</summary>

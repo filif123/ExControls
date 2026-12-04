@@ -30,12 +30,14 @@ public class ExDateTimePicker : Control, IExControl, IThemeable
     {
         if (theme.TodayText is not null)
             Calendar.TodayText = theme.TodayText;
+        // kalendar najprv - zmena vzhladu vyberu prenesie vzhlad aj do kalendara a ten by si ho zapamatal ako povodny
+        ExThemer.Apply(Calendar, theme);
         ExThemer.KeepDefaults(this, theme, nameof(BackColor), nameof(ForeColor), nameof(BorderColor), nameof(ArrowColor),
             nameof(ButtonBackColor), nameof(HighlightColor), nameof(SelectedFieldBackColor), nameof(SelectedFieldForeColor),
-            nameof(DisabledBackColor), nameof(DisabledForeColor));
-        DefaultStyle = theme.UseSystemStyle;
-        ExThemer.Apply(Calendar, theme);
-        if (theme.UseSystemStyle)
+            nameof(DisabledBackColor), nameof(DisabledForeColor), nameof(AccentColor));
+        ExThemer.KeepDefaults(this, theme, nameof(Look));
+        Look = ExThemer.ResolveLook(Look, theme);
+        if (theme.Look == ExLook.System)
             return;
 
         BackColor = theme.BoxBackColor;
@@ -48,6 +50,7 @@ public class ExDateTimePicker : Control, IExControl, IThemeable
         SelectedFieldForeColor = theme.HighlightForeColor;
         DisabledBackColor = theme.BoxBackColor;
         DisabledForeColor = theme.BorderColor;
+        AccentColor = theme.AccentColor;
     }
 
     /// <summary>Minimum date the control accepts (same as <see cref="DateTimePicker.MinimumDateTime" />).</summary>
@@ -94,7 +97,9 @@ public class ExDateTimePicker : Control, IExControl, IThemeable
         SpinDown
     }
 
-    private bool _defaultStyle;
+    private ExLook _look;
+
+    private bool IsSystemLook => _look == ExLook.System;
     private DateTime _value;
     private bool _userHasSetValue;
     private DateTime _minDate;
@@ -145,7 +150,6 @@ public class ExDateTimePicker : Control, IExControl, IThemeable
                  ControlStyles.ResizeRedraw | ControlStyles.Selectable | ControlStyles.UserMouse | ControlStyles.FixedHeight, true);
         SetStyle(ControlStyles.StandardDoubleClick, false);
 
-        _defaultStyle = true;
         _value = DateTime.Now;
         _minDate = MinimumDateTime;
         _maxDate = MaximumDateTime;
@@ -434,26 +438,53 @@ public class ExDateTimePicker : Control, IExControl, IThemeable
     /// <inheritdoc />
     [Browsable(true)]
     [ExCategory(CategoryType.Appearance)]
-    [DefaultValue(true)]
-    [ExDescription("Default style of the Control.")]
-    public bool DefaultStyle
+    [DefaultValue(ExLook.System)]
+    [ExDescription("Look of the control: Windows draws it (System) or it draws itself like a Windows 10 or Windows 11 control.")]
+    public ExLook Look
     {
-        get => _defaultStyle;
+        get => _look;
         set
         {
-            if (_defaultStyle == value)
+            if (_look == value)
                 return;
-            _defaultStyle = value;
-            Calendar.DefaultStyle = value;
+            _look = value;
+            Calendar.Look = value;
             Invalidate();
-            OnDefaultStyleChanged();
+            OnLookChanged();
         }
     }
 
-    /// <summary>Occurs when the <see cref="IExControl.DefaultStyle" /> property changes.</summary>
+    /// <summary>Occurs when the <see cref="Look" /> property changes.</summary>
     [ExCategory("Changed Property")]
-    [ExDescription("Occurs when the DefaultStyle property changes.")]
-    public event EventHandler? DefaultStyleChanged;
+    [ExDescription("Occurs when the Look property changes.")]
+    public event EventHandler? LookChanged;
+
+    /// <summary>Raises the <see cref="LookChanged" /> event.</summary>
+    protected virtual void OnLookChanged() => LookChanged?.Invoke(this, EventArgs.Empty);
+
+    /// <summary>
+    /// Gets or sets whether Windows draws the control. Obsolete: use <see cref="Look" />; <see langword="false" /> keeps
+    /// a custom look or sets the look of the running Windows version.
+    /// </summary>
+    [Obsolete(ExLookCompat.DefaultStyleMessage)]
+    [Browsable(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+    public bool DefaultStyle
+    {
+        get => IsSystemLook;
+        set => Look = ExLookCompat.FromDefaultStyle(value, Look);
+    }
+
+    /// <summary>Occurs when the <see cref="Look" /> property changes. Obsolete: use <see cref="LookChanged" />.</summary>
+    [Obsolete(ExLookCompat.DefaultStyleChangedMessage)]
+    [Browsable(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    public event EventHandler? DefaultStyleChanged
+    {
+        add => LookChanged += value;
+        remove => LookChanged -= value;
+    }
 
     /// <inheritdoc />
     [DefaultValue(typeof(Color), "White")]
@@ -490,7 +521,8 @@ public class ExDateTimePicker : Control, IExControl, IThemeable
     }
 
     /// <summary>
-    /// Color of the border and of the pressed button when the mouse is over the control or it has focus.
+    /// Color of the border and of the pressed button when the mouse is over the control or it has focus. Not used by the
+    /// Windows 10 and Windows 11 looks (<see cref="Look" />): their states come from <see cref="AccentColor" />.
     /// </summary>
     [ExCategory(CategoryType.Appearance)]
     [DefaultValue(typeof(SystemColors), "Highlight")]
@@ -506,6 +538,25 @@ public class ExDateTimePicker : Control, IExControl, IThemeable
             Invalidate();
         }
     }
+
+    /// <summary>
+    /// Border of the field with focus and of the buttons under the mouse in the Windows 10 and Windows 11 looks
+    /// (<see cref="Look" />); the background of the buttons under the mouse is tinted with it.
+    /// </summary>
+    [ExCategory(CategoryType.Appearance)]
+    [DefaultValue(typeof(Color), "0, 103, 192")]
+    [ExDescription("Border of the field with focus and of the buttons under the mouse in the Windows 10 and Windows 11 looks.")]
+    public Color AccentColor
+    {
+        get;
+        set
+        {
+            if (field == value)
+                return;
+            field = value;
+            Invalidate();
+        }
+    } = ExColors.Windows11Accent;
 
     /// <summary>
     /// Color of the arrow(s) on the drop-down/spin button.
@@ -663,9 +714,6 @@ public class ExDateTimePicker : Control, IExControl, IThemeable
     /// <summary>Raises the <see cref="CloseUp" /> event.</summary>
     /// <param name="e">An <see cref="EventArgs" /> that contains the event data.</param>
     protected virtual void OnCloseUp(EventArgs e) => CloseUp?.Invoke(this, e);
-
-    /// <summary>Raises the <see cref="DefaultStyleChanged" /> event.</summary>
-    protected virtual void OnDefaultStyleChanged() => DefaultStyleChanged?.Invoke(this, EventArgs.Empty);
 
     #endregion
 
@@ -1144,7 +1192,7 @@ public class ExDateTimePicker : Control, IExControl, IThemeable
         var focused = Focused || _dropDownOpen;
 
         Color back, fore, border, arrow, buttonBack, selBack, selFore;
-        if (_defaultStyle)
+        if (IsSystemLook)
         {
             back = enabled ? SystemColors.Window : SystemColors.Control;
             fore = active ? SystemColors.WindowText : SystemColors.GrayText;
@@ -1169,7 +1217,9 @@ public class ExDateTimePicker : Control, IExControl, IThemeable
 
         // ramik + tlacidlo
         var drewStyled = false;
-        if (_defaultStyle && UseVisualStyles)
+        if (!IsSystemLook)
+            drewStyled = PaintLook(g, enabled, focused, back, arrow, buttonBack);
+        else if (UseVisualStyles)
             drewStyled = PaintVisualStyled(g, enabled, focused);
         if (!drewStyled)
         {
@@ -1185,17 +1235,24 @@ public class ExDateTimePicker : Control, IExControl, IThemeable
         // zaskrtavacie policko
         if (_showCheckBox)
         {
-            if (_defaultStyle && UseVisualStyles)
+            if (IsSystemLook && UseVisualStyles)
             {
                 var state = _checked
                     ? enabled ? CheckBoxState.CheckedNormal : CheckBoxState.CheckedDisabled
                     : enabled ? CheckBoxState.UncheckedNormal : CheckBoxState.UncheckedDisabled;
                 CheckBoxRenderer.DrawCheckBox(g, _checkRect.Location, state);
             }
+            else if (!IsSystemLook)
+            {
+                var accentFore = AccentColor.GetBrightness() > 0.6f ? Color.Black : Color.White;
+                ExRenderer.For(Look).DrawCheckBox(g, _checkRect, _checked ? CheckState.Checked : CheckState.Unchecked,
+                    enabled ? ExControlState.Normal : ExControlState.Disabled,
+                    new CheckColors(_borderColor, buttonBack, fore, _highlightColor, _disabledForeColor, AccentColor, accentFore));
+            }
             else
             {
-                using var brush = new SolidBrush(_defaultStyle ? SystemColors.Window : buttonBack);
-                using var pen = new Pen(_defaultStyle ? SystemColors.ControlDark : enabled ? _borderColor : _disabledForeColor);
+                using var brush = new SolidBrush(IsSystemLook ? SystemColors.Window : buttonBack);
+                using var pen = new Pen(IsSystemLook ? SystemColors.ControlDark : enabled ? _borderColor : _disabledForeColor);
                 g.FillRectangle(brush, _checkRect);
                 g.DrawRectangle(pen, _checkRect.X, _checkRect.Y, _checkRect.Width - 1, _checkRect.Height - 1);
                 if (_checked)
@@ -1232,6 +1289,55 @@ public class ExDateTimePicker : Control, IExControl, IThemeable
 
         g.ResetClip();
         base.OnPaint(e);
+    }
+
+    // vzhlad Windows 10 alebo 11: ram ako pole combo boxu na pisanie, tlacidla rendererom
+    private bool PaintLook(Graphics g, bool enabled, bool focused, Color back, Color arrow, Color buttonBack)
+    {
+        var renderer = ExRenderer.For(Look);
+        var scale = DeviceDpi / 96f;
+        var parent = Parent?.BackColor ?? back;
+        var state = !enabled ? ExControlState.Disabled
+            : (_hover ? ExControlState.Hot : ExControlState.Normal) | (focused ? ExControlState.Focused : ExControlState.Normal);
+        renderer.DrawPickerField(g, ClientRectangle, _buttonRect, state,
+            new ComboColors(back, _borderColor, arrow, buttonBack, _borderColor, false, AccentColor, parent),
+            () => PaintLookButtons(g, renderer, enabled, back, arrow, buttonBack, scale));
+        return true;
+    }
+
+    // tlacidla vo vnutri pola vo vzhlade Windows 10 alebo 11
+    private void PaintLookButtons(Graphics g, ExRenderer renderer, bool enabled, Color back, Color arrow, Color buttonBack, float scale)
+    {
+        var colors = new ButtonColors(buttonBack, _borderColor, AccentColor, back);
+        if (_showUpDown)
+        {
+            var (up, down) = renderer.SplitSpin(_buttonRect);
+            renderer.DrawSpinButton(g, up, true, PartState(Part.SpinUp, enabled), colors, arrow, scale);
+            renderer.DrawSpinButton(g, down, false, PartState(Part.SpinDown, enabled), colors, arrow, scale);
+        }
+        else if (_narrowButton)
+        {
+            renderer.DrawDropButton(g, _buttonRect, PartState(Part.DropButton, enabled), colors, arrow, scale);
+        }
+        else
+        {
+            // siroke tlacidlo s kalendarom ako DateTimePicker vo Windows, pod mysou s okrajom v akcente
+            var buttonState = PartState(Part.DropButton, enabled);
+            var fill = renderer.GetButtonFill(buttonState, colors);
+            var border = (buttonState & (ExControlState.Hot | ExControlState.Pressed)) != 0 ? AccentColor : fill;
+            ExButtonRenderer.DrawCalendarButton(g, _buttonRect, fill, border, arrow, scale);
+        }
+    }
+
+    private ExControlState PartState(Part part, bool enabled)
+    {
+        if (!enabled)
+            return ExControlState.Disabled;
+
+        var state = _hoverPart == part ? ExControlState.Hot : ExControlState.Normal;
+        if (_pressedPart == part || (part == Part.DropButton && _dropDownOpen))
+            state |= ExControlState.Pressed;
+        return state;
     }
 
     private bool PaintVisualStyled(Graphics g, bool enabled, bool focused)
@@ -1283,8 +1389,8 @@ public class ExDateTimePicker : Control, IExControl, IThemeable
     private void PaintDropButton(Graphics g, Color buttonBack, Color arrow, Color border)
     {
         var pressed = _pressedPart == Part.DropButton || _dropDownOpen;
-        var back = pressed && !_defaultStyle ? _highlightColor : buttonBack;
-        var arrowColor = pressed && !_defaultStyle ? _selectedFieldForeColor : arrow;
+        var back = pressed && !IsSystemLook ? _highlightColor : buttonBack;
+        var arrowColor = pressed && !IsSystemLook ? _selectedFieldForeColor : arrow;
         var buttonBorder = _hoverPart == Part.DropButton || pressed ? border : back;
         if (_narrowButton)
         {
@@ -1309,8 +1415,8 @@ public class ExDateTimePicker : Control, IExControl, IThemeable
 
     private void PaintSpinButton(Graphics g, Rectangle rect, bool up, bool pressed, bool hover, Color buttonBack, Color arrow, Color border)
     {
-        var back = pressed && !_defaultStyle ? _highlightColor : buttonBack;
-        var arrowColor = pressed && !_defaultStyle ? _selectedFieldForeColor : arrow;
+        var back = pressed && !IsSystemLook ? _highlightColor : buttonBack;
+        var arrowColor = pressed && !IsSystemLook ? _selectedFieldForeColor : arrow;
         using (var brush = new SolidBrush(back))
             g.FillRectangle(brush, rect);
         if (hover || pressed)

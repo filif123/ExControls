@@ -29,6 +29,9 @@ public partial class ExMessageBoxForm : Form
     public ExMessageBoxForm(ExMessageBoxStyle? style, MessageBoxIcon icon = MessageBoxIcon.None)
     {
         InitializeComponent();
+        // vo vysokom kontraste kresli okno Windows farbami kontrastnej temy - zo stylu ostanu len pisma
+        if (style is not null && ExThemer.IsHighContrast)
+            style = new ExMessageBoxStyle { LabelFont = style.LabelFont, ButtonsFont = style.ButtonsFont };
         Style = style;
         MessageIcon = icon;
 
@@ -46,24 +49,27 @@ public partial class ExMessageBoxForm : Form
         if (Style.LabelFont != null)
             lText.Font = Style.LabelFont;
 
-        if (Style.DefaultStyle.HasValue && !Style.DefaultStyle.Value)
-            foreach (Control control in flowLPFooter.Controls)
-                if (control is Button btn)
-                {
-                    btn.FlatStyle = FlatStyle.Flat;
-                    if (Style.ButtonBackColor.HasValue)
-                        btn.BackColor = Style.ButtonBackColor.Value;
-                    if (Style.ButtonForeColor.HasValue)
-                        btn.ForeColor = Style.ButtonForeColor.Value;
-                    if (Style.ButtonBorderColor.HasValue)
-                        btn.FlatAppearance.BorderColor = Style.ButtonBorderColor.Value;
-                    if (Style.ButtonBorderSize.HasValue)
-                        btn.FlatAppearance.BorderSize = Style.ButtonBorderSize.Value;
-                    if (Style.ButtonMouseDownColor.HasValue)
-                        btn.FlatAppearance.MouseDownBackColor = Style.ButtonMouseDownColor.Value;
-                    if (Style.ButtonMouseOverColor.HasValue)
-                        btn.FlatAppearance.MouseOverBackColor = Style.ButtonMouseOverColor.Value;
-                }
+        if (Style.Look is { } look && look != ExLook.System)
+            foreach (var btn in flowLPFooter.Controls.OfType<ExButton>())
+            {
+                if (Style.ButtonBackColor.HasValue)
+                    btn.BackColor = Style.ButtonBackColor.Value;
+                if (Style.ButtonForeColor.HasValue)
+                    btn.ForeColor = Style.ButtonForeColor.Value;
+                if (Style.ButtonBorderColor.HasValue)
+                    btn.ExFlatAppearance.BorderColor = Style.ButtonBorderColor.Value;
+                if (Style.ButtonBorderSize.HasValue)
+                    btn.ExFlatAppearance.BorderSize = Style.ButtonBorderSize.Value;
+                if (Style.ButtonMouseDownColor.HasValue)
+                    btn.ExFlatAppearance.MouseDownBackColor = Style.ButtonMouseDownColor.Value;
+                if (Style.ButtonMouseOverColor.HasValue)
+                    btn.ExFlatAppearance.MouseOverBackColor = Style.ButtonMouseOverColor.Value;
+                if (Style.ButtonFocusBorderColor.HasValue)
+                    btn.ExFlatAppearance.FocusBorderColor = Style.ButtonFocusBorderColor.Value;
+                if (Style.AccentColor.HasValue)
+                    btn.AccentColor = Style.AccentColor.Value;
+                btn.Look = look;
+            }
 
         if (Style.UseDarkTitleBar.HasValue && Style.UseDarkTitleBar.Value) this.SetImmersiveDarkMode(true);
     }

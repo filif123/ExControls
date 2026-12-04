@@ -22,47 +22,49 @@ public class ExComboBox : ComboBox, IExControl, IThemeable
     public void ApplyTheme(ExTheme theme)
     {
         // prvok s vlastnym vzhladom z navrhu ho ponecha aj pri systemovom vzhlade temy
-        ExThemer.KeepDefaults(this, theme, nameof(DefaultStyle), nameof(BackColor), nameof(ForeColor),
-            nameof(DropDownSelectedRowBackColor), nameof(DropDownBackColor));
+        ExThemer.KeepDefaults(this, theme, nameof(Look), nameof(BackColor), nameof(ForeColor),
+            nameof(DropDownSelectedRowBackColor), nameof(DropDownSelectedRowForeColor), nameof(DropDownBackColor), nameof(AccentColor));
         // BackColor a ForeColor prvku sa zapisuju aj do StyleNormal - obnovia sa az po nich
         ExThemer.KeepDefaults(StyleNormal, theme, nameof(ExComboBoxStyle.BackColor), nameof(ExComboBoxStyle.ForeColor),
-            nameof(ExComboBoxStyle.BorderColor), nameof(ExComboBoxStyle.ArrowColor), nameof(ExComboBoxStyle.ButtonBorderColor));
-        ExThemer.KeepDefaults(StyleSelected, theme, nameof(ExComboBoxStyle.BorderColor), nameof(ExComboBoxStyle.ButtonRenderFirst),
-            nameof(ExComboBoxStyle.ButtonBackColor), nameof(ExComboBoxStyle.ButtonBorderColor));
-        ExThemer.KeepDefaults(StyleHighlight, theme, nameof(ExComboBoxStyle.BorderColor), nameof(ExComboBoxStyle.ButtonBorderColor));
+            nameof(ExComboBoxStyle.BorderColor), nameof(ExComboBoxStyle.ArrowColor), nameof(ExComboBoxStyle.ButtonBackColor),
+            nameof(ExComboBoxStyle.ButtonBorderColor));
         ExThemer.KeepDefaults(StyleDisabled, theme, nameof(ExComboBoxStyle.BackColor), nameof(ExComboBoxStyle.ForeColor));
-        DefaultStyle = DefaultStyle && theme.UseSystemStyle;
+        Look = ExThemer.ResolveLook(Look, theme);
         UseDarkScrollBar = theme.DarkScrollBars;
-        if (DefaultStyle)
+        if (IsSystemLook)
             return;
 
         BackColor = theme.BoxBackColor;
         ForeColor = theme.BoxForeColor;
         DropDownSelectedRowBackColor = theme.HighlightBackColor;
-        DropDownBackColor = theme.PanelBackColor;
+        DropDownSelectedRowForeColor = theme.HighlightForeColor;
+        DropDownBackColor = theme.BoxBackColor;
+        AccentColor = theme.AccentColor;
         StyleNormal.BorderColor = theme.BorderColor;
         StyleNormal.ArrowColor = theme.BoxForeColor;
+        // combo box na vyber je vo vzhladoch tlacidlo so sipkou
+        StyleNormal.ButtonBackColor = theme.ButtonBackColor;
         StyleNormal.ButtonBorderColor = theme.BoxBackColor;
-        StyleSelected.BorderColor = theme.HighlightBackColor;
-        StyleSelected.ButtonRenderFirst = false;
-        StyleSelected.ButtonBackColor = theme.HighlightBackColor;
-        StyleSelected.ButtonBorderColor = theme.HighlightBackColor;
-        StyleHighlight.BorderColor = theme.HighlightBackColor;
-        StyleHighlight.ButtonBorderColor = theme.HighlightBackColor;
         StyleDisabled.BackColor = theme.BoxBackColor;
-        StyleDisabled.ForeColor = theme.BorderColor;
+        // zakazany text vybledne k pozadiu pola (farba okraja by na ploche tlacidla v tmavej teme zmizla)
+        StyleDisabled.ForeColor = ExThemer.DisabledTextColor(theme.BoxForeColor, theme.BoxBackColor);
     }
 
-    private bool _defaultStyle;
+    private ExLook _look;
+
+    private bool IsSystemLook => _look == ExLook.System;
     private bool _drawing;
     private Color _dropDownBackColor;
     private Color _dropDownSelectedRowBackColor;
+    private Color _dropDownSelectedRowForeColor;
 
     private bool _hover;
     private bool _selected;
 
     private SolidBrush _listbrush;
     private ComboBoxEdit? _editControl;
+    private Font? _fieldHeightFont;
+    private int _fieldHeight;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="ExComboBox" /> class in the default style.
@@ -70,7 +72,6 @@ public class ExComboBox : ComboBox, IExControl, IThemeable
     public ExComboBox()
     {
         SuspendLayout();
-        _defaultStyle = true;
 
         StyleNormal = new ExComboBoxStyle(StyleType.Normal);
         StyleHighlight = new ExComboBoxStyle(StyleType.Hover);
@@ -83,6 +84,7 @@ public class ExComboBox : ComboBox, IExControl, IThemeable
         StyleSelected.PropertyChanged += StyleOnPropertyChanged;
 
         _dropDownSelectedRowBackColor = SystemColors.Highlight;
+        _dropDownSelectedRowForeColor = SystemColors.HighlightText;
         _dropDownBackColor = Color.White;
 
         base.DoubleBuffered = true;
@@ -116,7 +118,8 @@ public class ExComboBox : ComboBox, IExControl, IThemeable
     public ExComboBoxStyle StyleNormal { get; set; }
 
     /// <summary>
-    /// Highlight style of the Control (when mouse is over control).
+    /// Highlight style of the Control (when mouse is over control). Not used by the Windows 10 and Windows 11 looks
+    /// (<see cref="Look" />): the hover state comes from <see cref="AccentColor" />.
     /// </summary>
     [Browsable(true)]
     [ExCategory(CategoryType.Appearance)]
@@ -128,7 +131,8 @@ public class ExComboBox : ComboBox, IExControl, IThemeable
     public ExComboBoxStyle StyleHighlight { get; set; }
 
     /// <summary>
-    /// Selected style of the Control (when control is selected).
+    /// Selected style of the Control (when control is selected). Not used by the Windows 10 and Windows 11 looks
+    /// (<see cref="Look" />): the focus state comes from <see cref="AccentColor" />.
     /// </summary>
     [Browsable(true)]
     [ExCategory(CategoryType.Appearance)]
@@ -152,6 +156,26 @@ public class ExComboBox : ComboBox, IExControl, IThemeable
     public ExComboBoxStyle StyleDisabled { get; set; }
 
     /// <summary>
+    /// Border of the combo box under the mouse and with focus in the Windows 10 and Windows 11 looks (<see cref="Look" />);
+    /// the background under the mouse is tinted with it.
+    /// </summary>
+    [Browsable(true)]
+    [ExCategory(CategoryType.Appearance)]
+    [DefaultValue(typeof(Color), "0, 103, 192")]
+    [ExDescription("Border under the mouse and with focus in the Windows 10 and Windows 11 looks.")]
+    public Color AccentColor
+    {
+        get;
+        set
+        {
+            if (field == value)
+                return;
+            field = value;
+            Invalidate();
+        }
+    } = ExColors.Windows11Accent;
+
+    /// <summary>
     /// Color of the selected row in drop down menu
     /// </summary>
     [Browsable(true)]
@@ -168,6 +192,25 @@ public class ExComboBox : ComboBox, IExControl, IThemeable
             _dropDownSelectedRowBackColor = value;
             Invalidate();
             OnDropDownSelectedRowBackColorChanged();
+        }
+    }
+
+    /// <summary>
+    /// Text color of the selected row in drop down menu
+    /// </summary>
+    [Browsable(true)]
+    [ExCategory(CategoryType.Appearance)]
+    [DefaultValue(typeof(SystemColors), "HighlightText")]
+    [ExDescription("Text color of the selected row in drop down menu.")]
+    public Color DropDownSelectedRowForeColor
+    {
+        get => _dropDownSelectedRowForeColor;
+        set
+        {
+            if (_dropDownSelectedRowForeColor == value)
+                return;
+            _dropDownSelectedRowForeColor = value;
+            Invalidate();
         }
     }
 
@@ -200,7 +243,7 @@ public class ExComboBox : ComboBox, IExControl, IThemeable
         get => base.DrawMode;
         set
         {
-            if (value != DrawMode.Normal) _defaultStyle = false;
+            if (value != DrawMode.Normal) Look = ExLookCompat.FromDefaultStyle(false, Look);
 
             base.DrawMode = value;
         }
@@ -244,11 +287,11 @@ public class ExComboBox : ComboBox, IExControl, IThemeable
         {
             switch (value)
             {
-                case false when !DefaultStyle && DropDownStyle == ComboBoxStyle.DropDown:
+                case false when !IsSystemLook && DropDownStyle == ComboBoxStyle.DropDown:
                     _dropDownBeforeDisable = true;
                     DropDownStyle = ComboBoxStyle.DropDownList;
                     break;
-                case true when !DefaultStyle && _dropDownBeforeDisable:
+                case true when !IsSystemLook && _dropDownBeforeDisable:
                     _dropDownBeforeDisable = false;
                     DropDownStyle = ComboBoxStyle.DropDown;
                     break;
@@ -267,29 +310,61 @@ public class ExComboBox : ComboBox, IExControl, IThemeable
     // rozbalovaci zoznam ma tmave posuvniky
     private bool _darkDropDownList;
 
-    /// <summary>Occurs when the <see cref="IExControl.DefaultStyle" /> property changes.</summary>
-    [ExCategory("Changed Property")]
-    [ExDescription("Occurs when the BorderColor property changes.")]
-    public event EventHandler? DefaultStyleChanged;
-
 
     /// <inheritdoc />
     [Browsable(true)]
     [ExCategory(CategoryType.Appearance)]
-    [DefaultValue(true)]
-    [ExDescription("Default style of the Control.")]
-    public bool DefaultStyle
+    [DefaultValue(ExLook.System)]
+    [ExDescription("Look of the control: Windows draws it (System) or it draws itself like a Windows 10 or Windows 11 control.")]
+    public ExLook Look
     {
-        get => _defaultStyle;
+        get => _look;
         set
         {
-            if (_defaultStyle == value)
+            if (_look == value)
                 return;
-            _defaultStyle = value;
-            DrawMode = value ? DrawMode.Normal : DrawMode.OwnerDrawFixed;
+            var wasSystem = IsSystemLook;
+            _look = value;
+            if (wasSystem != IsSystemLook)
+            {
+                DrawMode = IsSystemLook ? DrawMode.Normal : DrawMode.OwnerDrawFixed;
+            }
+
             Invalidate();
-            OnDefaultStyleChanged();
+            OnLookChanged();
         }
+    }
+
+    /// <summary>Occurs when the <see cref="Look" /> property changes.</summary>
+    [ExCategory("Changed Property")]
+    [ExDescription("Occurs when the Look property changes.")]
+    public event EventHandler? LookChanged;
+
+    /// <summary>Raises the <see cref="LookChanged" /> event.</summary>
+    protected virtual void OnLookChanged() => LookChanged?.Invoke(this, EventArgs.Empty);
+
+    /// <summary>
+    /// Gets or sets whether Windows draws the control. Obsolete: use <see cref="Look" />; <see langword="false" /> keeps
+    /// a custom look or sets the look of the running Windows version.
+    /// </summary>
+    [Obsolete(ExLookCompat.DefaultStyleMessage)]
+    [Browsable(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+    public bool DefaultStyle
+    {
+        get => IsSystemLook;
+        set => Look = ExLookCompat.FromDefaultStyle(value, Look);
+    }
+
+    /// <summary>Occurs when the <see cref="Look" /> property changes. Obsolete: use <see cref="LookChanged" />.</summary>
+    [Obsolete(ExLookCompat.DefaultStyleChangedMessage)]
+    [Browsable(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    public event EventHandler? DefaultStyleChanged
+    {
+        add => LookChanged += value;
+        remove => LookChanged -= value;
     }
 
     /// <summary>Occurs when the <see cref="DropDownSelectedRowBackColor" /> property changes.</summary>
@@ -311,7 +386,7 @@ public class ExComboBox : ComboBox, IExControl, IThemeable
     /// <param name="e">An <see cref="System.EventArgs" /> that contains the event data.</param>
     protected override void OnHandleCreated(EventArgs e)
     {
-        this.SetTheme(_defaultStyle ? WindowsTheme.Default : WindowsTheme.None);
+        this.SetTheme(IsSystemLook ? WindowsTheme.Default : WindowsTheme.None);
         var info = GetComboboxInfo();
         _editControl = new ComboBoxEdit(this);
         _editControl.AssignHandle(info.hwndEdit);
@@ -338,7 +413,7 @@ public class ExComboBox : ComboBox, IExControl, IThemeable
     /// <inheritdoc />
     protected override void WndProc(ref Message m)
     {
-        if (!DefaultStyle)
+        if (!IsSystemLook)
         {
             switch (m.GetMsg())
             {
@@ -362,16 +437,32 @@ public class ExComboBox : ComboBox, IExControl, IThemeable
                 case Win32.WM.ERASEBKGND:
                     m.Result = (IntPtr)1;
                     return;
+                case Win32.WM.CB_SETITEMHEIGHT when m.WParam == (IntPtr)(-1):
+                    // vyska pola (ItemHeight po zmene pisma) - pole ostane vysoke ako vo Windows
+                    m.LParam = (IntPtr)FieldHeight();
+                    break;
             }
         }
 
         base.WndProc(ref m);
 
-        if (DefaultStyle)
+        if (IsSystemLook)
             return;
 
         switch (m.GetMsg())
         {
+            case Win32.WM.REFLECT_MEASUREITEM:
+            {
+                // vlastne kreslenie: WinForms da poli ItemHeight (FontHeight + 2), Windows by malo pole podla pisma
+                var item = Marshal.PtrToStructure<Win32.MEASUREITEMSTRUCT>(m.LParam);
+                if (item.itemID == uint.MaxValue)
+                {
+                    item.itemHeight = (uint)FieldHeight();
+                    Marshal.StructureToPtr(item, m.LParam, false);
+                }
+
+                break;
+            }
             case Win32.WM.CTLCOLORLISTBOX:
             {
                 _listbrush.Dispose();
@@ -380,6 +471,33 @@ public class ExComboBox : ComboBox, IExControl, IThemeable
                 break;
             }
         }
+    }
+
+    // vyska pola ako vo Windows: combo bez vlastneho kreslenia ma pole o 2 vyssie nez text pisma (GDI)
+    private int FieldHeight()
+    {
+        var font = Font;
+        if (Equals(font, _fieldHeightFont))
+            return _fieldHeight;
+
+        using var g = Graphics.FromHwnd(IntPtr.Zero);
+        var hdc = g.GetHdc();
+        var hfont = font.ToHfont();
+        try
+        {
+            var previous = Win32.SelectObject(hdc, hfont);
+            _ = Win32.GetTextMetrics(hdc, out var metrics);
+            Win32.SelectObject(hdc, previous);
+            _fieldHeight = metrics.tmHeight + 2;
+        }
+        finally
+        {
+            Win32.DeleteObject(hfont);
+            g.ReleaseHdc(hdc);
+        }
+
+        _fieldHeightFont = font;
+        return _fieldHeight;
     }
 
     private Win32.COMBOBOXINFO GetComboboxInfo()
@@ -413,7 +531,7 @@ public class ExComboBox : ComboBox, IExControl, IThemeable
     /// <inheritdoc />
     protected override void OnPaint(PaintEventArgs e)
     {
-        if (DefaultStyle)
+        if (IsSystemLook)
         {
             base.OnPaint(e);
             return;
@@ -443,29 +561,9 @@ public class ExComboBox : ComboBox, IExControl, IThemeable
             fore = DisabledForeColor;
             if (StyleDisabled.BorderColor.HasValue) border = StyleDisabled.BorderColor.Value;
             arrow = StyleDisabled.ArrowColor ?? SystemColors.GrayText;
-            backbut = StyleDisabled.ButtonBackColor ?? back;
+            backbut = StyleDisabled.ButtonBackColor ?? StyleNormal.ButtonBackColor ?? back;
             borbut = StyleDisabled.ButtonBorderColor ?? back;
             if (StyleDisabled.ButtonRenderFirst.HasValue) bbfirst = StyleDisabled.ButtonRenderFirst.Value;
-        }
-        else if (_selected)
-        {
-            if (StyleSelected.BackColor.HasValue) back = StyleSelected.BackColor.Value;
-            if (StyleSelected.ForeColor.HasValue) fore = StyleSelected.ForeColor.Value;
-            border = StyleSelected.BorderColor ?? SystemColors.Highlight;
-            if (StyleSelected.ArrowColor.HasValue) arrow = StyleSelected.ArrowColor.Value;
-            if (StyleSelected.ButtonBackColor.HasValue) backbut = StyleSelected.ButtonBackColor.Value;
-            if (StyleSelected.ButtonBorderColor.HasValue) borbut = StyleSelected.ButtonBorderColor.Value;
-            if (StyleSelected.ButtonRenderFirst.HasValue) bbfirst = StyleSelected.ButtonRenderFirst.Value;
-        }
-        else if (_hover)
-        {
-            if (StyleHighlight.BackColor.HasValue) back = StyleHighlight.BackColor.Value;
-            if (StyleHighlight.ForeColor.HasValue) fore = StyleHighlight.ForeColor.Value;
-            border = StyleHighlight.BorderColor ?? SystemColors.Highlight;
-            if (StyleHighlight.ArrowColor.HasValue) arrow = StyleHighlight.ArrowColor.Value;
-            if (StyleHighlight.ButtonBackColor.HasValue) backbut = StyleHighlight.ButtonBackColor.Value;
-            if (StyleHighlight.ButtonBorderColor.HasValue) borbut = StyleHighlight.ButtonBorderColor.Value;
-            if (StyleHighlight.ButtonRenderFirst.HasValue) bbfirst = StyleHighlight.ButtonRenderFirst.Value;
         }
 
         ActualBackColor = back;
@@ -474,26 +572,18 @@ public class ExComboBox : ComboBox, IExControl, IThemeable
         if (ActualBackColor != base.BackColor) base.BackColor = ActualBackColor;
         if (ActualForeColor != base.ForeColor) base.ForeColor = ActualForeColor;
 
-        g.Clear(back);
-
-        using var penBorder = new Pen(border);
-
-        if (bbfirst)
-        {
-            ExButtonRenderer.DrawDropDownButton(g, dropButton, backbut, borbut, arrow);
-            g.DrawRectangle(penBorder, 0, 0, Width - 1, Height - 1);
-        }
-        else
-        {
-            g.DrawRectangle(penBorder, 0, 0, Width - 1, Height - 1);
-            ExButtonRenderer.DrawDropDownButton(g, dropButton, backbut, borbut, arrow);
-        }
+        var state = !Enabled ? ExControlState.Disabled
+            : (_hover ? ExControlState.Hot : ExControlState.Normal) | (_selected ? ExControlState.Focused : ExControlState.Normal)
+              | (DroppedDown ? ExControlState.Pressed : ExControlState.Normal);
+        ExRenderer.For(Look).DrawComboBox(g, new Rectangle(0, 0, Width, Height), dropButton, state, DropDownStyle != ComboBoxStyle.DropDownList,
+            new ComboColors(back, border, arrow, backbut, borbut, bbfirst, AccentColor, Parent?.BackColor ?? back));
 
         if (DropDownStyle == ComboBoxStyle.DropDownList)
         {
             // dlhy text sa nesmie kreslit cez tlacidlo so sipkou - skrati sa s tromi bodkami
             var textBounds = new Rectangle(textStart.X, textStart.Y, Math.Max(0, dropButton.Left - textStart.X - 2), Height - textStart.Y);
-            TextRenderer.DrawText(g, Text, Font, textBounds, fore, back,
+            // pozadie pod mysou je ine ako back - text bez vlastneho pozadia
+            TextRenderer.DrawText(g, Text, Font, textBounds, fore, Color.Empty,
                 (RightToLeft == RightToLeft.Yes ? TextFormatFlags.Right : TextFormatFlags.Default) |
                 TextFormatFlags.EndEllipsis | TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix);
         }
@@ -508,7 +598,7 @@ public class ExComboBox : ComboBox, IExControl, IThemeable
     {
         base.OnCreateControl();
 
-        if (!DefaultStyle)
+        if (!IsSystemLook)
         {
             SetStyle(ControlStyles.DoubleBuffer, true);
             SetStyle(ControlStyles.OptimizedDoubleBuffer, true);
@@ -522,7 +612,7 @@ public class ExComboBox : ComboBox, IExControl, IThemeable
     /// <inheritdoc />
     protected override void OnDrawItem(DrawItemEventArgs e)
     {
-        if (DefaultStyle)
+        if (IsSystemLook)
         {
             base.OnDrawItem(e);
             return;
@@ -538,12 +628,12 @@ public class ExComboBox : ComboBox, IExControl, IThemeable
 
         if (e.Index >= 0)
         {
-            using Brush bBrush = (e.State & DrawItemState.Selected) == DrawItemState.Selected
-                ? new SolidBrush(DropDownSelectedRowBackColor)
-                : new SolidBrush(DropDownBackColor);
-
-            e.Graphics.FillRectangle(bBrush, e.Bounds);
-            TextRenderer.DrawText(e.Graphics, GetItemText(Items[e.Index]), e.Font, e.Bounds.Location, StyleNormal.ForeColor ?? e.ForeColor);
+            var selected = (e.State & DrawItemState.Selected) == DrawItemState.Selected;
+            using (var bBrush = new SolidBrush(selected ? DropDownSelectedRowBackColor : DropDownBackColor))
+                e.Graphics.FillRectangle(bBrush, e.Bounds);
+            // vybrany riadok ma text farbou zvyraznenia (vo svetlej teme biely na modrom), ostatne farbou pola
+            var fore = selected ? DropDownSelectedRowForeColor : StyleNormal.ForeColor ?? e.ForeColor;
+            TextRenderer.DrawText(e.Graphics, GetItemText(Items[e.Index]), e.Font, e.Bounds.Location, fore);
         }
         else
         {
@@ -559,7 +649,7 @@ public class ExComboBox : ComboBox, IExControl, IThemeable
     /// <inheritdoc />
     protected override void OnMouseEnter(EventArgs e)
     {
-        if (DefaultStyle)
+        if (IsSystemLook)
         {
             base.OnMouseEnter(e);
             return;
@@ -575,7 +665,7 @@ public class ExComboBox : ComboBox, IExControl, IThemeable
     /// <inheritdoc />
     protected override void OnMouseLeave(EventArgs e)
     {
-        if (DefaultStyle)
+        if (IsSystemLook)
         {
             base.OnMouseLeave(e);
             return;
@@ -591,7 +681,7 @@ public class ExComboBox : ComboBox, IExControl, IThemeable
     /// <inheritdoc />
     protected override void OnGotFocus(EventArgs e)
     {
-        if (DefaultStyle)
+        if (IsSystemLook)
         {
             base.OnGotFocus(e);
             return;
@@ -608,7 +698,7 @@ public class ExComboBox : ComboBox, IExControl, IThemeable
     /// <inheritdoc />
     protected override void OnLostFocus(EventArgs e)
     {
-        if (DefaultStyle)
+        if (IsSystemLook)
         {
             base.OnLostFocus(e);
             return;
@@ -625,7 +715,7 @@ public class ExComboBox : ComboBox, IExControl, IThemeable
     /// <inheritdoc />
     protected override void OnEnter(EventArgs e)
     {
-        if (DefaultStyle)
+        if (IsSystemLook)
         {
             base.OnEnter(e);
             return;
@@ -642,7 +732,7 @@ public class ExComboBox : ComboBox, IExControl, IThemeable
     /// <inheritdoc />
     protected override void OnLeave(EventArgs e)
     {
-        if (DefaultStyle)
+        if (IsSystemLook)
         {
             base.OnLeave(e);
             return;
@@ -660,12 +750,6 @@ public class ExComboBox : ComboBox, IExControl, IThemeable
     protected virtual void OnDropDownSelectedRowBackColorChanged()
     {
         DropDownSelectedRowBackColorChanged?.Invoke(this, EventArgs.Empty);
-    }
-
-    /// <summary>Raises the <see cref="IExControl.DefaultStyleChanged" /> event.</summary>
-    protected virtual void OnDefaultStyleChanged()
-    {
-        DefaultStyleChanged?.Invoke(this, EventArgs.Empty);
     }
 
     /// <summary>Raises the <see cref="DropDownBackColorChanged" /> event.</summary>
@@ -686,7 +770,7 @@ public class ExComboBox : ComboBox, IExControl, IThemeable
         protected override void WndProc(ref Message m)
         {
             base.WndProc(ref m);
-            if (_parent.DefaultStyle || m.Msg != (int) Win32.WM.PAINT) 
+            if (_parent.IsSystemLook || m.Msg != (int) Win32.WM.PAINT) 
                 return;
             if (_parent.Enabled || _parent.DropDownStyle != ComboBoxStyle.DropDown) 
                 return;

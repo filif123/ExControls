@@ -10,7 +10,7 @@ public class ExListBoxTests
     [TestMethod]
     public void VybranyRiadok_TextVoFarbeSelectedRowForeColor()
     {
-        using var list = new TestList { DefaultStyle = false, SelectedRowBackColor = Color.White, SelectedRowForeColor = Color.Black };
+        using var list = new TestList { Look = ExLook.Windows10, SelectedRowBackColor = Color.White, SelectedRowForeColor = Color.Black };
 
         using var bitmap = list.DrawFirstItem(DrawItemState.Selected);
 
@@ -20,7 +20,7 @@ public class ExListBoxTests
     [TestMethod]
     public void ZakazanyZoznam_TextVoFarbeDisabledForeColor()
     {
-        using var list = new TestList { DefaultStyle = false, BackColor = Color.White, DisabledForeColor = Color.Red, Enabled = false };
+        using var list = new TestList { Look = ExLook.Windows10, BackColor = Color.White, DisabledForeColor = Color.Red, Enabled = false };
 
         using var bitmap = list.DrawFirstItem(DrawItemState.Disabled);
 
@@ -32,7 +32,7 @@ public class ExListBoxTests
     {
         using var list = new TestList
         {
-            DefaultStyle = false, BackColor = Color.White, SelectedRowBackColor = Color.Blue, DisabledBackColor = Color.Lime,
+            Look = ExLook.Windows10, BackColor = Color.White, SelectedRowBackColor = Color.Blue, DisabledBackColor = Color.Lime,
             Enabled = false
         };
 

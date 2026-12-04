@@ -162,7 +162,8 @@ public class ExLineSeparator : Control, IThemeable
 
         // Graphics patri PaintEventArgs - neuvolnuje sa tu
         var g = e.Graphics;
-        using var pen = new Pen(LineColor, LineThickness);
+        // vo vysokom kontraste ciara farbou ramov kontrastnej temy
+        using var pen = new Pen(ExThemer.IsHighContrast ? SystemColors.WindowFrame : LineColor, LineThickness);
         pen.DashStyle = LineStyle;
 
         OnLineDrawing(new LinePenEventArgs(pen));

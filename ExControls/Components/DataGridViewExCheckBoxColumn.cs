@@ -9,15 +9,19 @@ public class DataGridViewExCheckBoxColumn : DataGridViewCheckBoxColumn, IThemeab
     /// <inheritdoc />
     public void ApplyTheme(ExTheme theme)
     {
-        ExThemer.KeepDefaults(this, theme, nameof(BorderColor), nameof(MarkColor), nameof(SquareBackColor), nameof(HighlightColor));
-        DefaultStyle = theme.UseSystemStyle;
-        if (theme.UseSystemStyle)
+        ExThemer.KeepDefaults(this, theme, nameof(BorderColor), nameof(MarkColor), nameof(SquareBackColor), nameof(HighlightColor),
+            nameof(AccentColor), nameof(AccentForeColor));
+        ExThemer.KeepDefaults(this, theme, nameof(Look));
+        Look = ExThemer.ResolveLook(Look, theme);
+        if (theme.Look == ExLook.System)
             return;
 
         BorderColor = theme.BorderColor;
         MarkColor = theme.MarkColor;
         SquareBackColor = theme.PanelBackColor;
         HighlightColor = theme.HighlightBackColor;
+        AccentColor = theme.AccentColor;
+        AccentForeColor = theme.AccentForeColor;
     }
 
     /// <summary>
@@ -26,7 +30,6 @@ public class DataGridViewExCheckBoxColumn : DataGridViewCheckBoxColumn, IThemeab
     public DataGridViewExCheckBoxColumn()
     {
         CellTemplate = new DataGridViewExCheckBoxCell();
-        DefaultStyle = true;
         BorderColor = Color.Black;
         MarkColor = Color.Black;
         SquareBackColor = Color.White;
@@ -50,22 +53,35 @@ public class DataGridViewExCheckBoxColumn : DataGridViewCheckBoxColumn, IThemeab
     private DataGridViewExCheckBoxCell DynCheckBoxCellTemplate => (DataGridViewExCheckBoxCell)CellTemplate!;
 
     /// <summary>
-    /// Default style of the Control
+    /// Gets or sets the look of the cells like <see cref="ExCheckBox.Look" />.
     /// </summary>
     [Browsable(true)]
     [ExCategory(CategoryType.Appearance)]
-    [DefaultValue(true)]
-    [Description("Default style of the Control.")]
-    public bool DefaultStyle
+    [DefaultValue(ExLook.System)]
+    [Description("Look of the cells: Windows draws them (System) or they draw themselves like Windows 10 or Windows 11 controls.")]
+    public ExLook Look
     {
-        get => DynCheckBoxCellTemplate.DefaultStyle;
+        get => DynCheckBoxCellTemplate.Look;
         set
         {
-            if (DefaultStyle == value)
+            if (Look == value)
                 return;
-            DynCheckBoxCellTemplate.DefaultStyle = value;
-            ForEachCell(cell => cell.DefaultStyle = value);
+            DynCheckBoxCellTemplate.Look = value;
+            ForEachCell(cell => cell.Look = value);
         }
+    }
+
+    /// <summary>
+    /// Gets or sets whether Windows draws the cells of the column. Obsolete: use <see cref="Look" />.
+    /// </summary>
+    [Obsolete(ExLookCompat.DefaultStyleMessage)]
+    [Browsable(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+    public bool DefaultStyle
+    {
+        get => Look == ExLook.System;
+        set => Look = ExLookCompat.FromDefaultStyle(value, Look);
     }
 
     /// <summary>
@@ -141,6 +157,44 @@ public class DataGridViewExCheckBoxColumn : DataGridViewCheckBoxColumn, IThemeab
                 return;
             DynCheckBoxCellTemplate.HighlightColor = value;
             ForEachCell(cell => cell.HighlightColor = value);
+        }
+    }
+
+    /// <summary>
+    /// Fill of a checked box in the Windows 11 look, border and mark under the mouse in the Windows 10 look (<see cref="Look" />).
+    /// </summary>
+    [Browsable(true)]
+    [ExCategory(CategoryType.Appearance)]
+    [DefaultValue(typeof(Color), "0, 103, 192")]
+    [Description("Fill of a checked box in the Windows 11 look, border and mark under the mouse in the Windows 10 look.")]
+    public Color AccentColor
+    {
+        get => DynCheckBoxCellTemplate.AccentColor;
+        set
+        {
+            if (AccentColor == value)
+                return;
+            DynCheckBoxCellTemplate.AccentColor = value;
+            ForEachCell(cell => cell.AccentColor = value);
+        }
+    }
+
+    /// <summary>
+    /// Mark on the accent fill in the Windows 11 look (<see cref="Look" />).
+    /// </summary>
+    [Browsable(true)]
+    [ExCategory(CategoryType.Appearance)]
+    [DefaultValue(typeof(Color), "White")]
+    [Description("Mark on the accent fill in the Windows 11 look.")]
+    public Color AccentForeColor
+    {
+        get => DynCheckBoxCellTemplate.AccentForeColor;
+        set
+        {
+            if (AccentForeColor == value)
+                return;
+            DynCheckBoxCellTemplate.AccentForeColor = value;
+            ForEachCell(cell => cell.AccentForeColor = value);
         }
     }
 

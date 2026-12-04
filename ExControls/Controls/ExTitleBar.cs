@@ -248,7 +248,9 @@ public class ExTitleBar : Panel, IThemeable
     /// </summary>
     private bool DrawsTopBorder => ShowsCaption && !ExTools.IsWin11Build22000 && _form is { WindowState: not FormWindowState.Maximized };
 
-    private Color EffectiveInactiveForeColor => _inactiveForeColor.IsEmpty ? TitleBarColors.Inactive(CaptionBackColor, CaptionForeColor) : _inactiveForeColor;
+    private Color EffectiveInactiveForeColor =>
+        ShowsCaption && ExThemer.IsHighContrast ? SystemColors.InactiveCaptionText
+        : _inactiveForeColor.IsEmpty ? TitleBarColors.Inactive(CaptionBackColor, CaptionForeColor) : _inactiveForeColor;
 
     /// <summary>
     /// The Windows accent color on the title bar (setting "Show accent color on title bars and window borders") - like the
@@ -257,8 +259,8 @@ public class ExTitleBar : Panel, IThemeable
     private Color? ShownAccent => _accent is { } accent && _formActive && IsActive && Parent is ExForm { TitleBarBackColor.IsEmpty: true } ? accent : null;
 
     /// <summary>
-    /// Title bar background: the caption color of the form (<see cref="ExForm.TitleBarBackColor" />), the Windows accent color,
-    /// otherwise its own.
+    /// Title bar background: the caption color of a Windows contrast theme, the caption color of the form
+    /// (<see cref="ExForm.TitleBarBackColor" />), the Windows accent color, otherwise its own.
     /// </summary>
     private Color CaptionBackColor
     {
@@ -266,6 +268,8 @@ public class ExTitleBar : Panel, IThemeable
         {
             if (!ShowsCaption)
                 return BackColor;
+            if (ExThemer.IsHighContrast)
+                return _formActive ? SystemColors.ActiveCaption : SystemColors.InactiveCaption;
             if (Parent is ExForm { TitleBarBackColor.IsEmpty: false } form)
                 return form.TitleBarBackColor;
             return ShownAccent ?? BackColor;
@@ -273,8 +277,8 @@ public class ExTitleBar : Panel, IThemeable
     }
 
     /// <summary>
-    /// Text and button glyphs: the caption text color of the form (<see cref="ExForm.TitleBarForeColor" />), text on the accent
-    /// color, otherwise its own.
+    /// Text and button glyphs: the caption text color of a Windows contrast theme, the caption text color of the form
+    /// (<see cref="ExForm.TitleBarForeColor" />), text on the accent color, otherwise its own.
     /// </summary>
     private Color CaptionForeColor
     {
@@ -282,6 +286,8 @@ public class ExTitleBar : Panel, IThemeable
         {
             if (!ShowsCaption)
                 return ForeColor;
+            if (ExThemer.IsHighContrast)
+                return _formActive ? SystemColors.ActiveCaptionText : SystemColors.InactiveCaptionText;
             if (Parent is ExForm { TitleBarForeColor.IsEmpty: false } form)
                 return form.TitleBarForeColor;
             return ShownAccent is { } accent ? TitleBarColors.AccentText(accent) : ForeColor;

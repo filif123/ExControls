@@ -1,3 +1,5 @@
+using ExControls.Controls;
+
 namespace ExControls;
 
 /// <summary>
@@ -9,11 +11,11 @@ namespace ExControls;
 #else
 [ToolboxBitmap(typeof(ToolboxIcons), "Toolbox.ExListBox.ico")]
 #endif
-public class ExListBox : ListBox, IThemeable
+public class ExListBox : ListBox, IExControl, IThemeable
 {
-    private const int RGN_DIFF = 0x4;
-    
-    private bool _defaultStyle;
+    private ExLook _look;
+
+    private bool IsSystemLook => _look == ExLook.System;
     // DrawMode z navrhu - vlastny styl kresli polozky sam (OwnerDrawFixed), predvoleny ho vrati
     private DrawMode _drawMode = DrawMode.Normal;
     private Color _selectedRowBackColor;
@@ -34,15 +36,15 @@ public class ExListBox : ListBox, IThemeable
     {
         ArgumentNullException.ThrowIfNull(theme);
 
-        ExThemer.KeepDefaults(this, theme, nameof(DefaultStyle), nameof(BorderStyle), nameof(SelectedRowBackColor),
+        ExThemer.KeepDefaults(this, theme, nameof(Look), nameof(BorderStyle), nameof(SelectedRowBackColor),
             nameof(SelectedRowForeColor), nameof(BorderColor), nameof(DisabledBorderColor), nameof(DisabledBackColor),
             nameof(DisabledForeColor));
-        DefaultStyle = DefaultStyle && theme.UseSystemStyle;
+        Look = ExThemer.ResolveLook(Look, theme);
         // farby boxu zo schemy platia aj pri systemovom vzhlade prvkov (ako obsluha ListBox v programoch)
         BackColor = theme.BoxBackColor;
         ForeColor = theme.BoxForeColor;
         this.SetDarkScrollBars(theme.DarkScrollBars);
-        if (theme.UseSystemStyle)
+        if (theme.Look == ExLook.System)
             return;
 
         // Fixed3D ma dvojpixelovy ramik, vlastny styl prekresli len BorderThickness
@@ -61,7 +63,6 @@ public class ExListBox : ListBox, IThemeable
     /// </summary>
     public ExListBox()
     {
-        _defaultStyle = true;
         _borderColor = Color.DimGray;
         _borderThickness = 1;
         _disabledBorderColor = SystemColors.InactiveBorder;
@@ -76,7 +77,7 @@ public class ExListBox : ListBox, IThemeable
     protected override void OnCreateControl()
     {
         base.OnCreateControl();
-        if (!DefaultStyle)
+        if (!IsSystemLook)
         {
             SetStyle(ControlStyles.ResizeRedraw, true);
             SetStyle(ControlStyles.Opaque, true);
@@ -86,19 +87,57 @@ public class ExListBox : ListBox, IThemeable
     /// <inheritdoc />
     [Browsable(true)]
     [ExCategory(CategoryType.Appearance)]
-    [DefaultValue(true)]
-    [ExDescription("Default style of the Control.")]
-    public bool DefaultStyle
+    [DefaultValue(ExLook.System)]
+    [ExDescription("Look of the control: Windows draws it (System) or it draws itself like a Windows 10 or Windows 11 control.")]
+    public ExLook Look
     {
-        get => _defaultStyle;
+        get => _look;
         set
         {
-            if (_defaultStyle == value)
+            if (_look == value)
                 return;
-            _defaultStyle = value;
-            base.DrawMode = _defaultStyle ? _drawMode : DrawMode.OwnerDrawFixed;
+            var wasSystem = IsSystemLook;
+            _look = value;
+            if (wasSystem != IsSystemLook)
+            {
+                base.DrawMode = IsSystemLook ? _drawMode : DrawMode.OwnerDrawFixed;
+            }
+
             Invalidate();
+            OnLookChanged();
         }
+    }
+
+    /// <summary>Occurs when the <see cref="Look" /> property changes.</summary>
+    [ExCategory("Changed Property")]
+    [ExDescription("Occurs when the Look property changes.")]
+    public event EventHandler? LookChanged;
+
+    /// <summary>Raises the <see cref="LookChanged" /> event.</summary>
+    protected virtual void OnLookChanged() => LookChanged?.Invoke(this, EventArgs.Empty);
+
+    /// <summary>
+    /// Gets or sets whether Windows draws the control. Obsolete: use <see cref="Look" />; <see langword="false" /> keeps
+    /// a custom look or sets the look of the running Windows version.
+    /// </summary>
+    [Obsolete(ExLookCompat.DefaultStyleMessage)]
+    [Browsable(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+    public bool DefaultStyle
+    {
+        get => IsSystemLook;
+        set => Look = ExLookCompat.FromDefaultStyle(value, Look);
+    }
+
+    /// <summary>Occurs when the <see cref="Look" /> property changes. Obsolete: use <see cref="LookChanged" />.</summary>
+    [Obsolete(ExLookCompat.DefaultStyleChangedMessage)]
+    [Browsable(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    public event EventHandler? DefaultStyleChanged
+    {
+        add => LookChanged += value;
+        remove => LookChanged -= value;
     }
 
     /// <summary>
@@ -112,7 +151,7 @@ public class ExListBox : ListBox, IThemeable
         set
         {
             _drawMode = value;
-            if (DefaultStyle)
+            if (IsSystemLook)
                 base.DrawMode = value;
         }
     }
@@ -282,7 +321,7 @@ public class ExListBox : ListBox, IThemeable
     /// <inheritdoc />
     protected override void OnDrawItem(DrawItemEventArgs e)
     {
-        if (DefaultStyle)
+        if (IsSystemLook)
         {
             base.OnDrawItem(e);
             return;
@@ -311,9 +350,9 @@ public class ExListBox : ListBox, IThemeable
     {
         base.WndProc(ref m);
         // zoznam bez okraja nema neklientsku oblast - ramik by prekryl okraj obsahu
-        if (!DefaultStyle && BorderStyle != BorderStyle.None && m.GetMsg() == Win32.WM.NCPAINT)
+        if (!IsSystemLook && BorderStyle != BorderStyle.None && m.GetMsg() == Win32.WM.NCPAINT)
             DrawBorder();
-        else if (!DefaultStyle && !Enabled && m.GetMsg() == Win32.WM.PAINT)
+        else if (!IsSystemLook && !Enabled && m.GetMsg() == Win32.WM.PAINT)
             FillDisabledBackground();
     }
 
@@ -343,21 +382,11 @@ public class ExListBox : ListBox, IThemeable
         graphics.FillRegion(brush, empty);
     }
 
-    // ramik kresleny cez GDI do okna prvku; kazdy vytvoreny region a stetec sa uvolni (WM_NCPAINT chodi casto)
+    // ram do neklientskej oblasti okna prvku (zoznam nezvyraznuje ram pod mysou ani s fokusom)
     private void DrawBorder()
     {
-        var hdc = Win32.GetWindowDC(Handle);
-        var rgn = Win32.CreateRectRgn(0, 0, Width, Height);
-        var inner = Win32.CreateRectRgn(BorderThickness, BorderThickness, Width - BorderThickness, Height - BorderThickness);
-        var border = !Enabled ? DisabledBorderColor : BorderColor;
-        var brush = Win32.CreateSolidBrush(Win32.RGBtoInt(border));
-
-        Win32.CombineRgn(rgn, rgn, inner, RGN_DIFF);
-        Win32.FillRgn(hdc, rgn, brush);
-
-        Win32.ReleaseDC(Handle, hdc);
-        Win32.DeleteObject(inner);
-        Win32.DeleteObject(rgn);
-        Win32.DeleteObject(brush);
+        var state = Enabled ? ExControlState.Normal : ExControlState.Disabled;
+        var colors = new BoxColors(BorderColor, BorderColor, DisabledBorderColor);
+        ExRenderer.PaintNonClient(this, (g, bounds) => ExRenderer.For(Look).DrawBoxFrame(g, bounds, BorderThickness, state, colors));
     }
 }

@@ -22,8 +22,9 @@ public class ExTableLayoutPanel : TableLayoutPanel, IExControl, IThemeable
         ExThemer.Apply(Controls, theme);
         BackColor = theme.PanelBackColor;
         ForeColor = theme.PanelForeColor;
-        DefaultStyle = theme.UseSystemStyle;
-        if (!DefaultStyle && CellBorderStyle == TableLayoutPanelCellBorderStyle.Single)
+        ExThemer.KeepDefaults(this, theme, nameof(Look));
+        Look = ExThemer.ResolveLook(Look, theme);
+        if (!IsSystemLook && CellBorderStyle == TableLayoutPanelCellBorderStyle.Single)
         {
             CellBorderStyle = TableLayoutPanelCellBorderStyle.None;
             BorderColor = theme.BorderColor;
@@ -32,7 +33,9 @@ public class ExTableLayoutPanel : TableLayoutPanel, IExControl, IThemeable
 
     private Color _borderColor;
     private int _borderThickness;
-    private bool _defaultStyle;
+    private ExLook _look;
+
+    private bool IsSystemLook => _look == ExLook.System;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="ExTableLayoutPanel" /> class in the default style.
@@ -41,7 +44,6 @@ public class ExTableLayoutPanel : TableLayoutPanel, IExControl, IThemeable
     {
         _borderColor = Color.Empty;
         _borderThickness = 1;
-        _defaultStyle = true;
     }
 
     /// <summary>
@@ -84,31 +86,61 @@ public class ExTableLayoutPanel : TableLayoutPanel, IExControl, IThemeable
         }
     }
 
-    /// <summary>Occurs when the <see cref="IExControl.DefaultStyle" /> property changed.</summary>
-    public event EventHandler? DefaultStyleChanged;
-
     /// <inheritdoc />
     [Browsable(true)]
     [ExCategory(CategoryType.Appearance)]
-    [DefaultValue(true)]
-    [ExDescription("Default style of the Control.")]
-    public bool DefaultStyle
+    [DefaultValue(ExLook.System)]
+    [ExDescription("Look of the control: Windows draws it (System) or it draws itself like a Windows 10 or Windows 11 control.")]
+    public ExLook Look
     {
-        get => _defaultStyle;
+        get => _look;
         set
         {
-            if (_defaultStyle == value)
+            if (_look == value)
                 return;
-            _defaultStyle = value;
+            _look = value;
             Invalidate();
+            OnLookChanged();
         }
+    }
+
+    /// <summary>Occurs when the <see cref="Look" /> property changes.</summary>
+    [ExCategory("Changed Property")]
+    [ExDescription("Occurs when the Look property changes.")]
+    public event EventHandler? LookChanged;
+
+    /// <summary>Raises the <see cref="LookChanged" /> event.</summary>
+    protected virtual void OnLookChanged() => LookChanged?.Invoke(this, EventArgs.Empty);
+
+    /// <summary>
+    /// Gets or sets whether Windows draws the control. Obsolete: use <see cref="Look" />; <see langword="false" /> keeps
+    /// a custom look or sets the look of the running Windows version.
+    /// </summary>
+    [Obsolete(ExLookCompat.DefaultStyleMessage)]
+    [Browsable(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+    public bool DefaultStyle
+    {
+        get => IsSystemLook;
+        set => Look = ExLookCompat.FromDefaultStyle(value, Look);
+    }
+
+    /// <summary>Occurs when the <see cref="Look" /> property changes. Obsolete: use <see cref="LookChanged" />.</summary>
+    [Obsolete(ExLookCompat.DefaultStyleChangedMessage)]
+    [Browsable(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    public event EventHandler? DefaultStyleChanged
+    {
+        add => LookChanged += value;
+        remove => LookChanged -= value;
     }
 
     /// <summary>Receives a call when the cell should be refreshed.</summary>
     /// <param name="e">A <see cref="System.Windows.Forms.TableLayoutCellPaintEventArgs" /> that provides data for the event.</param>
     protected override void OnCellPaint(TableLayoutCellPaintEventArgs e)
     {
-        if (DefaultStyle)
+        if (IsSystemLook)
         {
             base.OnCellPaint(e);
             return;
@@ -129,11 +161,5 @@ public class ExTableLayoutPanel : TableLayoutPanel, IExControl, IThemeable
         if (cx != 0)
             e.Graphics.DrawLine(pen, r.X + r.Width + cx, r.Y,
                 r.X + r.Width + cx, r.Y + r.Height);
-    }
-
-    /// <summary>Raises the <see cref="IExControl.DefaultStyleChanged" /> event.</summary>
-    protected virtual void OnDefaultStyleChanged()
-    {
-        DefaultStyleChanged?.Invoke(this, EventArgs.Empty);
     }
 }

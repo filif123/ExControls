@@ -98,7 +98,7 @@ public class DataGridViewExComboBoxEditingControl : ExComboBox, IDataGridViewEdi
     {
         Font = dataGridViewCellStyle.Font;
 
-        if (!DefaultStyle) return;
+        if (Look != ExLook.System) return;
 
         if (dataGridViewCellStyle.BackColor.A < byte.MaxValue)
         {

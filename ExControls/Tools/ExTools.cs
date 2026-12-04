@@ -33,6 +33,12 @@ public static class ExTools
     public static bool IsWin11Build22000 { get; } = IsWindows10OrGreater(22000);
 
     /// <summary>
+    /// Gets the look of the running Windows version: <see cref="ExLook.Windows11" /> on Windows 11, otherwise
+    /// <see cref="ExLook.Windows10" />.
+    /// </summary>
+    public static ExLook WindowsLook => IsWin11Build22000 ? ExLook.Windows11 : ExLook.Windows10;
+
+    /// <summary>
     /// Gets whether <see cref="ExForm" /> can replace the system caption with <see cref="ExTitleBar" /> (Windows 10+).
     /// </summary>
     public static bool SupportsCustomTitleBar { get; } = IsWindows10OrGreater();

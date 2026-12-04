@@ -132,7 +132,7 @@ namespace ExControls.Test
             // 
             txtSearch.BorderColor = Color.DimGray;
             txtSearch.BorderStyle = BorderStyle.FixedSingle;
-            txtSearch.DefaultStyle = false;
+            txtSearch.Look = ExLook.Windows10;
             txtSearch.DisabledBackColor = SystemColors.Control;
             txtSearch.DisabledBorderColor = SystemColors.InactiveBorder;
             txtSearch.DisabledForeColor = SystemColors.GrayText;

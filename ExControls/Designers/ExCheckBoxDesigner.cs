@@ -27,12 +27,12 @@ internal sealed class ExCheckBoxDesigner : DesignerControlBase<ExCheckBox>
             }
         }
 
-        public bool DefaultStyle
+        public ExLook Look
         {
-            get => Host.DefaultStyle;
+            get => Host.Look;
             set
             {
-                SetProperty(nameof(DefaultStyle), value);
+                SetProperty(nameof(Look), value);
                 DesignerActionService.Refresh(Host);
             }
         }
@@ -52,7 +52,7 @@ internal sealed class ExCheckBoxDesigner : DesignerControlBase<ExCheckBox>
             var items = new DesignerActionItemCollection();
             items.Add(new DesignerActionHeaderItem("Basic"));
             items.Add(new DesignerActionPropertyItem(nameof(Text), "Text:", "Basic"));
-            items.Add(new DesignerActionPropertyItem(nameof(DefaultStyle), "Default style", "Basic"));
+            items.Add(new DesignerActionPropertyItem(nameof(Look), "Look", "Basic"));
             items.Add(new DesignerActionPropertyItem(nameof(Checked), "Checked", "Basic"));
             return items;
         }

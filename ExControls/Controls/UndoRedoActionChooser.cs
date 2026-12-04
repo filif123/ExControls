@@ -94,7 +94,7 @@ public partial class UndoRedoActionChooser : UserControl, IThemeable
         ExThemer.KeepDefaults(lbActions, theme, nameof(BackColor), nameof(ForeColor));
         ExThemer.KeepDefaults(this, theme, nameof(BackColor), nameof(ForeColor));
         ExThemer.KeepDefaults(lActionsCount, theme, nameof(ForeColor));
-        if (theme.UseSystemStyle)
+        if (theme.Look == ExLook.System)
             return;
 
         lbActions.BackColor = theme.BoxBackColor;

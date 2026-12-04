@@ -120,7 +120,7 @@ public sealed class UndoRedoForm : Form
         _undoList.ApplyTheme(theme);
         _redoList.ApplyTheme(theme);
         // ExListBox nema vlastnu temu (v programoch ho styluje obsluha ListBox)
-        _items.DefaultStyle = false;
+        _items.Look = ExLook.Windows10;
         _items.BackColor = theme.BoxBackColor;
         _items.ForeColor = theme.BoxForeColor;
         _items.SelectedRowBackColor = theme.HighlightBackColor;

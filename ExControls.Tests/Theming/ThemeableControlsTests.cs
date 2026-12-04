@@ -17,7 +17,7 @@ public class ThemeableControlsTests
         MarkColor = Color.Orange, LabelForeColor = Color.Silver
     };
 
-    private static readonly ExTheme Light = new() { UseSystemStyle = true };
+    private static readonly ExTheme Light = new() { Look = ExLook.System };
 
     [TestMethod]
     public void ExLabel_TmavaTema_ZakazanyTextZoslabenyKPozadiu()
@@ -38,14 +38,14 @@ public class ThemeableControlsTests
         using var list = new ExListBox();
 
         ExThemer.Apply(list, Dark);
-        Assert.IsFalse(list.DefaultStyle);
+        Assert.AreNotEqual(ExLook.System, list.Look);
         Assert.AreEqual(DrawMode.OwnerDrawFixed, list.NativeDrawMode);
         Assert.AreEqual(BorderStyle.FixedSingle, list.BorderStyle);
         Assert.AreEqual(Dark.HighlightForeColor, list.SelectedRowForeColor);
 
         // DrawMode.OwnerDrawFixed by v predvolenom style ostal a polozky by nikto nekreslil
         ExThemer.Apply(list, Light);
-        Assert.IsTrue(list.DefaultStyle);
+        Assert.AreEqual(ExLook.System, list.Look);
         Assert.AreEqual(DrawMode.Normal, list.NativeDrawMode);
         Assert.AreEqual(BorderStyle.Fixed3D, list.BorderStyle);
     }
@@ -53,11 +53,11 @@ public class ThemeableControlsTests
     [TestMethod]
     public void ExListBox_VlastnyStylZNavrhu_OstaneAjPriSystemovomStyle()
     {
-        using var list = new ExListBox { DefaultStyle = false };
+        using var list = new ExListBox { Look = ExLook.Windows10 };
 
         ExThemer.Apply(list, Light);
 
-        Assert.IsFalse(list.DefaultStyle);
+        Assert.AreNotEqual(ExLook.System, list.Look);
     }
 
     [TestMethod]
@@ -67,7 +67,7 @@ public class ThemeableControlsTests
 
         ExThemer.Apply(box, Dark);
 
-        Assert.IsTrue(box.DefaultStyle);
+        Assert.AreEqual(ExLook.System, box.Look);
         Assert.AreEqual(Dark.BoxBackColor, box.BackColor);
     }
 
@@ -77,11 +77,11 @@ public class ThemeableControlsTests
         using var box = new ExRichTextBox();
 
         ExThemer.Apply(box, Dark);
-        Assert.IsFalse(box.DefaultStyle);
+        Assert.AreNotEqual(ExLook.System, box.Look);
         Assert.AreEqual(Dark.BorderColor, box.BorderColor);
 
         ExThemer.Apply(box, Light);
-        Assert.IsTrue(box.DefaultStyle);
+        Assert.AreEqual(ExLook.System, box.Look);
         Assert.AreEqual(Color.DimGray, box.BorderColor);
     }
 

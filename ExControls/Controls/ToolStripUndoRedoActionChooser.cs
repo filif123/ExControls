@@ -38,7 +38,7 @@ public class ToolStripUndoRedoActionChooser : ToolStripDropDown, IThemeable
 
         ExThemer.KeepDefaults(this, theme, nameof(BackColor));
         Chooser.ApplyTheme(theme);
-        if (!theme.UseSystemStyle)
+        if (theme.Look != ExLook.System)
             BackColor = theme.PanelBackColor;
     }
 

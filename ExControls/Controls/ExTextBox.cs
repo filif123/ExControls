@@ -27,18 +27,21 @@ public class ExTextBox : TextBox, IExControl, IThemeable
         ForeColor = theme.BoxForeColor;
         BorderColor = theme.BorderColor;
         HighlightColor = theme.HighlightBackColor;
-        DefaultStyle = theme.UseSystemStyle;
+        AccentColor = theme.AccentColor;
+        ExThemer.KeepDefaults(this, theme, nameof(Look));
+        Look = ExThemer.ResolveLook(Look, theme);
         DisabledBorderColor = theme.ButtonBackColor;
         DisabledBackColor = theme.PanelBackColor;
         UseDarkScrollBar = theme.DarkScrollBars;
     }
 
-    private const int RgnDiff = 0x4;
 
     private Color _borderColor;
     private int _borderThickness;
 
-    private bool _defaultStyle;
+    private ExLook _look;
+
+    private bool IsSystemLook => _look == ExLook.System;
     private Color _disabledBackColor;
     private Color _disabledBorderColor;
     private Color _disabledForeColor;
@@ -53,7 +56,6 @@ public class ExTextBox : TextBox, IExControl, IThemeable
     /// </summary>
     public ExTextBox()
     {
-        _defaultStyle = true;
         _borderColor = Color.DimGray;
         _highlightColor = SystemColors.Highlight;
         _borderThickness = 1;
@@ -161,6 +163,25 @@ public class ExTextBox : TextBox, IExControl, IThemeable
     }
 
     /// <summary>
+    /// Border of the text box with focus in the Windows 10 look, its bottom line in the Windows 11 look (<see cref="Look" />).
+    /// </summary>
+    [Browsable(true)]
+    [ExCategory(CategoryType.Appearance)]
+    [DefaultValue(typeof(Color), "0, 103, 192")]
+    [ExDescription("Border of the text box with focus in the Windows 10 look, its bottom line in the Windows 11 look.")]
+    public Color AccentColor
+    {
+        get;
+        set
+        {
+            if (field == value)
+                return;
+            field = value;
+            Invalidate();
+        }
+    } = ExColors.Windows11Accent;
+
+    /// <summary>
     /// Width of the TextBox's border.
     /// </summary>
     [Browsable(true)]
@@ -266,7 +287,7 @@ public class ExTextBox : TextBox, IExControl, IThemeable
     /// </summary>
     private void EnsureNativeBorder()
     {
-        if (DefaultStyle || !IsHandleCreated || DesignMode)
+        if (IsSystemLook || !IsHandleCreated || DesignMode)
             return;
 
         var style = (uint)Win32.GetWindowLongPtr(Handle, Win32.GWL_STYLE).ToInt64();
@@ -279,26 +300,60 @@ public class ExTextBox : TextBox, IExControl, IThemeable
             | Win32.SetWindowPosFlags.IgnoreZOrder | Win32.SetWindowPosFlags.DoNotActivate);
     }
 
-    /// <summary>Occurs when the <see cref="IExControl.DefaultStyle" /> property changes.</summary>
-    [ExCategory("Changed Property")]
-    [ExDescription("Occurs when the BorderColor property changes.")]
-    public event EventHandler? DefaultStyleChanged;
-
     /// <inheritdoc />
     [Browsable(true)]
     [ExCategory(CategoryType.Appearance)]
-    [DefaultValue(true)]
-    [ExDescription("Default style of the Control.")]
-    public bool DefaultStyle
+    [DefaultValue(ExLook.System)]
+    [ExDescription("Look of the control: Windows draws it (System) or it draws itself like a Windows 10 or Windows 11 control.")]
+    public ExLook Look
     {
-        get => _defaultStyle;
+        get => _look;
         set
         {
-            if (_defaultStyle == value)
+            if (_look == value)
                 return;
-            _defaultStyle = value;
-            BorderStyle = value ? BorderStyle.Fixed3D : BorderStyle.FixedSingle;
+            var wasSystem = IsSystemLook;
+            _look = value;
+            if (wasSystem != IsSystemLook)
+            {
+                BorderStyle = IsSystemLook ? BorderStyle.Fixed3D : BorderStyle.FixedSingle;
+            }
+
+            Invalidate();
+            OnLookChanged();
         }
+    }
+
+    /// <summary>Occurs when the <see cref="Look" /> property changes.</summary>
+    [ExCategory("Changed Property")]
+    [ExDescription("Occurs when the Look property changes.")]
+    public event EventHandler? LookChanged;
+
+    /// <summary>Raises the <see cref="LookChanged" /> event.</summary>
+    protected virtual void OnLookChanged() => LookChanged?.Invoke(this, EventArgs.Empty);
+
+    /// <summary>
+    /// Gets or sets whether Windows draws the control. Obsolete: use <see cref="Look" />; <see langword="false" /> keeps
+    /// a custom look or sets the look of the running Windows version.
+    /// </summary>
+    [Obsolete(ExLookCompat.DefaultStyleMessage)]
+    [Browsable(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+    public bool DefaultStyle
+    {
+        get => IsSystemLook;
+        set => Look = ExLookCompat.FromDefaultStyle(value, Look);
+    }
+
+    /// <summary>Occurs when the <see cref="Look" /> property changes. Obsolete: use <see cref="LookChanged" />.</summary>
+    [Obsolete(ExLookCompat.DefaultStyleChangedMessage)]
+    [Browsable(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    public event EventHandler? DefaultStyleChanged
+    {
+        add => LookChanged += value;
+        remove => LookChanged -= value;
     }
 
     /// <inheritdoc />
@@ -313,7 +368,7 @@ public class ExTextBox : TextBox, IExControl, IThemeable
     {
         base.OnCreateControl();
 
-        if (!DefaultStyle)
+        if (!IsSystemLook)
         {
             SetStyle(ControlStyles.Opaque, true);
             SetStyle(ControlStyles.ResizeRedraw, true);
@@ -323,13 +378,13 @@ public class ExTextBox : TextBox, IExControl, IThemeable
     /// <inheritdoc />
     protected override void WndProc(ref Message m)
     {
-        if (!DefaultStyle && m.Msg == (int)Win32.WM.PAINT && m.WParam == IntPtr.Zero && IsHandleCreated)
+        if (!IsSystemLook && m.Msg == (int)Win32.WM.PAINT && m.WParam == IntPtr.Zero && IsHandleCreated)
         {
             PaintBuffered(ref m);
             return;
         }
 
-        if (!DefaultStyle && m.Msg == (int)Win32.WM.ERASEBKGND)
+        if (!IsSystemLook && m.Msg == (int)Win32.WM.ERASEBKGND)
         {
             // Pozadie vyplni Edit v PaintBuffered, mazanie priamo na obrazovke by len blikalo.
             m.Result = (IntPtr)1;
@@ -338,10 +393,10 @@ public class ExTextBox : TextBox, IExControl, IThemeable
 
         base.WndProc(ref m);
 
-        if (!DefaultStyle && m.Msg == (int)Win32.WM.THEMECHANGED)
+        if (!IsSystemLook && m.Msg == (int)Win32.WM.THEMECHANGED)
             EnsureNativeBorder();
 
-        if (!DefaultStyle && m.Msg == (int)Win32.WM.NCPAINT)
+        if (!IsSystemLook && m.Msg == (int)Win32.WM.NCPAINT)
         {
             // Neklientsku oblast (ramik + scrollbary) necha vykreslit system a az potom sa cez systemovy ramik
             // nakresli vlastny. Ak by sa WM_NCPAINT zahodil, scrollbary by sa nevykreslili, kym ich edit sam neprekresli.
@@ -399,45 +454,38 @@ public class ExTextBox : TextBox, IExControl, IThemeable
     /// </summary>
     private void DrawBorder()
     {
-        if (!IsHandleCreated)
-            return;
-
-        var hdc = Win32.GetWindowDC(Handle);
-        var rgn = Win32.CreateRectRgn(0, 0, Width, Height);
-        var inner = Win32.CreateRectRgn(BorderThickness, BorderThickness, Width - BorderThickness, Height - BorderThickness);
-        var border = _hover || _selected ? HighlightColor : BorderColor;
-        if (!Enabled) border = DisabledBorderColor;
-        var brush = Win32.CreateSolidBrush(Win32.RGBtoInt(border));
-
-        Win32.CombineRgn(rgn, rgn, inner, RgnDiff);
-        Win32.FillRgn(hdc, rgn, brush);
-
-        Win32.ReleaseDC(Handle, hdc);
-        Win32.DeleteObject(inner);
-        Win32.DeleteObject(rgn);
-        Win32.DeleteObject(brush);
+        var state = BorderState();
+        var colors = BorderColors();
+        ExRenderer.PaintNonClient(this, (g, bounds) => ExRenderer.For(Look).DrawEditFrame(g, bounds, BorderThickness, state, colors));
     }
+
+    private ExControlState BorderState() => !Enabled ? ExControlState.Disabled
+        : (_hover ? ExControlState.Hot : ExControlState.Normal) | (_selected ? ExControlState.Focused : ExControlState.Normal);
+
+    private BoxColors BorderColors() =>
+        new(BorderColor, HighlightColor, DisabledBorderColor, Enabled ? BackColor : DisabledBackColor, ForeColor, AccentColor);
 
     /// <inheritdoc />
     protected override void OnPaint(PaintEventArgs e)
     {
         DrawHint(e.Graphics);
 
-        if (DefaultStyle) 
+        if (IsSystemLook) 
             return;
 
         if (!Enabled)
         {
             using var back = new SolidBrush(DisabledBackColor);
             e.Graphics.FillRectangle(back, ClientRectangle);
+            ExRenderer.For(Look).DrawEditInnerFrame(e.Graphics, new Rectangle(Point.Empty, ClientSize), BorderState(), BorderColors());
             TextRenderer.DrawText(e.Graphics, Text, Font, ClientRectangle, DisabledForeColor, DisabledBackColor, ConvertAligment(TextAlign));
         }
         else if (IsHandleCreated)
         {
             // Tematicky Edit si kresli vlastny 1px ramik po okraji klientskej oblasti (kvoli nemu odstranil WS_BORDER,
-            // pozri EnsureNativeBorder) - prekryje sa farbou pozadia, nas ramik je v neklientskej oblasti.
-            using var pen = new Pen(BackColor);
-            e.Graphics.DrawRectangle(pen, 0, 0, ClientSize.Width - 1, ClientSize.Height - 1);
+            // pozri EnsureNativeBorder) - prekryje sa farbou pozadia (vo vzhlade Windows 11 aj s ciarou fokusu),
+            // nas ramik je v neklientskej oblasti.
+            ExRenderer.For(Look).DrawEditInnerFrame(e.Graphics, new Rectangle(Point.Empty, ClientSize), BorderState(), BorderColors());
         }
 
         DrawBorder();
@@ -467,7 +515,7 @@ public class ExTextBox : TextBox, IExControl, IThemeable
     protected override void OnMouseEnter(EventArgs e)
     {
         base.OnMouseEnter(e);
-        if (DefaultStyle)
+        if (IsSystemLook)
             return;
 
         if (!_hover)
@@ -481,7 +529,7 @@ public class ExTextBox : TextBox, IExControl, IThemeable
     protected override void OnMouseLeave(EventArgs e)
     {
         base.OnMouseLeave(e);
-        if (DefaultStyle)
+        if (IsSystemLook)
             return;
 
         if (_hover && !_selected)
@@ -495,7 +543,7 @@ public class ExTextBox : TextBox, IExControl, IThemeable
     protected override void OnGotFocus(EventArgs e)
     {
         base.OnGotFocus(e);
-        if (DefaultStyle)
+        if (IsSystemLook)
             return;
 
         if (!_selected)
@@ -510,7 +558,7 @@ public class ExTextBox : TextBox, IExControl, IThemeable
     protected override void OnLostFocus(EventArgs e)
     {
         base.OnLostFocus(e);
-        if (DefaultStyle)
+        if (IsSystemLook)
             return;
 
         if (_selected)
@@ -525,7 +573,7 @@ public class ExTextBox : TextBox, IExControl, IThemeable
     protected override void OnEnter(EventArgs e)
     {
         base.OnEnter(e);
-        if (DefaultStyle)
+        if (IsSystemLook)
             return;
 
         if (!_selected)
@@ -540,7 +588,7 @@ public class ExTextBox : TextBox, IExControl, IThemeable
     protected override void OnLeave(EventArgs e)
     {
         base.OnLeave(e);
-        if (DefaultStyle)
+        if (IsSystemLook)
             return;
 
         if (_selected)
@@ -549,12 +597,6 @@ public class ExTextBox : TextBox, IExControl, IThemeable
             _selected = false;
             Invalidate();
         }
-    }
-
-    /// <summary>Raises the <see cref="IExControl.DefaultStyleChanged" /> event.</summary>
-    protected virtual void OnDefaultStyleChanged()
-    {
-        DefaultStyleChanged?.Invoke(this, EventArgs.Empty);
     }
 }
 

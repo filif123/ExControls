@@ -24,7 +24,8 @@ public class ExTabControl : TabControl, IExControl, IThemeable
     public void ApplyTheme(ExTheme theme)
     {
         ExThemer.Apply(Controls, theme);
-        DefaultStyle = theme.UseSystemStyle;
+        ExThemer.KeepDefaults(this, theme, nameof(Look));
+        Look = ExThemer.ResolveLook(Look, theme);
         BackColor = theme.PanelBackColor;
         ForeColor = theme.PanelForeColor;
         HeaderBackColor = theme.BoxBackColor;
@@ -49,7 +50,9 @@ public class ExTabControl : TabControl, IExControl, IThemeable
     private Color _borderColor;
     private int _borderThickness;
 
-    private bool _defaultStyle;
+    private ExLook _look;
+
+    private bool IsSystemLook => _look == ExLook.System;
     private Color _headerBackColor;
     private Color _headerForeColor;
     private Color _highlightBackColor;
@@ -66,7 +69,6 @@ public class ExTabControl : TabControl, IExControl, IThemeable
     /// </summary>
     public ExTabControl()
     {
-        _defaultStyle = true;
         _borderColor = Color.LightGray;
         _headerForeColor = Color.Black;
         _headerBackColor = SystemColors.Control;
@@ -255,29 +257,62 @@ public class ExTabControl : TabControl, IExControl, IThemeable
         }
     }
 
-    /// <summary>Occurs when the <see cref="IExControl.DefaultStyle" /> property changes.</summary>
-    [ExCategory("Changed Property")]
-    [ExDescription("Occurs when the BorderColor property changes.")]
-    public event EventHandler? DefaultStyleChanged;
-
     /// <inheritdoc />
     [Browsable(true)]
     [ExCategory(CategoryType.Appearance)]
-    [DefaultValue(true)]
-    [ExDescription("Default style of the Control.")]
-    public bool DefaultStyle
+    [DefaultValue(ExLook.System)]
+    [ExDescription("Look of the control: Windows draws it (System) or it draws itself like a Windows 10 or Windows 11 control.")]
+    public ExLook Look
     {
-        get => _defaultStyle;
+        get => _look;
         set
         {
-            if (_defaultStyle == value)
+            if (_look == value)
                 return;
-            _defaultStyle = value;
-            if (Created)
-                UpdatePaintStyles();
-            DrawMode = value ? TabDrawMode.Normal : TabDrawMode.OwnerDrawFixed;
+            var wasSystem = IsSystemLook;
+            _look = value;
+            if (wasSystem != IsSystemLook)
+            {
+                if (Created)
+                    UpdatePaintStyles();
+                DrawMode = IsSystemLook ? TabDrawMode.Normal : TabDrawMode.OwnerDrawFixed;
+            }
+
             Invalidate();
+            OnLookChanged();
         }
+    }
+
+    /// <summary>Occurs when the <see cref="Look" /> property changes.</summary>
+    [ExCategory("Changed Property")]
+    [ExDescription("Occurs when the Look property changes.")]
+    public event EventHandler? LookChanged;
+
+    /// <summary>Raises the <see cref="LookChanged" /> event.</summary>
+    protected virtual void OnLookChanged() => LookChanged?.Invoke(this, EventArgs.Empty);
+
+    /// <summary>
+    /// Gets or sets whether Windows draws the control. Obsolete: use <see cref="Look" />; <see langword="false" /> keeps
+    /// a custom look or sets the look of the running Windows version.
+    /// </summary>
+    [Obsolete(ExLookCompat.DefaultStyleMessage)]
+    [Browsable(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+    public bool DefaultStyle
+    {
+        get => IsSystemLook;
+        set => Look = ExLookCompat.FromDefaultStyle(value, Look);
+    }
+
+    /// <summary>Occurs when the <see cref="Look" /> property changes. Obsolete: use <see cref="LookChanged" />.</summary>
+    [Obsolete(ExLookCompat.DefaultStyleChangedMessage)]
+    [Browsable(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    public event EventHandler? DefaultStyleChanged
+    {
+        add => LookChanged += value;
+        remove => LookChanged -= value;
     }
 
     /// <summary>
@@ -290,7 +325,7 @@ public class ExTabControl : TabControl, IExControl, IThemeable
     protected override void OnCreateControl()
     {
         base.OnCreateControl();
-        if (!DefaultStyle)
+        if (!IsSystemLook)
             UpdatePaintStyles();
     }
 
@@ -300,7 +335,7 @@ public class ExTabControl : TabControl, IExControl, IThemeable
     private void UpdatePaintStyles()
     {
         for (var i = 0; i < CustomPaintStyles.Length; i++)
-            SetStyle(CustomPaintStyles[i], !_defaultStyle || _systemPaintStyles[i]);
+            SetStyle(CustomPaintStyles[i], !IsSystemLook || _systemPaintStyles[i]);
     }
 
     /// <inheritdoc />
@@ -329,102 +364,81 @@ public class ExTabControl : TabControl, IExControl, IThemeable
     {
         base.OnPaint(e);
 
-        if (DefaultStyle)
+        if (IsSystemLook)
             return;
 
-        e.Graphics.Clear(BackColor);
-        if (TabCount <= 0 || SelectedTab == null) return;
+        var g = e.Graphics;
+        g.Clear(BackColor);
+        if (TabCount <= 0 || SelectedTab == null)
+            return;
 
-        //Draw a custom background for Transparent TabPages
-        var border = SelectedTab.Bounds;
-        border.Y++;
-        border.Inflate(3, 3);
+        var renderer = ExRenderer.For(Look);
 
-        //Draw a border around TabPage
-        const ButtonBorderStyle bs = ButtonBorderStyle.Solid;
-        using var paintBrush = new SolidBrush(BorderColor);
-        ControlPaint.DrawBorder(e.Graphics, border,
-            paintBrush.Color, BorderThickness, bs,
-            paintBrush.Color, BorderThickness, bs,
-            paintBrush.Color, BorderThickness, bs,
-            paintBrush.Color, BorderThickness, bs);
+        // plocha vybranej karty s ramom (priehladna karta ma pozadie vybranej zalozky)
+        var pane = SelectedTab.Bounds;
+        pane.Y++;
+        pane.Inflate(3, 3);
+        renderer.DrawTabPane(g, pane, BorderThickness,
+            SelectedTab.BackColor == Color.Transparent ? ActiveHeaderBackColor : SelectedTab.BackColor, BorderColor);
 
-        //Draw the Tabs
         for (var index = 0; index < TabCount; index++)
         {
-            var tp = TabPages[index];
-            var page = border;
-            page.Inflate(-1, -1);
-            e.Graphics.FillRectangle(new SolidBrush(tp.BackColor == Color.Transparent ? ActiveHeaderBackColor : tp.BackColor), page);
+            if (index == SelectedIndex)
+                continue;
 
             var r = GetTabRect(index);
             if (Protrudes(ClientRectangle, r))
                 continue;
+
             r.Inflate(1, 1);
             r.Width--;
             r.Height--;
             r.Y++;
-            if (index == SelectedIndex)
-                continue;
-
-            if (_hoverIndex == index)
-            {
-                paintBrush.Color = BorderColor;
-                e.Graphics.FillRectangle(new SolidBrush(HighlightBackColor), r);
-                ControlPaint.DrawBorder(e.Graphics, r, paintBrush.Color, bs);
-            }
-            else
-            {
-                paintBrush.Color = BorderColor;
-                e.Graphics.FillRectangle(new SolidBrush(HeaderBackColor), r);
-                ControlPaint.DrawBorder(e.Graphics, r, paintBrush.Color, bs);
-            }
-
-            Draw(index, r, tp);
+            var hot = _hoverIndex == index;
+            renderer.DrawTab(g, r, false, Alignment, hot ? HighlightBackColor : HeaderBackColor, BorderColor);
+            DrawTabText(g, TabPages[index], r, hot ? HighlightForeColor : HeaderForeColor, hot ? HighlightBackColor : HeaderBackColor);
         }
 
-        var ra = GetTabRect(SelectedIndex);
-        ra.Inflate(1, 0);
-        ra.Width--;
-        ra.Height += 3;
-        ra.Y -= 2;
-        paintBrush.Color = BorderColor;
-        e.Graphics.FillRectangle(new SolidBrush(ActiveHeaderBackColor), ra);
-        ControlPaint.DrawBorder(e.Graphics, ra,
-            paintBrush.Color, 1, bs,
-            paintBrush.Color, 1, bs,
-            paintBrush.Color, 1, bs,
-            paintBrush.Color, 0, bs);
+        // vybrana zalozka je vacsia a prekryva ram plochy
+        var selected = SelectedTabBounds(GetTabRect(SelectedIndex));
+        renderer.DrawTab(g, selected, true, Alignment, ActiveHeaderBackColor, BorderColor);
+        DrawTabText(g, SelectedTab, selected, ActiveHeaderForeColor, ActiveHeaderBackColor);
+    }
 
-        Draw(SelectedIndex, ra, SelectedTab);
+    private Rectangle SelectedTabBounds(Rectangle r) => Alignment switch
+    {
+        TabAlignment.Bottom => Rectangle.FromLTRB(r.Left - 1, r.Top - 1, r.Right, r.Bottom + 2),
+        TabAlignment.Left => Rectangle.FromLTRB(r.Left - 2, r.Top - 1, r.Right + 1, r.Bottom),
+        TabAlignment.Right => Rectangle.FromLTRB(r.Left - 1, r.Top - 1, r.Right + 2, r.Bottom),
+        _ => Rectangle.FromLTRB(r.Left - 1, r.Top - 2, r.Right, r.Bottom + 1)
+    };
 
-
-        void Draw(int index, Rectangle r, TabPage tp)
+    private void DrawTabText(Graphics g, TabPage tp, Rectangle r, Color fore, Color back)
+    {
+        var color = tp.Enabled ? fore : ExColors.Blend(fore, back, 0.5);
+        if (Alignment is TabAlignment.Top or TabAlignment.Bottom)
         {
-            //Set up rotation for left and right aligned tabs
-            if (Alignment is TabAlignment.Left or TabAlignment.Right)
-            {
-                float rotateAngle = 90;
-                if (Alignment == TabAlignment.Left) rotateAngle = 270;
-                var cp = new PointF(r.Left + (r.Width >> 1), r.Top + (r.Height >> 1));
-                e.Graphics.TranslateTransform(cp.X, cp.Y);
-                e.Graphics.RotateTransform(rotateAngle);
-                r = new Rectangle(-(r.Height >> 1), -(r.Width >> 1), r.Height, r.Width);
-            }
+            // ako TabControl vo Windows (GDI); prefix & nekresli
+            TextRenderer.DrawText(g, tp.Text, Font, r, color,
+                TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix);
+            return;
+        }
 
-            //Draw the Tab Text
-            var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
-            if (tp.Enabled)
-            {
-                //TextRenderer.DrawText(e.Graphics, tp.Text, Font, r,
-                //_hoverIndex == index && index != SelectedIndex ? HighlightForeColor : HeaderForeColor);
-                using var brush = new SolidBrush(_hoverIndex == index && index != SelectedIndex ? HighlightForeColor : HeaderForeColor);
-                e.Graphics.DrawString(tp.Text,Font,brush,r,sf);
-            }
-            else
-                ControlPaint.DrawStringDisabled(e.Graphics, tp.Text, Font, tp.ForeColor, r, sf);
-
-            e.Graphics.ResetTransform();
+        // bocne zalozky su otocene - GDI otocenie nepodporuje, kresli GDI+
+        var state = g.Save();
+        try
+        {
+            var center = new PointF(r.Left + r.Width / 2f, r.Top + r.Height / 2f);
+            g.TranslateTransform(center.X, center.Y);
+            g.RotateTransform(Alignment == TabAlignment.Left ? 270 : 90);
+            var rotated = new RectangleF(-r.Height / 2f, -r.Width / 2f, r.Height, r.Width);
+            using var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
+            using var brush = new SolidBrush(color);
+            g.DrawString(tp.Text, Font, brush, rotated, sf);
+        }
+        finally
+        {
+            g.Restore(state);
         }
     }
 
@@ -436,7 +450,7 @@ public class ExTabControl : TabControl, IExControl, IThemeable
     /// <inheritdoc />
     protected override void OnMouseMove(MouseEventArgs e)
     {
-        if (DefaultStyle)
+        if (IsSystemLook)
         {
             base.OnMouseMove(e);
             return;
@@ -464,7 +478,7 @@ public class ExTabControl : TabControl, IExControl, IThemeable
     /// <inheritdoc />
     protected override void OnMouseLeave(EventArgs e)
     {
-        if (DefaultStyle)
+        if (IsSystemLook)
         {
             base.OnMouseLeave(e);
             return;
@@ -509,7 +523,4 @@ public class ExTabControl : TabControl, IExControl, IThemeable
                 return TabPages[index];
         return null;
     }
-
-    /// <summary>Raises the <see cref="IExControl.DefaultStyleChanged" /> event.</summary>
-    protected virtual void OnDefaultStyleChanged() => DefaultStyleChanged?.Invoke(this, EventArgs.Empty);
 }

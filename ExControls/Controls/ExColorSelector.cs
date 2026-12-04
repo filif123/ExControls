@@ -38,7 +38,7 @@ public partial class ExColorSelector : UserControl, IThemeable
         ExThemer.KeepDefaults(this, theme, nameof(BorderColor));
         BackColor = theme.PanelBackColor;
         ForeColor = theme.PanelForeColor;
-        if (!theme.UseSystemStyle)
+        if (theme.Look != ExLook.System)
             BorderColor = theme.BorderColor;
     }
 

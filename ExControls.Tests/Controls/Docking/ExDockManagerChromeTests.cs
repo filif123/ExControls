@@ -85,7 +85,7 @@ public class ExDockManagerChromeTests
         using var manager = new ExDockManager { Size = new Size(800, 600) };
         var tree = new ExDockPanel("tree", "Stanice") { CanClose = false };
         manager.AddPanel(tree, ExDockSide.Left);
-        manager.ApplyTheme(new ExTheme { UseSystemStyle = true });
+        manager.ApplyTheme(new ExTheme { Look = ExLook.System });
 
         manager.SetAutoHide(tree, true);
         using (var collapsed = manager.CreateMenu(tree.Group!, tree)!)

@@ -35,14 +35,14 @@ namespace ExControls
             this.lText = new System.Windows.Forms.Label();
             this.picIcon = new System.Windows.Forms.PictureBox();
             this.flowLPFooter = new System.Windows.Forms.FlowLayoutPanel();
-            this.bHelp = new System.Windows.Forms.Button();
-            this.bIgnore = new System.Windows.Forms.Button();
-            this.bRetry = new System.Windows.Forms.Button();
-            this.bAbort = new System.Windows.Forms.Button();
-            this.bCancel = new System.Windows.Forms.Button();
-            this.bOK = new System.Windows.Forms.Button();
-            this.bNo = new System.Windows.Forms.Button();
-            this.bYes = new System.Windows.Forms.Button();
+            this.bHelp = new ExControls.ExButton();
+            this.bIgnore = new ExControls.ExButton();
+            this.bRetry = new ExControls.ExButton();
+            this.bAbort = new ExControls.ExButton();
+            this.bCancel = new ExControls.ExButton();
+            this.bOK = new ExControls.ExButton();
+            this.bNo = new ExControls.ExButton();
+            this.bYes = new ExControls.ExButton();
             this.timerCountDown = new System.Windows.Forms.Timer(this.components);
             this.tableLayoutPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picIcon)).BeginInit();
@@ -264,16 +264,16 @@ namespace ExControls
 
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel;
         private System.Windows.Forms.FlowLayoutPanel flowLPFooter;
-        internal System.Windows.Forms.Button bIgnore;
-        internal System.Windows.Forms.Button bRetry;
-        internal System.Windows.Forms.Button bAbort;
-        internal System.Windows.Forms.Button bCancel;
-        internal System.Windows.Forms.Button bOK;
-        internal System.Windows.Forms.Button bNo;
-        internal System.Windows.Forms.Button bYes;
+        internal ExControls.ExButton bIgnore;
+        internal ExControls.ExButton bRetry;
+        internal ExControls.ExButton bAbort;
+        internal ExControls.ExButton bCancel;
+        internal ExControls.ExButton bOK;
+        internal ExControls.ExButton bNo;
+        internal ExControls.ExButton bYes;
         internal System.Windows.Forms.PictureBox picIcon;
         internal System.Windows.Forms.Label lText;
-        internal System.Windows.Forms.Button bHelp;
+        internal ExControls.ExButton bHelp;
         private System.Windows.Forms.Timer timerCountDown;
     }
 }

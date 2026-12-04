@@ -17,6 +17,9 @@ internal static class TesterTheme
         BorderColor = Color.FromArgb(78, 81, 87),
         HighlightBackColor = Color.FromArgb(46, 67, 110),
         HighlightForeColor = Color.White,
+        // akcent tmavych prvkov Win32 vo Windows 11 (DarkMode_Explorer) s tmavou znackou
+        AccentColor = Color.FromArgb(96, 205, 255),
+        AccentForeColor = Color.Black,
         MarkColor = Color.FromArgb(223, 225, 229),
         LabelForeColor = Color.FromArgb(223, 225, 229)
     };
