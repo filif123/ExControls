@@ -13,7 +13,11 @@ pressed and default states in the accent color. `ExDropDownButton` adds a drop-d
 
 # [Dark](#tab/dark)
 
-![ExButton and ExDropDownButton in a dark theme](../i## Windows looks
+![ExButton and ExDropDownButton in a dark theme](../images/controls/button-dark.png)
+
+---
+
+## Windows looks
 
 In the Windows 10 and Windows 11 looks the button is flat (`FlatStyle.Flat`) and draws the shape of the Win32 button of
 that Windows version: square with a 2 px accent border of the default button in Windows 10, rounded with a darker
@@ -38,8 +42,6 @@ Windows draws it.
 The colors of `ExFlatAppearance` except the border only override a state; an empty color keeps the state derived from
 the accent color. `ExFlatAppearance.BorderColor` returns the original color also while the hover, pressed or focus color
 is shown.
-
-er, pressed or focus color is shown.
 
 ## Drop-down menu
 
