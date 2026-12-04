@@ -9,9 +9,10 @@ GVDEditor program.
 
 ## Features
 * Ex* versions of the common WinForms controls (`ExButton`, `ExComboBox`, `ExTextBox`, `ExTreeView`, `ExTabControl`…)
-  that draw in the colors of a theme, also when disabled, and switch back to the Windows look.
-* Themes: an `ExTheme` palette that `ExThemer` applies to Ex* controls and, through registered handlers, to any other
-  control.
+  that draw themselves like Windows 10 or Windows 11 controls in the colors of a theme, also when disabled, or let
+  Windows draw them.
+* Themes: an `ExTheme` palette and look that `ExThemer` applies to Ex* controls and, through registered handlers, to any
+  other control. Windows contrast themes win over the application theme.
 * `ExForm` with a custom title bar (`ExTitleBar`) that hosts the main menu, and the caption colors, corners and backdrop
   of Windows 11.
 * `ExDockManager`: dockable tool panels like Visual Studio with docking guides, auto-hide, floating windows and a saved
@@ -40,16 +41,16 @@ var dark = new ExTheme
     // ...
 };
 
-ExThemer.Apply(form.Controls, dark);   // Ex* controls switch to the custom style
+ExThemer.Apply(form.Controls, dark);   // Ex* controls draw themselves like Windows 10/11 controls in the theme colors
 form.BackColor = dark.PanelBackColor;
 form.DarkTitleBar = true;
 ```
 
-See [Getting started](https://filif123.github.io/ExControls/v2/articles/getting-started.html),
-[Themes](https://filif123.github.io/ExControls/v2/articles/themes.html),
-[Controls](https://filif123.github.io/ExControls/v2/controls/index.html) and the
-[API reference](https://filif123.github.io/ExControls/v2/api/index.html). What changed in each version is in
-[Changes](https://filif123.github.io/ExControls/v2/changes.html).
+See [Getting started](https://filif123.github.io/ExControls/v3/articles/getting-started.html),
+[Themes](https://filif123.github.io/ExControls/v3/articles/themes.html),
+[Controls](https://filif123.github.io/ExControls/v3/controls/index.html) and the
+[API reference](https://filif123.github.io/ExControls/v3/api/index.html). What changed in each version is in
+[Changes](https://filif123.github.io/ExControls/v3/changes.html).
 
 ## Contributing
 Building, the designer extension, toolbox icons, the documentation and releases are described in

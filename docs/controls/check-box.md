@@ -1,11 +1,11 @@
 # ExCheckBox and ExRadioButton
 
-`ExCheckBox` and `ExRadioButton` draw the box or circle, the mark and the text in their own colors, including the text of
+`ExCheckBox` and `ExRadioButton` draw the box or circle like Windows 10 or Windows 11 in any colors, including the text of
 a disabled control, which Windows draws in a fixed gray.
 
 # [System](#tab/system)
 
-![ExCheckBox and ExRadioButton in the system style](../images/controls/check-box-system.png)
+![ExCheckBox and ExRadioButton in the system look](../images/controls/check-box-system.png)
 
 # [Light](#tab/light)
 
@@ -17,17 +17,23 @@ a disabled control, which Windows draws in a fixed gray.
 
 ---
 
-## Custom style
+## Windows looks
 
 Both controls keep the whole API of `CheckBox` and `RadioButton`, including `CheckState.Indeterminate`, `TextAlign` and
-`CheckAlign`. With `DefaultStyle = false` they draw themselves:
+`CheckAlign`. In the Windows 10 and Windows 11 looks they draw themselves:
+
+- Windows 10: a square box and a circle with a 1 px border in `BorderColor` on `BoxBackColor` and a mark in `MarkColor`;
+  under the mouse the border and the mark take `AccentColor`.
+- Windows 11: a rounded box and a circle filled with `AccentColor` when checked, with the mark or the dot in
+  `AccentForeColor`; an unchecked box has a border in a half-transparent `MarkColor`, the dot grows under the mouse.
 
 | Property | Description |
 | --- | --- |
-| `BorderColor` | Border of the box or circle. |
+| `Look` | `System` (default) leaves the drawing to Windows, `Windows10` and `Windows11` draw the control like that Windows version. |
+| `AccentColor`, `AccentForeColor` | Checked box and circle in Windows 11 and their mark, border and mark under the mouse in Windows 10. |
+| `BorderColor` | Border of the box or circle in Windows 10. |
 | `BoxBackColor` | Background of the box or circle. |
-| `MarkColor` | Check mark, indeterminate square and radio mark. |
-| `HighlightColor` | Border and mark under the mouse. |
+| `MarkColor` | Check mark, indeterminate square and radio mark in Windows 10, border of an unchecked box in Windows 11. |
 | `DisabledForeColor` | Text and box of a disabled control. |
 
 Every color property raises its own `…Changed` event. Both controls implement `ICheckableExControl`, whose box and text
@@ -37,11 +43,11 @@ Every color property raises its own `…Changed` event. Both controls implement 
 
 | Theme color | `ExCheckBox` | `ExRadioButton` |
 | --- | --- | --- |
+| `AccentColor`, `AccentForeColor` | Checked box and its mark. | Checked circle and its dot. |
 | `BorderColor` | Border of the box. | |
 | `MarkColor` | Check mark. | Border of the circle and the mark. |
 | `BoxBackColor` | Background of the box. | |
 | `PanelBackColor` | | Background of the circle. |
-| `HighlightBackColor` | Border and mark under the mouse. | Border and mark under the mouse. |
 
 The text keeps `ForeColor`, which the control inherits from its parent.
 

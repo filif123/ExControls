@@ -5,7 +5,7 @@ be set. It is used on its own or as the drop-down part of [ExDateTimePicker](dat
 
 # [System](#tab/system)
 
-![ExCalendar in the system style](../images/controls/calendar-system.png)
+![ExCalendar in the system look](../images/controls/calendar-system.png)
 
 # [Light](#tab/light)
 

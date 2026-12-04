@@ -1,10 +1,11 @@
 # ExNumericUpDown
 
-`ExNumericUpDown` is a `NumericUpDown` that draws its border and the up-down buttons in its own colors.
+`ExNumericUpDown` is a `NumericUpDown` that draws its border and the up-down buttons like Windows 10 or Windows 11 in any
+colors.
 
 # [System](#tab/system)
 
-![ExNumericUpDown in the system style](../images/controls/numeric-up-down-system.png)
+![ExNumericUpDown in the system look](../images/controls/numeric-up-down-system.png)
 
 # [Light](#tab/light)
 
@@ -16,15 +17,20 @@
 
 ---
 
-## Custom style
+## Windows looks
+
+In the Windows 10 and Windows 11 looks the control has a single border around the field and the spin buttons, like
+Windows. The buttons are inside the border, have the same height and take the hover and pressed states from
+`AccentColor`. In the Windows 11 look the border has rounded corners.
 
 | Property | Description |
 | --- | --- |
-| `DefaultStyle` | `true` (default) leaves the drawing to Windows, `false` uses the custom style. |
+| `Look` | `System` (default) leaves the drawing to Windows, `Windows10` and `Windows11` draw the control like that Windows version. |
+| `AccentColor` | Spin buttons under the mouse and while pressed. |
 | `BorderColor` | Border of the control. |
-| `HighlightColor` | Border under the mouse. |
 | `ArrowsColor` | Arrows on the up and down buttons. |
-| `SelectedButtonColor` | Background of the pressed button. |
+
+`HighlightColor` and `SelectedButtonColor` have no effect in the Windows looks.
 
 ## Theme
 
@@ -33,7 +39,7 @@
 | `BoxBackColor`, `BoxForeColor` | Background and text. |
 | `BorderColor` | Border. |
 | `ButtonForeColor` | Arrows. |
-| `HighlightBackColor` | Border under the mouse, pressed button. |
+| `AccentColor` | Spin buttons under the mouse and while pressed. |
 
 ## API
 

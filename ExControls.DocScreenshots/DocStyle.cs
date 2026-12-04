@@ -8,7 +8,7 @@ namespace ExControls.DocScreenshots;
 /// <param name="IsDark">tmavy titulok okna a tmave posuvniky</param>
 internal sealed record DocStyle(string Name, ExTheme Theme, bool IsDark)
 {
-    public static DocStyle System { get; } = new("system", new ExTheme { UseSystemStyle = true }, false);
+    public static DocStyle System { get; } = new("system", new ExTheme { Look = ExLook.System }, false);
 
     public static DocStyle Light { get; } = new("light", new ExTheme
     {
@@ -38,7 +38,9 @@ internal sealed record DocStyle(string Name, ExTheme Theme, bool IsDark)
         HighlightBackColor = Color.FromArgb(46, 67, 110),
         HighlightForeColor = Color.White,
         MarkColor = Color.FromArgb(223, 225, 229),
-        LabelForeColor = Color.FromArgb(223, 225, 229)
+        LabelForeColor = Color.FromArgb(223, 225, 229),
+        AccentColor = Color.FromArgb(96, 205, 255),
+        AccentForeColor = Color.Black
     }, true);
 
     public static IReadOnlyList<DocStyle> All { get; } = [System, Light, Dark];

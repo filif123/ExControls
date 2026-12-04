@@ -5,7 +5,7 @@ left, right, top or bottom, like the tool windows of Visual Studio or Rider.
 
 # [System](#tab/system)
 
-![ExDockManager with tool panels in the system style](../images/controls/dock-manager-system.png)
+![ExDockManager with tool panels in the system look](../images/controls/dock-manager-system.png)
 
 # [Light](#tab/light)
 

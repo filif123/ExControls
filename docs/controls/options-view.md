@@ -5,7 +5,7 @@ selected page on the right, with the path of the page in a header.
 
 # [System](#tab/system)
 
-![ExOptionsView in the system style](../images/controls/options-view-system.png)
+![ExOptionsView in the system look](../images/controls/options-view-system.png)
 
 # [Light](#tab/light)
 

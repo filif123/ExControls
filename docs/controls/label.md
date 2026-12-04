@@ -5,7 +5,7 @@ disabled `Label` from the background, which makes it almost black on a dark back
 
 # [System](#tab/system)
 
-![ExLabel and Label in the system style](../images/controls/label-system.png)
+![ExLabel and Label in the system look](../images/controls/label-system.png)
 
 # [Light](#tab/light)
 
@@ -27,7 +27,7 @@ The screenshots show `ExLabel` on the left and a standard `Label` on the right.
 
 ## Theme
 
-The theme sets `ForeColor` to `LabelForeColor`, also in the system style, and in the custom style `DisabledForeColor` to
+The theme sets `ForeColor` to `LabelForeColor`, also in the system look, and in the Windows looks `DisabledForeColor` to
 the label color faded towards `PanelBackColor`, like the text of a disabled [ExButton](button.md).
 
 ## API

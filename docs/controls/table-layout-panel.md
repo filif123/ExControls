@@ -1,11 +1,11 @@
 # ExTableLayoutPanel
 
 `ExTableLayoutPanel` is a `TableLayoutPanel` that draws the cell borders with its own color and thickness. The system
-style draws them in a fixed gray.
+look draws them in a fixed gray.
 
 # [System](#tab/system)
 
-![ExTableLayoutPanel in the system style](../images/controls/table-layout-panel-system.png)
+![ExTableLayoutPanel in the system look](../images/controls/table-layout-panel-system.png)
 
 # [Light](#tab/light)
 
@@ -17,18 +17,18 @@ style draws them in a fixed gray.
 
 ---
 
-## Custom style
+## Windows looks
 
 | Property | Description |
 | --- | --- |
-| `DefaultStyle` | `true` (default) leaves the drawing to Windows, `false` uses the custom style. |
+| `Look` | `System` (default) leaves the drawing to Windows, `Windows10` and `Windows11` draw the borders like that Windows version. |
 | `BorderColor`, `BorderThickness` | Cell borders drawn by the control. |
 
 ## Theme
 
-The panel applies the theme to its child controls and takes `PanelBackColor` and `PanelForeColor`. In the custom style a
-panel designed with `CellBorderStyle.Single` switches to `None` and draws the borders itself in `BorderColor`; the system
-style restores `Single`. A panel without cell borders stays without them.
+The panel applies the theme to its child controls and takes `PanelBackColor` and `PanelForeColor`. In the Windows looks
+a panel designed with `CellBorderStyle.Single` switches to `None` and draws the borders itself in `BorderColor`; the
+system look restores `Single`. A panel without cell borders stays without them.
 
 ## API
 

@@ -5,7 +5,7 @@ and has its own colors when disabled. The formatting of the text works as in `Ri
 
 # [System](#tab/system)
 
-![ExRichTextBox in the system style](../images/controls/rich-text-box-system.png)
+![ExRichTextBox in the system look](../images/controls/rich-text-box-system.png)
 
 # [Light](#tab/light)
 
@@ -17,15 +17,15 @@ and has its own colors when disabled. The formatting of the text works as in `Ri
 
 ---
 
-## Custom style
+## Windows looks
 
 | Property | Description |
 | --- | --- |
-| `DefaultStyle` | `true` (default) leaves the drawing to Windows, `false` uses the custom style. |
+| `Look` | `System` (default) leaves the drawing to Windows, `Windows10` and `Windows11` draw the border like that Windows version. |
 | `BorderColor`, `BorderThickness` | Border of the box. |
 | `HighlightColor` | Border under the mouse and with focus. |
 | `DisabledBorderColor`, `DisabledBackColor`, `DisabledForeColor` | Colors of a disabled box. |
-| `BorderStyle` | Border in the default style. In the custom style the native border is `None`, the value is kept for the default style. |
+| `BorderStyle` | Border in the system look. In the Windows looks the native border is `None`, the value is kept for the system look. |
 
 ## Theme
 
@@ -38,8 +38,8 @@ and has its own colors when disabled. The formatting of the text works as in `Ri
 | `PanelBackColor` | Background of a disabled box. |
 | `DarkScrollBars` | Scroll bars. |
 
-A box without a border in the design stays in the default style, so it doesn't get a border, and takes only the colors of
-the theme. A box designed with `DefaultStyle = false` keeps the custom style also in the system style.
+A box without a border in the design stays in the system look, so it doesn't get a border, and takes only the colors of
+the theme. A box designed with a Windows look keeps it also in a theme with the system look.
 
 Changing `ForeColor` recolors text without its own color and RichTextBox records it in its undo history, so apply the
 theme before formatting the text or format it again afterwards.

@@ -5,7 +5,7 @@ an `ExTitleBar`, a [custom title bar](../articles/title-bar.md) that hosts the m
 
 # [System](#tab/system)
 
-![ExForm with a custom title bar in the system style](../images/controls/form-system.png)
+![ExForm with a custom title bar in the system look](../images/controls/form-system.png)
 
 # [Light](#tab/light)
 

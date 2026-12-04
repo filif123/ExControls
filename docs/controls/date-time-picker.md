@@ -6,7 +6,7 @@ public API mirrors `DateTimePicker`, so the two controls are interchangeable, an
 
 # [System](#tab/system)
 
-![ExDateTimePicker in the system style](../images/controls/date-time-picker-system.png)
+![ExDateTimePicker in the system look](../images/controls/date-time-picker-system.png)
 
 # [Light](#tab/light)
 
@@ -29,13 +29,20 @@ public API mirrors `DateTimePicker`, so the two controls are interchangeable, an
 
 ## Colors
 
+In the Windows 10 and Windows 11 looks the control draws its frame like an editable [ExComboBox](combo-box.md), rounded
+in Windows 11, with the drop-down or spin buttons inside it. The border with focus and the hover and pressed states of
+the buttons come from `AccentColor`. In the system look the control draws itself in the system colors.
+
 | Property | Description |
 | --- | --- |
+| `Look` | `System` (default) leaves the drawing to Windows, `Windows10` and `Windows11` draw the control like that Windows version. |
+| `AccentColor` | Border with focus, buttons under the mouse and while pressed. |
 | `BorderColor` | Border of the control. |
-| `HighlightColor` | Border and pressed button under the mouse or with focus. |
 | `ButtonBackColor`, `ArrowColor` | Drop-down or spin button. |
 | `SelectedFieldBackColor`, `SelectedFieldForeColor` | Selected field (day, month…) being edited. |
 | `DisabledBackColor`, `DisabledForeColor` | A disabled control, or an unchecked one with `ShowCheckBox`. |
+
+`HighlightColor` has no effect in the Windows looks.
 
 ## Theme
 
@@ -43,7 +50,8 @@ public API mirrors `DateTimePicker`, so the two controls are interchangeable, an
 | --- | --- |
 | `BoxBackColor`, `BoxForeColor` | Background, text, button and arrow. |
 | `BorderColor` | Border, text of a disabled or unchecked control. |
-| `HighlightBackColor`, `HighlightForeColor` | Border with focus, selected field. |
+| `AccentColor` | Border with focus, buttons under the mouse and while pressed. |
+| `HighlightBackColor`, `HighlightForeColor` | Selected field. |
 
 The theme is applied to the drop-down calendar too.
 

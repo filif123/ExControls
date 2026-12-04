@@ -7,7 +7,7 @@ shadow, Aero Snap, Snap Layouts and animations.
 
 # [System](#tab/system)
 
-![ExForm with ExTitleBar in the system style](../images/controls/form-system.png)
+![ExForm with ExTitleBar in the system look](../images/controls/form-system.png)
 
 # [Light](#tab/light)
 

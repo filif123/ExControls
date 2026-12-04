@@ -5,7 +5,7 @@ light or dark variant.
 
 # [System](#tab/system)
 
-![ExTreeView in the system style](../images/controls/tree-view-system.png)
+![ExTreeView in the system look](../images/controls/tree-view-system.png)
 
 # [Light](#tab/light)
 
@@ -44,7 +44,7 @@ the collection. `ExOptionsView` uses the hidden nodes to filter its pages by the
 
 ## Theme
 
-The theme sets `BoxBackColor` and `BoxForeColor`, also in the system style. In the custom style a tree with a border gets
+The theme sets `BoxBackColor` and `BoxForeColor`, also in the system look. In the Windows looks a tree with a border gets
 a 1 px border in `BorderColor` (`BorderStyle.FixedSingle`, `ExTools.SetBorderColor`), a tree without a border stays
 without one. `DarkScrollBars` switches the scroll bars and the expand buttons to the dark Explorer theme; without them the
 tree returns to the theme of its `Style`.

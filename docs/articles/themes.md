@@ -1,25 +1,64 @@
 # Themes
 
-A theme is an `ExTheme` object, a palette of colors that the controls of a form take over. Ex* controls apply it
-themselves, standard WinForms controls through handlers that the application registers in `ExThemer`.
+A theme is an `ExTheme` object: the look of the controls and a palette of colors that the controls of a form take over.
+Ex* controls apply it themselves, standard WinForms controls through handlers that the application registers in
+`ExThemer`.
+
+## Looks
+
+`ExTheme.Look` decides how Ex* controls are drawn:
+
+| Look | Drawing |
+| --- | --- |
+| `ExLook.System` | Windows draws the controls with its visual styles; the custom colors are not used. Boxes, lists, trees and labels still take the box and label colors, so a dark palette with controls drawn by Windows works too. |
+| `ExLook.Windows10` | The controls draw themselves like Win32 controls of Windows 10 in the colors of the theme: square buttons and check boxes, a 2 px accent border of the default button. |
+| `ExLook.Windows11` | The controls draw themselves like Win32 controls of Windows 11 in the colors of the theme: rounded buttons with a darker bottom edge, check boxes and radio buttons filled with the accent color, text boxes with a bottom line. |
+
+The default of `ExTheme.Look` is `ExTools.WindowsLook`, the look of the running Windows version. With the default
+colors of `ExTheme`, which are the system colors, the Windows 10 and Windows 11 looks match the controls drawn by that
+Windows version. The difference shows in a custom palette: Windows draws its controls light also in a dark application,
+the Windows looks keep their shapes in any colors.
+
+# [System colors](#tab/system)
+
+![The Windows 10 and Windows 11 looks with the default colors of ExTheme](../images/controls/looks-system.png)
+
+# [Light](#tab/light)
+
+![The Windows 10 and Windows 11 looks in a light theme](../images/controls/looks-light.png)
+
+# [Dark](#tab/dark)
+
+![The Windows 10 and Windows 11 looks in a dark theme](../images/controls/looks-dark.png)
+
+---
+
+A control has its own `Look` property too, `ExLook.System` by default. A theme with a Windows look gives that look to
+every Ex* control, a theme with the system look returns each control to the look it had in the design. Without a theme
+a control keeps the look set in the designer.
 
 ## The palette
 
 | Property | Used for |
 | --- | --- |
-| `UseSystemStyle` | Ex* controls let Windows draw them and restore what the custom style changed. Boxes, lists, trees and labels still take the box and label colors, so a dark scheme with the Windows look of the controls works too. |
 | `DarkScrollBars` | Scroll bars in the dark Windows theme (`DarkMode_Explorer`). |
 | `PanelBackColor`, `PanelForeColor` | Panels, forms, menus and group boxes. |
-| `BoxBackColor`, `BoxForeColor` | Text boxes, lists, combo boxes and grids. |
-| `ButtonBackColor`, `ButtonForeColor` | Buttons, tab headers and headers of grids. |
+| `BoxBackColor`, `BoxForeColor` | Text boxes, lists, combo boxes, drop-down lists and grids. |
+| `ButtonBackColor`, `ButtonForeColor` | Buttons, combo boxes to pick from, tab headers and headers of grids. |
 | `BorderColor` | Borders of boxes, buttons and tab pages. |
-| `HighlightBackColor`, `HighlightForeColor` | Selection, hover and focus. |
-| `MarkColor` | Check marks, radio marks and week numbers of the calendar. |
+| `HighlightBackColor`, `HighlightForeColor` | Selected items of lists, trees and drop-down lists. |
+| `AccentColor`, `AccentForeColor` | The default button, the hover and pressed states, checked check boxes and radio buttons (Windows 11) and the focus border or line of text boxes; the fore color draws the check mark and the dot on the accent. |
+| `MarkColor` | Check marks and radio marks on the box color and week numbers of the calendar. |
 | `LabelForeColor` | Labels. |
 | `TodayText` | Text of the Today button of the calendar, `null` keeps the default one. |
 
-The default values are the system colors, so `new ExTheme()` in the custom style looks close to Windows. A dark theme
-sets all colors and `DarkScrollBars`; a light theme can keep the scroll bars.
+A button color that is a system color (`SystemColors.Control` or `SystemColors.ButtonFace`) draws the button face of
+the Windows version, so `new ExTheme()` looks like Windows. A dark theme sets all colors and `DarkScrollBars`; a light
+theme can keep the scroll bars.
+
+The default accent is the accent of Win32 controls in Windows 11 (#0067C0), which Windows uses on a light background
+whatever accent color the user chose. In dark mode Windows uses a light accent with a dark mark, for example #60CDFF with
+black.
 
 ## Applying a theme
 
@@ -48,7 +87,7 @@ ExThemer.Register<DataGridView>((grid, theme) =>
     ExThemer.KeepDefaults(grid, theme, nameof(grid.BackgroundColor), nameof(grid.GridColor));
     ExThemer.KeepDefaults(cells, theme, nameof(cells.BackColor), nameof(cells.ForeColor),
         nameof(cells.SelectionBackColor), nameof(cells.SelectionForeColor));
-    if (theme.UseSystemStyle)
+    if (theme.Look == ExLook.System)
         return;
 
     grid.BackgroundColor = theme.BoxBackColor;
@@ -76,32 +115,54 @@ the theme color instead of the system one.
 `ExThemer.Register` replaces a handler registered earlier for the same type, so an application can override a default
 handler of a shared library.
 
-## Returning to the system style
+## Returning to the system look
 
-A theme with `UseSystemStyle = true` switches Ex* controls back to `DefaultStyle`, in which Windows draws them. The
-controls then look as if they never had the custom style, because the custom style keeps the properties it changes.
+A theme with `Look = ExLook.System` lets Windows draw the Ex* controls again. The controls then look as if they never had
+a theme, because they keep the properties the theme changes.
 
 Handlers of standard controls do the same with `ExThemer.KeepDefaults(target, theme, propertyNames)`. Call it before
 the handler changes the properties:
 
 - on the first call it remembers the current values of the properties;
-- with `UseSystemStyle = true` it restores them in the given order. A property that wasn't set (inherited from the parent
+- with `Look = ExLook.System` it restores them in the given order. A property that wasn't set (inherited from the parent
   or default) is reset, so it inherits again.
 
 `KeepDefaults` works on any object, also on a `DataGridViewCellStyle` or an `ExFlatButtonAppearance`. A property name
 that the object doesn't have throws `ArgumentException`.
+
+## High contrast
+
+A Windows contrast theme (Settings → Accessibility → Contrast themes) wins over the application themes. While it is on,
+`ExThemer.Apply` applies `ExTheme.CreateHighContrast()` instead of the given theme: the system look, the system colors
+of the contrast theme, borders in `SystemColors.WindowFrame`, the accent in `SystemColors.Highlight` and no dark scroll
+bars. Handlers registered through `ExThemer.Register<T>` get this theme too, so a handler that returns to the system
+colors for `ExLook.System` works in high contrast without a change.
+
+`ExThemer` remembers the themes it applied. When the user turns a contrast theme on or off, it applies them again and
+then raises `ExThemer.HighContrastChanged`, so the application can restyle what it themes by itself:
+
+```csharp
+ExThemer.HighContrastChanged += (_, _) =>
+{
+    var theme = ExThemer.IsHighContrast ? ExTheme.CreateHighContrast() : currentTheme;
+    mainForm.BackColor = theme.PanelBackColor;
+    mainForm.ForeColor = theme.PanelForeColor;
+};
+```
+
+An application that has to keep its own colors in high contrast sets `ExThemer.FollowHighContrast = false`.
 
 ## Borders and scroll bars
 
 Two extension methods in `ExTools` help with standard controls:
 
 - `control.SetBorderColor(color)` draws the 1 px border of a control with `BorderStyle.FixedSingle` (`ListBox`,
-  `TreeView`, `CheckedListBox`, `RichTextBox`) in the given color, like the border of `ExTextBox` in the custom style.
+  `TreeView`, `CheckedListBox`, `RichTextBox`) in the given color, like the border of `ExTextBox` in the Windows looks.
   `null` restores the system border. The color stays after the handle is recreated and appears also in `DrawToBitmap`.
 - `control.SetDarkScrollBars(dark)` turns the dark scroll bars of a control on or off. Turning them off restores the
   default theme only on controls that had the dark scroll bars.
 
-In the custom style a standard control with a border should get a border in the theme color; a control without a border
+In the Windows looks a standard control with a border should get a border in the theme color; a control without a border
 in the design stays without one.
 
 ## Themes of your own controls
@@ -115,7 +176,7 @@ public class StatusPanel : UserControl, IThemeable
     {
         ExThemer.Apply(Controls, theme);
         ExThemer.KeepDefaults(this, theme, nameof(BackColor), nameof(ForeColor));
-        if (theme.UseSystemStyle)
+        if (theme.Look == ExLook.System)
             return;
 
         BackColor = theme.PanelBackColor;

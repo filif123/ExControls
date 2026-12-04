@@ -5,7 +5,7 @@ disabled group box in its own color.
 
 # [System](#tab/system)
 
-![ExGroupBox in the system style](../images/controls/group-box-system.png)
+![ExGroupBox in the system look](../images/controls/group-box-system.png)
 
 # [Light](#tab/light)
 
@@ -17,11 +17,14 @@ disabled group box in its own color.
 
 ---
 
-## Custom style
+## Windows looks
+
+In the Windows 10 and Windows 11 looks the caption is where Windows draws it: the text starts 6 px from the left and the
+border line is interrupted from 8 px to the end of the text.
 
 | Property | Description |
 | --- | --- |
-| `DefaultStyle` | `true` (default) leaves the drawing to Windows, `false` uses the custom style. |
+| `Look` | `System` (default) leaves the drawing to Windows, `Windows10` and `Windows11` draw the group box like that Windows version. |
 | `BorderColor`, `BorderThickness` | Border of the group. |
 | `BorderStyle` | Dash style of the border (`DashStyle`). |
 | `DisabledForeColor` | Text of a disabled group box. |

@@ -5,7 +5,7 @@
 
 # [System](#tab/system)
 
-![ExMessageBox in the system style](../images/controls/message-box-system.png)
+![ExMessageBox in the system look](../images/controls/message-box-system.png)
 
 # [Light](#tab/light)
 
@@ -46,9 +46,9 @@ as well.
 `ExMessageBox.Style` is shared by all message boxes. Set it when the theme of the application changes:
 
 ```csharp
-ExMessageBox.Style = theme.UseSystemStyle ? new ExMessageBoxStyle() : new ExMessageBoxStyle
+ExMessageBox.Style = theme.Look == ExLook.System ? new ExMessageBoxStyle() : new ExMessageBoxStyle
 {
-    DefaultStyle = false,
+    Look = theme.Look,
     UseDarkTitleBar = isDark,
     BackColor = theme.BoxBackColor,
     ForeColor = theme.BoxForeColor,
@@ -56,13 +56,15 @@ ExMessageBox.Style = theme.UseSystemStyle ? new ExMessageBoxStyle() : new ExMess
     ButtonBackColor = theme.ButtonBackColor,
     ButtonForeColor = theme.ButtonForeColor,
     ButtonBorderColor = theme.BorderColor,
-    ButtonMouseOverColor = theme.HighlightBackColor,
-    ButtonMouseDownColor = theme.HighlightBackColor
+    AccentColor = theme.AccentColor
 };
 ```
 
-`LabelFont` and `ButtonsFont` change the fonts, `ButtonBorderSize` the border of the buttons. A property left `null`
-keeps the default.
+`Look` draws the buttons like [ExButton](button.md) in the Windows 10 or Windows 11 look, `AccentColor` colors the
+default button and the hover and pressed states. `ButtonMouseOverColor`, `ButtonMouseDownColor` and
+`ButtonFocusBorderColor` override these states, `LabelFont` and `ButtonsFont` change the fonts and `ButtonBorderSize`
+the border of the buttons in the Windows 10 look. A property left `null` keeps the default. While a Windows contrast
+theme is on, the message box uses only the fonts of the style.
 
 ## Texts and icons
 

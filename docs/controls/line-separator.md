@@ -5,7 +5,7 @@ dash style. WinForms has no such control, the usual workaround is a `Label` with
 
 # [System](#tab/system)
 
-![ExLineSeparator in the system style](../images/controls/line-separator-system.png)
+![ExLineSeparator in the system look](../images/controls/line-separator-system.png)
 
 # [Light](#tab/light)
 

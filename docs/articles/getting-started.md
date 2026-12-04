@@ -16,7 +16,7 @@ The package contains the XML documentation for IntelliSense and the extension of
 Every extended control is named after the WinForms control with the `Ex` prefix: `ExButton` instead of `Button`,
 `ExComboBox` instead of `ComboBox` and so on. Place them from the toolbox or replace the type in the `.Designer.cs`
 file. An Ex* control behaves like the WinForms control it extends. Until a theme is applied it also looks the same,
-because `DefaultStyle` is `true` and the control leaves the drawing to Windows.
+because its `Look` is `ExLook.System` and the control leaves the drawing to Windows.
 
 Use `ExForm` as the base class of your forms. It adds the colors of the system caption, the corners and the backdrop of
 Windows 11 and, with an `ExTitleBar`, a [custom title bar](title-bar.md):
@@ -30,8 +30,9 @@ public partial class MainForm : ExForm
 
 ## Apply a theme
 
-`ExTheme` is a palette of colors. `ExThemer.Apply` gives it to the controls of a form: Ex* controls switch to the
-custom style and draw themselves in the theme colors.
+`ExTheme` is a palette of colors together with the look of the controls. `ExThemer.Apply` gives it to the controls of
+a form: Ex* controls switch to the look of the theme, by default the look of the running Windows version
+(`ExLook.Windows11` or `ExLook.Windows10`), and draw themselves in the theme colors.
 
 ```csharp
 var dark = new ExTheme
@@ -47,7 +48,9 @@ var dark = new ExTheme
     HighlightBackColor = Color.FromArgb(46, 67, 110),
     HighlightForeColor = Color.White,
     MarkColor = Color.FromArgb(223, 225, 229),
-    LabelForeColor = Color.FromArgb(223, 225, 229)
+    LabelForeColor = Color.FromArgb(223, 225, 229),
+    AccentColor = Color.FromArgb(96, 205, 255),
+    AccentForeColor = Color.Black
 };
 
 ExThemer.Apply(form.Controls, dark);
@@ -60,11 +63,14 @@ The form is not a control of its own collection, so its colors and the dark capt
 theme to the child controls first: a control that inherits a color from its parent would otherwise remember the theme
 color as its original one.
 
-To return to the look of Windows, apply a theme with `UseSystemStyle = true`. Ex* controls switch back to
-`DefaultStyle` and restore the properties the custom style changed:
+The accent colors the default button, checked check boxes and the focus line of text boxes. Windows uses a light accent
+with a dark mark in dark mode, the default accent of `ExTheme` is meant for a light background.
+
+To return to the controls drawn by Windows, apply a theme with `Look = ExLook.System`. Ex* controls restore the
+properties the theme changed:
 
 ```csharp
-ExThemer.Apply(form.Controls, new ExTheme { UseSystemStyle = true });
+ExThemer.Apply(form.Controls, new ExTheme { Look = ExLook.System });
 ```
 
 ## Style standard controls
@@ -88,7 +94,8 @@ ExThemer.Register<Panel>((panel, theme) =>
 ```
 
 A control without a handler stays as it is and its child controls are not visited. [Themes](themes.md) describes the
-handlers, restoring the system style with `ExThemer.KeepDefaults` and the helpers for borders and scroll bars.
+looks, the handlers, restoring the system look with `ExThemer.KeepDefaults`, high contrast and the helpers for borders
+and scroll bars.
 
 ## Try the demo
 

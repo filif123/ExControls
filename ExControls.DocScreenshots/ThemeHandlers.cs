@@ -15,7 +15,7 @@ internal static class ThemeHandlers
         {
             ExThemer.Apply(panel.Controls, theme);
             ExThemer.KeepDefaults(panel, theme, nameof(panel.BackColor), nameof(panel.ForeColor));
-            if (theme.UseSystemStyle)
+            if (theme.Look == ExLook.System)
                 return;
 
             panel.BackColor = theme.PanelBackColor;
@@ -27,7 +27,7 @@ internal static class ThemeHandlers
     private static void ApplyLabel(Label label, ExTheme theme)
     {
         ExThemer.KeepDefaults(label, theme, nameof(label.ForeColor));
-        if (!theme.UseSystemStyle)
+        if (theme.Look != ExLook.System)
             label.ForeColor = theme.LabelForeColor;
     }
 
@@ -42,11 +42,11 @@ internal static class ThemeHandlers
             if (item is ToolStripDropDownItem { DropDown: IThemeable dropDown })
                 dropDown.ApplyTheme(theme);
             ExThemer.KeepDefaults(item, theme, nameof(item.ForeColor));
-            if (!theme.UseSystemStyle)
+            if (theme.Look != ExLook.System)
                 item.ForeColor = theme.PanelForeColor;
         }
 
-        if (theme.UseSystemStyle)
+        if (theme.Look == ExLook.System)
             return;
 
         strip.BackColor = theme.PanelBackColor;
@@ -67,7 +67,7 @@ internal static class ThemeHandlers
         // stlpce s Ex* bunkami sa nastyluju samy
         foreach (var column in grid.Columns.OfType<IThemeable>())
             column.ApplyTheme(theme);
-        if (theme.UseSystemStyle)
+        if (theme.Look == ExLook.System)
             return;
 
         grid.EnableHeadersVisualStyles = false;

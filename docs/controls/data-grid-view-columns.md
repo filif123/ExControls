@@ -1,11 +1,11 @@
 # DataGridView columns
 
 `DataGridViewExCheckBoxColumn` and `DataGridViewExComboBoxColumn` are `DataGridView` columns whose cells draw like
-[ExCheckBox](check-box.md) and [ExComboBox](combo-box.md) in the custom style.
+[ExCheckBox](check-box.md) and [ExComboBox](combo-box.md) in the Windows 10 and Windows 11 looks.
 
 # [System](#tab/system)
 
-![DataGridView with Ex columns in the system style](../images/controls/data-grid-view-system.png)
+![DataGridView with Ex columns in the system look](../images/controls/data-grid-view-system.png)
 
 # [Light](#tab/light)
 
@@ -25,8 +25,8 @@ template and to the cells of the existing rows.
 
 | Column | Properties |
 | --- | --- |
-| `DataGridViewExCheckBoxColumn` | `DefaultStyle`, `BorderColor`, `MarkColor`, `SquareBackColor`, `HighlightColor` (box under the mouse) |
-| `DataGridViewExComboBoxColumn` | `DefaultStyle`, `StyleNormal`, `StyleHighlight`, `StyleSelected`, `StyleDisabled`, `DropDownBackColor`, `DropDownSelectedBackColor` |
+| `DataGridViewExCheckBoxColumn` | `Look`, `AccentColor`, `AccentForeColor`, `BorderColor`, `MarkColor`, `SquareBackColor` |
+| `DataGridViewExComboBoxColumn` | `Look`, `StyleNormal`, `StyleHighlight`, `StyleSelected`, `StyleDisabled`, `DropDownBackColor`, `DropDownSelectedBackColor` |
 
 The combo box cells are edited in a `DataGridViewExComboBoxEditingControl`, an `ExComboBox` with the styles of the
 column.
@@ -47,11 +47,13 @@ ExThemer.Register<DataGridView>((grid, theme) =>
 
 | Theme color | Check box column | Combo box column |
 | --- | --- | --- |
+| `AccentColor`, `AccentForeColor` | Checked box and its mark. | |
 | `BorderColor` | Border of the box. | Border of the field. |
 | `MarkColor` | Check mark. | |
-| `PanelBackColor` | Background of the box. | Background of the drop-down list. |
+| `PanelBackColor` | Background of the box. | |
+| `BoxBackColor` | | Background of the drop-down list. |
 | `ButtonBackColor`, `ButtonForeColor` | | Field and its button. |
-| `HighlightBackColor` | Box under the mouse. | Border under the mouse and in edit, selected row of the list. |
+| `HighlightBackColor` | | Border under the mouse and in edit, selected row of the list. |
 
 The rest of the grid (background, headers, cell styles) is styled by the handler itself, see the example in
 [Themes](../articles/themes.md#handlers-for-standard-controls).

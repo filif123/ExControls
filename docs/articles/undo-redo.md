@@ -6,7 +6,7 @@ undo and redo, `BackwardForwardProvider` the places the user can go back and for
 
 # [System](#tab/system)
 
-![The undo history in a drop-down in the system style](../images/controls/undo-redo-system.png)
+![The undo history in a drop-down in the system look](../images/controls/undo-redo-system.png)
 
 # [Light](#tab/light)
 

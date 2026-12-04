@@ -14,6 +14,7 @@ internal static class Scenes
 
     public static IReadOnlyList<Scene> All { get; } =
     [
+        new("looks", Looks),
         Hosted("button", 316, 55, Button),
         Hosted("check-box", 330, 118, CheckBox),
         Hosted("checked-list-box", 224, 124, CheckedListBox),
@@ -63,8 +64,8 @@ internal static class Scenes
     {
         var theme = style.Theme;
         ExThemer.Apply(form.Controls, theme);
-        form.BackColor = theme.UseSystemStyle ? SystemColors.Control : theme.PanelBackColor;
-        form.ForeColor = theme.UseSystemStyle ? SystemColors.ControlText : theme.PanelForeColor;
+        form.BackColor = theme.Look == ExLook.System ? SystemColors.Control : theme.PanelBackColor;
+        form.ForeColor = theme.Look == ExLook.System ? SystemColors.ControlText : theme.PanelForeColor;
         if (form is ExForm exForm)
             exForm.DarkTitleBar = style.IsDark;
     }
@@ -80,9 +81,55 @@ internal static class Scenes
         return control;
     }
 
+    /// <summary>
+    /// Vzhlady Windows 10 a Windows 11 pod sebou v palete snimky; pri systemovej snimke s predvolenymi farbami ExTheme
+    /// (systemove farby), v ktorych vyzeraju ako prvky Windows.
+    /// </summary>
+    private static Bitmap Looks(DocStyle style)
+    {
+        var theme = style.Theme.Look == ExLook.System ? new ExTheme() : style.Theme;
+        using var form = new HostForm(new Size(628, 98));
+        var rows = new[] { (Look: ExLook.Windows10, Name: "Windows 10", Y: 12), (Look: ExLook.Windows11, Name: "Windows 11", Y: 56) };
+        var looks = new List<(Control Control, ExLook Look)>();
+        foreach (var row in rows)
+        {
+            var controls = new List<Control>
+            {
+                Add(form, new ExLabel { Text = row.Name, AutoSize = true }, 12, row.Y + 6),
+                Add(form, new ExButton { Text = "OK", Size = new Size(88, 27) }, 96, row.Y),
+                Add(form, new ExButton { Text = "Cancel", Size = new Size(88, 27) }, 192, row.Y),
+                Add(form, new ExCheckBox { Text = "Bold", Checked = true, AutoSize = true }, 294, row.Y + 5),
+                Add(form, new ExRadioButton { Text = "Large", Checked = true, AutoSize = true }, 360, row.Y + 5),
+                Add(form, new ExTextBox { Text = "Hello" }, 432, row.Y + 2, 84)
+            };
+            var combo = Add(form, new ExComboBox { DropDownStyle = ComboBoxStyle.DropDownList }, 528, row.Y + 2, 88);
+            combo.Items.AddRange(["Medium", "Large"]);
+            combo.SelectedIndex = 0;
+            controls.Add(combo);
+            ((ExButton)controls[1]).NotifyDefault(true);
+            looks.AddRange(controls.Select(control => (control, row.Look)));
+        }
+
+        ExThemer.Apply(form.Controls, theme);
+        // tema da vsetkym prvkom svoj vzhlad - riadok dostane svoj az po nej, farby z temy ostanu
+        foreach (var (control, look) in looks)
+        {
+            if (control is ExControls.Controls.IExControl exControl)
+                exControl.Look = look;
+        }
+
+        form.BackColor = theme.PanelBackColor;
+        form.ForeColor = theme.PanelForeColor;
+        form.Show();
+        Pump.Events(10);
+        return WindowCapture.Capture(form);
+    }
+
     private static void Button(HostForm form)
     {
-        Add(form, new ExButton { Text = "Save", Size = new Size(88, 27) }, 12, 14);
+        var save = Add(form, new ExButton { Text = "Save", Size = new Size(88, 27) }, 12, 14);
+        // predvolene tlacidlo okna (AcceptButton) - ram akcentom
+        save.NotifyDefault(true);
         Add(form, new ExButton { Text = "Disabled", Size = new Size(88, 27), Enabled = false }, 108, 14);
         var menu = new ContextMenuStrip();
         menu.Items.Add("PNG image");
@@ -427,9 +474,9 @@ internal static class Scenes
     private static Bitmap MessageBox(DocStyle style)
     {
         var theme = style.Theme;
-        ExMessageBox.Style = theme.UseSystemStyle ? new ExMessageBoxStyle() : new ExMessageBoxStyle
+        ExMessageBox.Style = theme.Look == ExLook.System ? new ExMessageBoxStyle() : new ExMessageBoxStyle
         {
-            DefaultStyle = false,
+            Look = theme.Look,
             UseDarkTitleBar = style.IsDark,
             BackColor = theme.BoxBackColor,
             ForeColor = theme.BoxForeColor,
@@ -437,8 +484,7 @@ internal static class Scenes
             ButtonBackColor = theme.ButtonBackColor,
             ButtonForeColor = theme.ButtonForeColor,
             ButtonBorderColor = theme.BorderColor,
-            ButtonMouseOverColor = theme.HighlightBackColor,
-            ButtonMouseDownColor = theme.HighlightBackColor
+            AccentColor = theme.AccentColor
         };
 
         // okno spravy je modalne - snimku urobi casovac, kym ShowDialog caka
@@ -497,7 +543,7 @@ internal static class Scenes
         Add(content, new ExButton { Text = "Cancel", Size = new Size(88, 27) }, 352, 152);
 
         ApplyStyle(form, style);
-        if (!style.Theme.UseSystemStyle)
+        if (style.Theme.Look != ExLook.System)
         {
             form.TitleBarBackColor = style.Theme.PanelBackColor;
             form.TitleBarForeColor = style.Theme.PanelForeColor;

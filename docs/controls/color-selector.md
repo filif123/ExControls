@@ -4,7 +4,7 @@
 
 # [System](#tab/system)
 
-![ExColorSelector in the system style](../images/controls/color-selector-system.png)
+![ExColorSelector in the system look](../images/controls/color-selector-system.png)
 
 # [Light](#tab/light)
 
@@ -33,7 +33,7 @@ background.SelectedColorChanged += (_, _) => settings.BackColor = background.Sel
 
 ## Theme
 
-The theme sets the panel colors (`PanelBackColor`, `PanelForeColor`), also in the system style, and in the custom style
+The theme sets the panel colors (`PanelBackColor`, `PanelForeColor`), also in the system look, and in the Windows looks
 the border to `BorderColor`.
 
 ## API

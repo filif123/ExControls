@@ -5,7 +5,7 @@ object, and gives access to the buttons of its tool strip.
 
 # [System](#tab/system)
 
-![ExPropertyGrid in the system style](../images/controls/property-grid-system.png)
+![ExPropertyGrid in the system look](../images/controls/property-grid-system.png)
 
 # [Light](#tab/light)
 
@@ -57,7 +57,7 @@ empty text shows all of them again. The search box of [ExOptionsView](options-vi
 | `DarkScrollBars` | Scroll bar of the properties. |
 
 The tool strip of the grid gets the theme from the handler the application registered for `ToolStrip`, so it looks like
-the other tool strips of the application. Without such a handler the custom style colors it by the theme.
+the other tool strips of the application. Without such a handler the Windows looks color it by the theme.
 
 ## API
 
