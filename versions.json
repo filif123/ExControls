@@ -1,6 +1,10 @@
 {
-  "latest": "v2",
+  "latest": "v3",
   "versions": [
+    {
+      "folder": "v3",
+      "version": "3.0.0"
+    },
     {
       "folder": "v2",
       "version": "2.2.0"

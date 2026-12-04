@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Undo and redo | ExControls </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Undo and redo | ExControls ">
+      
+      
+      <link rel="icon" href="../images/logo.svg">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/filif123/ExControls/blob/v3.0.0/docs/articles/undo-redo.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="ExControls">
+            ExControls
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="undo-and-redo">Undo and redo</h1>
+
+<p>The namespace <code>ExControls.Providers</code> has two history components: <code>UndoRedoManager</code> keeps the changes that the user can
+undo and redo, <code>BackwardForwardProvider</code> the places the user can go back and forward to, like a web browser.
+<code>UndoRedoActionChooser</code> shows the undo or redo history as a list, so several actions can be undone at once.</p>
+<div class="tabGroup" id="tabgroup_1">
+<ul role="tablist">
+<li role="presentation">
+<a href="#tabpanel_1_system" role="tab" aria-controls="tabpanel_1_system" data-tab="system" tabindex="0" aria-selected="true">System</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_1_light" role="tab" aria-controls="tabpanel_1_light" data-tab="light" tabindex="-1">Light</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_1_dark" role="tab" aria-controls="tabpanel_1_dark" data-tab="dark" tabindex="-1">Dark</a>
+</li>
+</ul>
+<section id="tabpanel_1_system" role="tabpanel" data-tab="system">
+
+<p><img src="../images/controls/undo-redo-system.png" alt="The undo history in a drop-down in the system look"></p>
+</section>
+<section id="tabpanel_1_light" role="tabpanel" data-tab="light" aria-hidden="true" hidden="hidden">
+
+<p><img src="../images/controls/undo-redo-light.png" alt="The undo history in a drop-down in a light theme"></p>
+</section>
+<section id="tabpanel_1_dark" role="tabpanel" data-tab="dark" aria-hidden="true" hidden="hidden">
+
+<p><img src="../images/controls/undo-redo-dark.png" alt="The undo history in a drop-down in a dark theme"></p>
+</section>
+</div>
+<h2 id="commands">Commands</h2>
+<p>A change is an <code>IUndoRedoCommand</code> with a <code>CommandName</code> for the menu and the methods <code>Undo</code> and <code>Redo</code>. The application
+makes the change itself and only then adds the command to the history; <code>AddCommand</code> doesn't execute it.</p>
+<pre><code class="lang-csharp">public sealed class RenameCommand(Item item, string oldName, string newName) : IUndoRedoCommand
+{
+    public string CommandName =&gt; $&quot;Rename {oldName}&quot;;
+    public void Undo() =&gt; item.Name = oldName;
+    public void Redo() =&gt; item.Name = newName;
+}
+
+var history = new UndoRedoManager { ManagerEnabled = true };
+
+var oldName = item.Name;
+item.Name = newName;
+history.AddCommand(new RenameCommand(item, oldName, newName));
+</code></pre>
+<p><code>ManagerEnabled</code> is <code>false</code> by default. Until it is turned on, <code>AddCommand</code> ignores the commands and <code>Undo</code> and <code>Redo</code>
+throw <code>InvalidOperationException</code>. A new command clears the redo history.</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Undo()</code>, <code>Redo()</code></td>
+<td>Undo or redo one command.</td>
+</tr>
+<tr>
+<td><code>Undo(command)</code>, <code>Redo(command)</code></td>
+<td>Undo or redo all commands up to the given one, including it.</td>
+</tr>
+<tr>
+<td><code>CanUndo</code>, <code>CanRedo</code></td>
+<td>Whether there is something to undo or redo, for example to enable the buttons.</td>
+</tr>
+<tr>
+<td><code>GetUndoText()</code>, <code>GetRedoText()</code></td>
+<td>Name of the next command, for menu items like &quot;Undo Rename&quot;.</td>
+</tr>
+<tr>
+<td><code>NextUndoCommand</code>, <code>NextRedoCommand</code></td>
+<td>The next command without undoing it.</td>
+</tr>
+<tr>
+<td><code>GetUndoHistory()</code>, <code>GetRedoHistory()</code></td>
+<td>All commands, the next one first.</td>
+</tr>
+<tr>
+<td><code>Clear()</code></td>
+<td>Empties the history, for example after a change that can't be undone.</td>
+</tr>
+</tbody>
+</table>
+<p>Record the changes where the user makes them, for example in the handler of a button. A change recorded in an event such
+as <code>TextChanged</code> would be recorded again when <code>Undo</code> changes the text back.</p>
+<h2 id="handlers">Handlers</h2>
+<p><code>AddCommand(command, handler)</code> adds a command together with an <code>IUndoHandler</code>. The manager then asks the handler to undo
+and redo the command instead of the command itself, which suits commands that only carry data, such as a snapshot of a
+document, and one object that knows how to apply them.</p>
+<h2 id="saved-state">Saved state</h2>
+<p><code>SetSavedState()</code> marks the current state as saved, <code>IsInSavedState()</code> tells whether the history is back in that state,
+also after undoing to it. The command that was the newest one when the state was saved is in <code>SavedStateCommand</code>.</p>
+<pre><code class="lang-csharp">void Save()
+{
+    document.Save(path);
+    history.SetSavedState();
+    UpdateTitle();
+}
+
+void UpdateTitle() =&gt; Text = document.Name + (history.IsInSavedState() ? &quot;&quot; : &quot; *&quot;);
+</code></pre>
+<h2 id="events">Events</h2>
+<p><code>CommandAdded</code> occurs when a command is added (<code>NewCommand</code>, <code>NewHandler</code>), <code>UndoRedoStateChanged</code> when a command is
+undone or redone or the history is cleared (<code>NewState</code> is <code>Undo</code>, <code>Redo</code> or <code>Clear</code>). Both are the place to update the
+buttons, menu items and the title of the window.</p>
+<h2 id="undoing-several-actions">Undoing several actions</h2>
+<p><code>ToolStripUndoRedoActionChooser</code> is a drop-down for a <code>ToolStripSplitButton</code>. When it opens, the newest action is
+selected; moving the mouse selects the actions up to the one under the cursor and a click undoes them. The line under
+the list shows the number of selected actions.</p>
+<pre><code class="lang-csharp">var undoList = new ToolStripUndoRedoActionChooser();
+undoList.Chooser.CountText = count =&gt; count == 1 ? &quot;Undo 1 action&quot; : $&quot;Undo {count} actions&quot;;
+
+undoButton.DropDown = undoList;                    // undoButton is a ToolStripSplitButton
+undoButton.ButtonClick += (_, _) =&gt; history.Undo();
+undoButton.DropDownOpening += (_, _) =&gt; undoList.Chooser.SetCommands(history.GetUndoHistory());
+undoList.Chooser.CommandChosen += (_, _) =&gt; history.Undo(undoList.Chooser.FinalCommand!);
+</code></pre>
+<p>The redo button works the same way with <code>GetRedoHistory</code> and <code>Redo</code>. The drop-down closes itself after a choice.</p>
+<p><code>UndoRedoActionChooser</code> is the list itself, a <code>UserControl</code> that can also be placed on a form: fill it with
+<code>SetCommands</code>, call <code>OnShown</code> whenever it is shown and handle <code>CommandChosen</code>. <code>FinalCommand</code> is the last chosen action.
+The library has no texts of its own language, so set <code>CountText</code> for the language of the application.</p>
+<p>Both controls implement <code>IThemeable</code>. The drop-down isn't a control of the form, so <code>ExThemer.Apply(form.Controls, theme)</code>
+doesn't reach it; apply the theme to it directly or in the handler of the tool strip:</p>
+<pre><code class="lang-csharp">foreach (var item in toolStrip.Items.OfType&lt;ToolStripDropDownItem&gt;())
+    if (item.DropDown is IThemeable dropDown)
+        dropDown.ApplyTheme(theme);
+</code></pre>
+<h2 id="back-and-forward">Back and forward</h2>
+<p><code>BackwardForwardProvider</code> remembers places in the application, for example the selected node of a tree, and moves
+between them. A place is an <code>IBackwardForwardCommand</code> with a <code>CommandName</code> and <code>Move</code>, which returns the application to
+that place.</p>
+<pre><code class="lang-csharp">public sealed class SelectNode(TreeView tree, TreeNode node) : IBackwardForwardCommand
+{
+    public string CommandName =&gt; node.Text;
+    public void Move() =&gt; tree.SelectedNode = node;
+}
+
+var navigation = new BackwardForwardProvider { ManagerEnabled = true };
+var moving = false;
+tree.AfterSelect += (_, e) =&gt;
+{
+    if (!moving)
+        navigation.AddCommand(new SelectNode(tree, e.Node!));
+};
+
+void Back()
+{
+    moving = true;   // the selection made by Move is not a new place
+    try { navigation.Backward(); }
+    finally { moving = false; }
+}
+</code></pre>
+<p>The added command becomes the <code>CurrentCommand</code>. <code>Backward()</code> and <code>Forward()</code> move one place and call <code>Move</code> of the
+place they move to, <code>Backward(command)</code> and <code>Forward(command)</code> jump to a place in the history. <code>CanBackward</code>,
+<code>CanForward</code>, <code>GetBackwardText</code>, <code>GetForwardText</code>, <code>GetBackwardHistory</code> and <code>GetForwardHistory</code> work like their undo
+counterparts. A place added after going back clears the forward history. <code>ManagerEnabled</code> is <code>false</code> by default here
+too.</p>
+<h2 id="try-it">Try it</h2>
+<p><code>ExControlsTester</code> shows the history in the menu Okno, Späť a znovu: adding and removing items of a list, the Späť and
+Znovu split buttons with their drop-downs and the saved state in the title of the window.</p>
+<h2 id="api">API</h2>
+<ul>
+<li><a class="xref" href="../api/ExControls.Providers.UndoRedoManager.html">UndoRedoManager</a>, <a class="xref" href="../api/ExControls.Providers.IUndoRedoCommand.html">IUndoRedoCommand</a>,
+<a class="xref" href="../api/ExControls.Providers.IUndoHandler.html">IUndoHandler</a></li>
+<li><a class="xref" href="../api/ExControls.UndoRedoActionChooser.html">UndoRedoActionChooser</a>, <a class="xref" href="../api/ExControls.ToolStripUndoRedoActionChooser.html">ToolStripUndoRedoActionChooser</a></li>
+<li><a class="xref" href="../api/ExControls.Providers.BackwardForwardProvider.html">BackwardForwardProvider</a>, <a class="xref" href="../api/ExControls.Providers.IBackwardForwardCommand.html">IBackwardForwardCommand</a></li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          ExControls &middot; MIT License
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

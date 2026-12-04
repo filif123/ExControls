@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Visual Studio designer | ExControls </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Visual Studio designer | ExControls ">
+      
+      
+      <link rel="icon" href="../images/logo.svg">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/filif123/ExControls/blob/v3.0.0/docs/articles/designer.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="ExControls">
+            ExControls
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="visual-studio-designer">Visual Studio designer</h1>
+
+<p>ExControls works in the Windows Forms designer of Visual Studio in .NET Framework and .NET projects. The controls are in
+the toolbox with their own icons and the designer offers their properties, smart tags and editors.</p>
+<h2 id="net-projects">.NET projects</h2>
+<p>The designer of .NET projects runs out of process and loads custom type editors only from NuGet packages, from the
+<code>Design/WinForms</code> folder next to the referenced assembly. The <code>ExControls</code> package contains this extension in
+<code>lib/&lt;tfm&gt;/Design/WinForms</code>, so nothing has to be installed: editors such as the collection editor of
+<code>ExOptionsView.Panels</code> work after the package is added.</p>
+<p>The toolbox of a .NET project looks up the icon of a control only in the assembly of the control. ExControls therefore
+embeds its own 16×16 icons for all controls.</p>
+<h2 id="net-framework-projects">.NET Framework projects</h2>
+<p>The designer runs in the Visual Studio process and uses the designers and editors in <code>ExControls.dll</code> directly. See
+<a href="frameworks.html">.NET Framework and .NET</a> for the other differences.</p>
+<h2 id="project-reference-instead-of-the-package">Project reference instead of the package</h2>
+<p>A project that references the ExControls source code (<code>ProjectReference</code>) instead of the package doesn't get the
+extension from NuGet. Import <code>ExControls.Designer.targets</code> from the repository next to the project reference:</p>
+<pre><code class="lang-xml">&lt;ItemGroup&gt;
+  &lt;ProjectReference Include=&quot;..\ExControls\ExControls\ExControls.csproj&quot; /&gt;
+&lt;/ItemGroup&gt;
+&lt;Import Project=&quot;..\ExControls\ExControls.Designer.targets&quot; /&gt;
+</code></pre>
+<p>The project <code>ExControls.Designer.Package</code> in the ExControls solution builds the extension as
+<code>artifacts/packages/ExControls.Designer.&lt;version&gt;.nupkg</code> and the targets file references it. Until the package is built,
+the reference is skipped: the project builds, only the editors are missing in the designer. The extension isn't copied to
+the output of the project and doesn't flow to dependent projects.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<ul>
+<li><strong>&quot;Failed to launch the design tools server process&quot; on every form.</strong> The designer uses an outdated extension. NuGet
+and Visual Studio cache the package by its version, so a package rebuilt with the same version is ignored. Update the
+<code>ExControls</code> package, or with a project reference increase <code>ExControlsDesignerVersion</code> in
+<code>ExControls.Designer.targets</code>, build the solution and restart Visual Studio.</li>
+<li><strong>The designer shows old controls after a change of ExControls.</strong> The designer loads <code>ExControls.dll</code> from the build
+output. Build the solution and open the form again; if that doesn't help, restart Visual Studio.</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          ExControls &middot; MIT License
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

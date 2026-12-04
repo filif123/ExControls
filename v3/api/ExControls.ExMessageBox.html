@@ -1,0 +1,2132 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class ExMessageBox | ExControls </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class ExMessageBox | ExControls ">
+      
+      <meta name="description" content="Displays a message window, also known as a dialog box, which presents a message to the user. It is a modal window, blocking other actions in the application until the user closes it. A MessageBox can contain text, buttons, and symbols that inform and instruct the user.">
+      <link rel="icon" href="../images/logo.svg">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/filif123/ExControls/new/v3.0.0/apiSpec/new?filename=ExControls_ExMessageBox.md&amp;value=---%0Auid%3A%20ExControls.ExMessageBox%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="ExControls">
+            ExControls
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="ExControls.ExMessageBox">
+
+
+
+  <h1 id="ExControls_ExMessageBox" data-uid="ExControls.ExMessageBox" class="text-break">
+Class ExMessageBox  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L16"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="ExControls.html">ExControls</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>ExControls.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Displays a message window, also known as a dialog box, which presents a message to the user.<br>
+It is a modal window, blocking other actions in the application until the user closes it.<br>
+A MessageBox can contain text, buttons, and symbols that inform and instruct the user.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class ExMessageBox</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">ExMessageBox</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="ExControls_ExMessageBox__ctor_" data-uid="ExControls.ExMessageBox.#ctor*"></a>
+
+  <h3 id="ExControls_ExMessageBox__ctor" data-uid="ExControls.ExMessageBox.#ctor">
+  ExMessageBox()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L30"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Initializes a new instance of the ExMessageBox class.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ExMessageBox()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExMessageBox__ctor_" data-uid="ExControls.ExMessageBox.#ctor*"></a>
+
+  <h3 id="ExControls_ExMessageBox__ctor_System_String_" data-uid="ExControls.ExMessageBox.#ctor(System.String)">
+  ExMessageBox(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L49"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Initializes a new instance of the ExMessageBox class with text.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ExMessageBox(string text)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>text in MessageBox's message</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExMessageBox__ctor_" data-uid="ExControls.ExMessageBox.#ctor*"></a>
+
+  <h3 id="ExControls_ExMessageBox__ctor_System_String_System_String_" data-uid="ExControls.ExMessageBox.#ctor(System.String,System.String)">
+  ExMessageBox(string, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L59"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Initializes a new instance of the ExMessageBox class with text and caption.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ExMessageBox(string text, string caption)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>text in MessageBox's message</p>
+</dd>
+    <dt><code>caption</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>caption of the MessageBox</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExMessageBox__ctor_" data-uid="ExControls.ExMessageBox.#ctor*"></a>
+
+  <h3 id="ExControls_ExMessageBox__ctor_System_Windows_Forms_IWin32Window_" data-uid="ExControls.ExMessageBox.#ctor(System.Windows.Forms.IWin32Window)">
+  ExMessageBox(IWin32Window?)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L38"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Initializes a new instance of the ExMessageBox class with specified owner.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ExMessageBox(IWin32Window? owner)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>owner</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.iwin32window">IWin32Window</a></dt>
+    <dd><p>owner of this MessageBox</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExMessageBox__ctor_" data-uid="ExControls.ExMessageBox.#ctor*"></a>
+
+  <h3 id="ExControls_ExMessageBox__ctor_System_Windows_Forms_IWin32Window_System_String_" data-uid="ExControls.ExMessageBox.#ctor(System.Windows.Forms.IWin32Window,System.String)">
+  ExMessageBox(IWin32Window?, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L70"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Initializes a new instance of the ExMessageBox class with specified owner and text.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ExMessageBox(IWin32Window? owner, string text)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>owner</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.iwin32window">IWin32Window</a></dt>
+    <dd><p>owner of this MessageBox</p>
+</dd>
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>text in MessageBox's message</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExMessageBox__ctor_" data-uid="ExControls.ExMessageBox.#ctor*"></a>
+
+  <h3 id="ExControls_ExMessageBox__ctor_System_Windows_Forms_IWin32Window_System_String_System_String_" data-uid="ExControls.ExMessageBox.#ctor(System.Windows.Forms.IWin32Window,System.String,System.String)">
+  ExMessageBox(IWin32Window?, string, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L81"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Initializes a new instance of the ExMessageBox class with specified owner, text and caption.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ExMessageBox(IWin32Window? owner, string text, string caption)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>owner</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.iwin32window">IWin32Window</a></dt>
+    <dd><p>owner of this MessageBox</p>
+</dd>
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>text in MessageBox's message</p>
+</dd>
+    <dt><code>caption</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>caption of the MessageBox</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="ExControls_ExMessageBox_ButtonAbortText_" data-uid="ExControls.ExMessageBox.ButtonAbortText*"></a>
+
+  <h3 id="ExControls_ExMessageBox_ButtonAbortText" data-uid="ExControls.ExMessageBox.ButtonAbortText">
+  ButtonAbortText
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L110"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets text of Abort button in MessageBox.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string ButtonAbortText { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExMessageBox_ButtonCancelText_" data-uid="ExControls.ExMessageBox.ButtonCancelText*"></a>
+
+  <h3 id="ExControls_ExMessageBox_ButtonCancelText" data-uid="ExControls.ExMessageBox.ButtonCancelText">
+  ButtonCancelText
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L95"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets text of Cancel button in MessageBox.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string ButtonCancelText { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExMessageBox_ButtonHelpText_" data-uid="ExControls.ExMessageBox.ButtonHelpText*"></a>
+
+  <h3 id="ExControls_ExMessageBox_ButtonHelpText" data-uid="ExControls.ExMessageBox.ButtonHelpText">
+  ButtonHelpText
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L125"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets text of Help button in MessageBox.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string ButtonHelpText { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExMessageBox_ButtonIgnoreText_" data-uid="ExControls.ExMessageBox.ButtonIgnoreText*"></a>
+
+  <h3 id="ExControls_ExMessageBox_ButtonIgnoreText" data-uid="ExControls.ExMessageBox.ButtonIgnoreText">
+  ButtonIgnoreText
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L120"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets text of Ignore button in MessageBox.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string ButtonIgnoreText { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExMessageBox_ButtonNoText_" data-uid="ExControls.ExMessageBox.ButtonNoText*"></a>
+
+  <h3 id="ExControls_ExMessageBox_ButtonNoText" data-uid="ExControls.ExMessageBox.ButtonNoText">
+  ButtonNoText
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L105"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets text of No button in MessageBox.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string ButtonNoText { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExMessageBox_ButtonOKText_" data-uid="ExControls.ExMessageBox.ButtonOKText*"></a>
+
+  <h3 id="ExControls_ExMessageBox_ButtonOKText" data-uid="ExControls.ExMessageBox.ButtonOKText">
+  ButtonOKText
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L90"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets text of OK button in MessageBox.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string ButtonOKText { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExMessageBox_ButtonRetryText_" data-uid="ExControls.ExMessageBox.ButtonRetryText*"></a>
+
+  <h3 id="ExControls_ExMessageBox_ButtonRetryText" data-uid="ExControls.ExMessageBox.ButtonRetryText">
+  ButtonRetryText
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L115"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets text of Retry button in MessageBox.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string ButtonRetryText { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExMessageBox_ButtonYesText_" data-uid="ExControls.ExMessageBox.ButtonYesText*"></a>
+
+  <h3 id="ExControls_ExMessageBox_ButtonYesText" data-uid="ExControls.ExMessageBox.ButtonYesText">
+  ButtonYesText
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L100"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets text of Yes button in MessageBox.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string ButtonYesText { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExMessageBox_Buttons_" data-uid="ExControls.ExMessageBox.Buttons*"></a>
+
+  <h3 id="ExControls_ExMessageBox_Buttons" data-uid="ExControls.ExMessageBox.Buttons">
+  Buttons
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L165"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets buttons visible in MessageBox.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MessageBoxButtons Buttons { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxbuttons">MessageBoxButtons</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExMessageBox_Caption_" data-uid="ExControls.ExMessageBox.Caption*"></a>
+
+  <h3 id="ExControls_ExMessageBox_Caption" data-uid="ExControls.ExMessageBox.Caption">
+  Caption
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L155"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the caption of the MessageBox.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Caption { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExMessageBox_Countdown_" data-uid="ExControls.ExMessageBox.Countdown*"></a>
+
+  <h3 id="ExControls_ExMessageBox_Countdown" data-uid="ExControls.ExMessageBox.Countdown">
+  Countdown
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L226"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets an interval in seconds. After exceeding the limit the MessageBox closes itself</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Countdown { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExMessageBox_DefaultButton_" data-uid="ExControls.ExMessageBox.DefaultButton*"></a>
+
+  <h3 id="ExControls_ExMessageBox_DefaultButton" data-uid="ExControls.ExMessageBox.DefaultButton">
+  DefaultButton
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L191"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets default button in MessageBox.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MessageBoxDefaultButton DefaultButton { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxdefaultbutton">MessageBoxDefaultButton</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExMessageBox_Form_" data-uid="ExControls.ExMessageBox.Form*"></a>
+
+  <h3 id="ExControls_ExMessageBox_Form" data-uid="ExControls.ExMessageBox.Form">
+  Form
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L135"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets form of this MessageBox.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ExMessageBoxForm Form { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="ExControls.ExMessageBoxForm.html">ExMessageBoxForm</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExMessageBox_Icon_" data-uid="ExControls.ExMessageBox.Icon*"></a>
+
+  <h3 id="ExControls_ExMessageBox_Icon" data-uid="ExControls.ExMessageBox.Icon">
+  Icon
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L178"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the icon showing in the MessageBox.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MessageBoxIcon Icon { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxicon">MessageBoxIcon</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExMessageBox_IconProvider_" data-uid="ExControls.ExMessageBox.IconProvider*"></a>
+
+  <h3 id="ExControls_ExMessageBox_IconProvider" data-uid="ExControls.ExMessageBox.IconProvider">
+  IconProvider
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L25"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets a function that supplies the image of the message box icon (e.g. icons of the application) for the icon
+type and the control that shows it; when it is null or returns null, the system stock icon is shown.
+The message box does not dispose the image.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Func&lt;MessageBoxIcon, Control, Image?&gt;? IconProvider { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-3">Func</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxicon">MessageBoxIcon</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.control">Control</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.drawing.image">Image</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExMessageBox_Options_" data-uid="ExControls.ExMessageBox.Options*"></a>
+
+  <h3 id="ExControls_ExMessageBox_Options" data-uid="ExControls.ExMessageBox.Options">
+  Options
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L204"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets options for MessageBox.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MessageBoxOptions Options { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxoptions">MessageBoxOptions</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExMessageBox_Owner_" data-uid="ExControls.ExMessageBox.Owner*"></a>
+
+  <h3 id="ExControls_ExMessageBox_Owner" data-uid="ExControls.ExMessageBox.Owner">
+  Owner
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L140"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets owner of this MessageBox.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IWin32Window? Owner { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.iwin32window">IWin32Window</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExMessageBox_ShowHelp_" data-uid="ExControls.ExMessageBox.ShowHelp*"></a>
+
+  <h3 id="ExControls_ExMessageBox_ShowHelp" data-uid="ExControls.ExMessageBox.ShowHelp">
+  ShowHelp
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L217"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets visibility of Help button in MessageBox.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool ShowHelp { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExMessageBox_Style_" data-uid="ExControls.ExMessageBox.Style*"></a>
+
+  <h3 id="ExControls_ExMessageBox_Style" data-uid="ExControls.ExMessageBox.Style">
+  Style
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L130"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets style of components in MessageBox.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ExMessageBoxStyle Style { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="ExControls.ExMessageBoxStyle.html">ExMessageBoxStyle</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExMessageBox_Text_" data-uid="ExControls.ExMessageBox.Text*"></a>
+
+  <h3 id="ExControls_ExMessageBox_Text" data-uid="ExControls.ExMessageBox.Text">
+  Text
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L145"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the text associated with this control.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Text { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="ExControls_ExMessageBox_Show_" data-uid="ExControls.ExMessageBox.Show*"></a>
+
+  <h3 id="ExControls_ExMessageBox_Show" data-uid="ExControls.ExMessageBox.Show">
+  Show()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L243"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Displays a message window, also known as a dialog box, which presents a message to the user.
+It is a modal window, blocking other actions in the application until the user closes it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DialogResult Show()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.dialogresult">DialogResult</a></dt>
+    <dd><p>One of the DialogResult values.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+    <dd><p>when Form is null</p>
+</dd>
+  </dl>
+
+
+
+  <a id="ExControls_ExMessageBox_Show_" data-uid="ExControls.ExMessageBox.Show*"></a>
+
+  <h3 id="ExControls_ExMessageBox_Show_System_String_System_Int32_" data-uid="ExControls.ExMessageBox.Show(System.String,System.Int32)">
+  Show(string, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L696"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Displays a message box with specified text.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static DialogResult Show(string text, int countdown = -1)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>text in MessageBox's message</p>
+</dd>
+    <dt><code>countdown</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>countdown in seconds before the default button is pressed; -1 = no countdown</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.dialogresult">DialogResult</a></dt>
+    <dd><p>the button the user pressed</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExMessageBox_Show_" data-uid="ExControls.ExMessageBox.Show*"></a>
+
+  <h3 id="ExControls_ExMessageBox_Show_System_String_System_String_System_Int32_" data-uid="ExControls.ExMessageBox.Show(System.String,System.String,System.Int32)">
+  Show(string, string, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L682"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Displays a message box with specified text and caption.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static DialogResult Show(string text, string caption, int countdown = -1)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>caption</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>countdown</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.dialogresult">DialogResult</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExMessageBox_Show_" data-uid="ExControls.ExMessageBox.Show*"></a>
+
+  <h3 id="ExControls_ExMessageBox_Show_System_String_System_String_System_Windows_Forms_MessageBoxButtons_System_Int32_" data-uid="ExControls.ExMessageBox.Show(System.String,System.String,System.Windows.Forms.MessageBoxButtons,System.Int32)">
+  Show(string, string, MessageBoxButtons, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L670"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Displays a message box with specified text, caption, and style.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static DialogResult Show(string text, string caption, MessageBoxButtons buttons, int countdown = -1)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>caption</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>buttons</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxbuttons">MessageBoxButtons</a></dt>
+    <dd></dd>
+    <dt><code>countdown</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.dialogresult">DialogResult</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExMessageBox_Show_" data-uid="ExControls.ExMessageBox.Show*"></a>
+
+  <h3 id="ExControls_ExMessageBox_Show_System_String_System_String_System_Windows_Forms_MessageBoxButtons_System_Windows_Forms_MessageBoxIcon_System_Int32_" data-uid="ExControls.ExMessageBox.Show(System.String,System.String,System.Windows.Forms.MessageBoxButtons,System.Windows.Forms.MessageBoxIcon,System.Int32)">
+  Show(string, string, MessageBoxButtons, MessageBoxIcon, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L657"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Displays a message box with specified text, caption, and style.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static DialogResult Show(string text, string caption, MessageBoxButtons buttons, MessageBoxIcon icon, int countdown = -1)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>caption</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>buttons</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxbuttons">MessageBoxButtons</a></dt>
+    <dd></dd>
+    <dt><code>icon</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxicon">MessageBoxIcon</a></dt>
+    <dd></dd>
+    <dt><code>countdown</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.dialogresult">DialogResult</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExMessageBox_Show_" data-uid="ExControls.ExMessageBox.Show*"></a>
+
+  <h3 id="ExControls_ExMessageBox_Show_System_String_System_String_System_Windows_Forms_MessageBoxButtons_System_Windows_Forms_MessageBoxIcon_System_Windows_Forms_MessageBoxDefaultButton_System_Int32_" data-uid="ExControls.ExMessageBox.Show(System.String,System.String,System.Windows.Forms.MessageBoxButtons,System.Windows.Forms.MessageBoxIcon,System.Windows.Forms.MessageBoxDefaultButton,System.Int32)">
+  Show(string, string, MessageBoxButtons, MessageBoxIcon, MessageBoxDefaultButton, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L643"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Displays a message box with specified text, caption, and style.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static DialogResult Show(string text, string caption, MessageBoxButtons buttons, MessageBoxIcon icon, MessageBoxDefaultButton defaultButton, int countdown = -1)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>caption</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>buttons</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxbuttons">MessageBoxButtons</a></dt>
+    <dd></dd>
+    <dt><code>icon</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxicon">MessageBoxIcon</a></dt>
+    <dd></dd>
+    <dt><code>defaultButton</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxdefaultbutton">MessageBoxDefaultButton</a></dt>
+    <dd></dd>
+    <dt><code>countdown</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.dialogresult">DialogResult</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExMessageBox_Show_" data-uid="ExControls.ExMessageBox.Show*"></a>
+
+  <h3 id="ExControls_ExMessageBox_Show_System_String_System_String_System_Windows_Forms_MessageBoxButtons_System_Windows_Forms_MessageBoxIcon_System_Windows_Forms_MessageBoxDefaultButton_System_Windows_Forms_MessageBoxOptions_System_Boolean_System_Int32_" data-uid="ExControls.ExMessageBox.Show(System.String,System.String,System.Windows.Forms.MessageBoxButtons,System.Windows.Forms.MessageBoxIcon,System.Windows.Forms.MessageBoxDefaultButton,System.Windows.Forms.MessageBoxOptions,System.Boolean,System.Int32)">
+  Show(string, string, MessageBoxButtons, MessageBoxIcon, MessageBoxDefaultButton, MessageBoxOptions, bool, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L458"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Displays a message box with specified text, caption, and style with Help Button.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static DialogResult Show(string text, string caption, MessageBoxButtons buttons, MessageBoxIcon icon, MessageBoxDefaultButton defaultButton, MessageBoxOptions options, bool displayHelpButton, int countdown = -1)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>caption</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>buttons</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxbuttons">MessageBoxButtons</a></dt>
+    <dd></dd>
+    <dt><code>icon</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxicon">MessageBoxIcon</a></dt>
+    <dd></dd>
+    <dt><code>defaultButton</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxdefaultbutton">MessageBoxDefaultButton</a></dt>
+    <dd></dd>
+    <dt><code>options</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxoptions">MessageBoxOptions</a></dt>
+    <dd></dd>
+    <dt><code>displayHelpButton</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+    <dt><code>countdown</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.dialogresult">DialogResult</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExMessageBox_Show_" data-uid="ExControls.ExMessageBox.Show*"></a>
+
+  <h3 id="ExControls_ExMessageBox_Show_System_String_System_String_System_Windows_Forms_MessageBoxButtons_System_Windows_Forms_MessageBoxIcon_System_Windows_Forms_MessageBoxDefaultButton_System_Windows_Forms_MessageBoxOptions_System_Int32_" data-uid="ExControls.ExMessageBox.Show(System.String,System.String,System.Windows.Forms.MessageBoxButtons,System.Windows.Forms.MessageBoxIcon,System.Windows.Forms.MessageBoxDefaultButton,System.Windows.Forms.MessageBoxOptions,System.Int32)">
+  Show(string, string, MessageBoxButtons, MessageBoxIcon, MessageBoxDefaultButton, MessageBoxOptions, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L628"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Displays a message box with specified text, caption, and style.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static DialogResult Show(string text, string caption, MessageBoxButtons buttons, MessageBoxIcon icon, MessageBoxDefaultButton defaultButton, MessageBoxOptions options, int countdown = -1)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>caption</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>buttons</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxbuttons">MessageBoxButtons</a></dt>
+    <dd></dd>
+    <dt><code>icon</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxicon">MessageBoxIcon</a></dt>
+    <dd></dd>
+    <dt><code>defaultButton</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxdefaultbutton">MessageBoxDefaultButton</a></dt>
+    <dd></dd>
+    <dt><code>options</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxoptions">MessageBoxOptions</a></dt>
+    <dd></dd>
+    <dt><code>countdown</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.dialogresult">DialogResult</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExMessageBox_Show_" data-uid="ExControls.ExMessageBox.Show*"></a>
+
+  <h3 id="ExControls_ExMessageBox_Show_System_String_System_String_System_Windows_Forms_MessageBoxButtons_System_Windows_Forms_MessageBoxIcon_System_Windows_Forms_MessageBoxDefaultButton_System_Windows_Forms_MessageBoxOptions_System_String_System_Int32_" data-uid="ExControls.ExMessageBox.Show(System.String,System.String,System.Windows.Forms.MessageBoxButtons,System.Windows.Forms.MessageBoxIcon,System.Windows.Forms.MessageBoxDefaultButton,System.Windows.Forms.MessageBoxOptions,System.String,System.Int32)">
+  Show(string, string, MessageBoxButtons, MessageBoxIcon, MessageBoxDefaultButton, MessageBoxOptions, string, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L475"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Displays a message box with specified text, caption, style and Help file Path .</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static DialogResult Show(string text, string caption, MessageBoxButtons buttons, MessageBoxIcon icon, MessageBoxDefaultButton defaultButton, MessageBoxOptions options, string helpFilePath, int countdown = -1)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>caption</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>buttons</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxbuttons">MessageBoxButtons</a></dt>
+    <dd></dd>
+    <dt><code>icon</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxicon">MessageBoxIcon</a></dt>
+    <dd></dd>
+    <dt><code>defaultButton</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxdefaultbutton">MessageBoxDefaultButton</a></dt>
+    <dd></dd>
+    <dt><code>options</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxoptions">MessageBoxOptions</a></dt>
+    <dd></dd>
+    <dt><code>helpFilePath</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>countdown</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.dialogresult">DialogResult</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExMessageBox_Show_" data-uid="ExControls.ExMessageBox.Show*"></a>
+
+  <h3 id="ExControls_ExMessageBox_Show_System_String_System_String_System_Windows_Forms_MessageBoxButtons_System_Windows_Forms_MessageBoxIcon_System_Windows_Forms_MessageBoxDefaultButton_System_Windows_Forms_MessageBoxOptions_System_String_System_String_System_Int32_" data-uid="ExControls.ExMessageBox.Show(System.String,System.String,System.Windows.Forms.MessageBoxButtons,System.Windows.Forms.MessageBoxIcon,System.Windows.Forms.MessageBoxDefaultButton,System.Windows.Forms.MessageBoxOptions,System.String,System.String,System.Int32)">
+  Show(string, string, MessageBoxButtons, MessageBoxIcon, MessageBoxDefaultButton, MessageBoxOptions, string, string, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L512"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Displays a message box with specified text, caption, style, Help file Path and keyword.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static DialogResult Show(string text, string caption, MessageBoxButtons buttons, MessageBoxIcon icon, MessageBoxDefaultButton defaultButton, MessageBoxOptions options, string helpFilePath, string keyword, int countdown = -1)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>caption</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>buttons</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxbuttons">MessageBoxButtons</a></dt>
+    <dd></dd>
+    <dt><code>icon</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxicon">MessageBoxIcon</a></dt>
+    <dd></dd>
+    <dt><code>defaultButton</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxdefaultbutton">MessageBoxDefaultButton</a></dt>
+    <dd></dd>
+    <dt><code>options</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxoptions">MessageBoxOptions</a></dt>
+    <dd></dd>
+    <dt><code>helpFilePath</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>keyword</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>countdown</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.dialogresult">DialogResult</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExMessageBox_Show_" data-uid="ExControls.ExMessageBox.Show*"></a>
+
+  <h3 id="ExControls_ExMessageBox_Show_System_String_System_String_System_Windows_Forms_MessageBoxButtons_System_Windows_Forms_MessageBoxIcon_System_Windows_Forms_MessageBoxDefaultButton_System_Windows_Forms_MessageBoxOptions_System_String_System_Windows_Forms_HelpNavigator_System_Int32_" data-uid="ExControls.ExMessageBox.Show(System.String,System.String,System.Windows.Forms.MessageBoxButtons,System.Windows.Forms.MessageBoxIcon,System.Windows.Forms.MessageBoxDefaultButton,System.Windows.Forms.MessageBoxOptions,System.String,System.Windows.Forms.HelpNavigator,System.Int32)">
+  Show(string, string, MessageBoxButtons, MessageBoxIcon, MessageBoxDefaultButton, MessageBoxOptions, string, HelpNavigator, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L551"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Displays a message box with specified text, caption, style, Help file Path and HelpNavigator.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static DialogResult Show(string text, string caption, MessageBoxButtons buttons, MessageBoxIcon icon, MessageBoxDefaultButton defaultButton, MessageBoxOptions options, string helpFilePath, HelpNavigator navigator, int countdown = -1)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>caption</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>buttons</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxbuttons">MessageBoxButtons</a></dt>
+    <dd></dd>
+    <dt><code>icon</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxicon">MessageBoxIcon</a></dt>
+    <dd></dd>
+    <dt><code>defaultButton</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxdefaultbutton">MessageBoxDefaultButton</a></dt>
+    <dd></dd>
+    <dt><code>options</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxoptions">MessageBoxOptions</a></dt>
+    <dd></dd>
+    <dt><code>helpFilePath</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>navigator</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.helpnavigator">HelpNavigator</a></dt>
+    <dd></dd>
+    <dt><code>countdown</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.dialogresult">DialogResult</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExMessageBox_Show_" data-uid="ExControls.ExMessageBox.Show*"></a>
+
+  <h3 id="ExControls_ExMessageBox_Show_System_String_System_String_System_Windows_Forms_MessageBoxButtons_System_Windows_Forms_MessageBoxIcon_System_Windows_Forms_MessageBoxDefaultButton_System_Windows_Forms_MessageBoxOptions_System_String_System_Windows_Forms_HelpNavigator_System_Object_System_Int32_" data-uid="ExControls.ExMessageBox.Show(System.String,System.String,System.Windows.Forms.MessageBoxButtons,System.Windows.Forms.MessageBoxIcon,System.Windows.Forms.MessageBoxDefaultButton,System.Windows.Forms.MessageBoxOptions,System.String,System.Windows.Forms.HelpNavigator,System.Object,System.Int32)">
+  Show(string, string, MessageBoxButtons, MessageBoxIcon, MessageBoxDefaultButton, MessageBoxOptions, string, HelpNavigator, object, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L588"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Displays a message box with specified text, caption, style, Help file Path ,HelpNavigator and object.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static DialogResult Show(string text, string caption, MessageBoxButtons buttons, MessageBoxIcon icon, MessageBoxDefaultButton defaultButton, MessageBoxOptions options, string helpFilePath, HelpNavigator navigator, object param, int countdown = -1)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>caption</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>buttons</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxbuttons">MessageBoxButtons</a></dt>
+    <dd></dd>
+    <dt><code>icon</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxicon">MessageBoxIcon</a></dt>
+    <dd></dd>
+    <dt><code>defaultButton</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxdefaultbutton">MessageBoxDefaultButton</a></dt>
+    <dd></dd>
+    <dt><code>options</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxoptions">MessageBoxOptions</a></dt>
+    <dd></dd>
+    <dt><code>helpFilePath</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>navigator</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.helpnavigator">HelpNavigator</a></dt>
+    <dd></dd>
+    <dt><code>param</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd></dd>
+    <dt><code>countdown</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.dialogresult">DialogResult</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExMessageBox_Show_" data-uid="ExControls.ExMessageBox.Show*"></a>
+
+  <h3 id="ExControls_ExMessageBox_Show_System_Windows_Forms_IWin32Window_System_String_System_Int32_" data-uid="ExControls.ExMessageBox.Show(System.Windows.Forms.IWin32Window,System.String,System.Int32)">
+  Show(IWin32Window, string, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L774"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Displays a message box with specified text.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static DialogResult Show(IWin32Window owner, string text, int countdown = -1)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>owner</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.iwin32window">IWin32Window</a></dt>
+    <dd></dd>
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>countdown</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.dialogresult">DialogResult</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExMessageBox_Show_" data-uid="ExControls.ExMessageBox.Show*"></a>
+
+  <h3 id="ExControls_ExMessageBox_Show_System_Windows_Forms_IWin32Window_System_String_System_String_System_Int32_" data-uid="ExControls.ExMessageBox.Show(System.Windows.Forms.IWin32Window,System.String,System.String,System.Int32)">
+  Show(IWin32Window, string, string, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L762"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Displays a message box with specified text and caption.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static DialogResult Show(IWin32Window owner, string text, string caption, int countdown = -1)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>owner</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.iwin32window">IWin32Window</a></dt>
+    <dd></dd>
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>caption</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>countdown</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.dialogresult">DialogResult</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExMessageBox_Show_" data-uid="ExControls.ExMessageBox.Show*"></a>
+
+  <h3 id="ExControls_ExMessageBox_Show_System_Windows_Forms_IWin32Window_System_String_System_String_System_Windows_Forms_MessageBoxButtons_System_Int32_" data-uid="ExControls.ExMessageBox.Show(System.Windows.Forms.IWin32Window,System.String,System.String,System.Windows.Forms.MessageBoxButtons,System.Int32)">
+  Show(IWin32Window, string, string, MessageBoxButtons, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L749"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Displays a message box with specified text, caption, and style.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static DialogResult Show(IWin32Window owner, string text, string caption, MessageBoxButtons buttons, int countdown = -1)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>owner</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.iwin32window">IWin32Window</a></dt>
+    <dd></dd>
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>caption</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>buttons</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxbuttons">MessageBoxButtons</a></dt>
+    <dd></dd>
+    <dt><code>countdown</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.dialogresult">DialogResult</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExMessageBox_Show_" data-uid="ExControls.ExMessageBox.Show*"></a>
+
+  <h3 id="ExControls_ExMessageBox_Show_System_Windows_Forms_IWin32Window_System_String_System_String_System_Windows_Forms_MessageBoxButtons_System_Windows_Forms_MessageBoxIcon_System_Int32_" data-uid="ExControls.ExMessageBox.Show(System.Windows.Forms.IWin32Window,System.String,System.String,System.Windows.Forms.MessageBoxButtons,System.Windows.Forms.MessageBoxIcon,System.Int32)">
+  Show(IWin32Window, string, string, MessageBoxButtons, MessageBoxIcon, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L735"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Displays a message box with specified text, caption, and style.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static DialogResult Show(IWin32Window owner, string text, string caption, MessageBoxButtons buttons, MessageBoxIcon icon, int countdown = -1)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>owner</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.iwin32window">IWin32Window</a></dt>
+    <dd></dd>
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>caption</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>buttons</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxbuttons">MessageBoxButtons</a></dt>
+    <dd></dd>
+    <dt><code>icon</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxicon">MessageBoxIcon</a></dt>
+    <dd></dd>
+    <dt><code>countdown</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.dialogresult">DialogResult</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExMessageBox_Show_" data-uid="ExControls.ExMessageBox.Show*"></a>
+
+  <h3 id="ExControls_ExMessageBox_Show_System_Windows_Forms_IWin32Window_System_String_System_String_System_Windows_Forms_MessageBoxButtons_System_Windows_Forms_MessageBoxIcon_System_Windows_Forms_MessageBoxDefaultButton_System_Int32_" data-uid="ExControls.ExMessageBox.Show(System.Windows.Forms.IWin32Window,System.String,System.String,System.Windows.Forms.MessageBoxButtons,System.Windows.Forms.MessageBoxIcon,System.Windows.Forms.MessageBoxDefaultButton,System.Int32)">
+  Show(IWin32Window, string, string, MessageBoxButtons, MessageBoxIcon, MessageBoxDefaultButton, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L720"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Displays a message box with specified text, caption, and style.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static DialogResult Show(IWin32Window owner, string text, string caption, MessageBoxButtons buttons, MessageBoxIcon icon, MessageBoxDefaultButton defaultButton, int countdown = -1)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>owner</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.iwin32window">IWin32Window</a></dt>
+    <dd></dd>
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>caption</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>buttons</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxbuttons">MessageBoxButtons</a></dt>
+    <dd></dd>
+    <dt><code>icon</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxicon">MessageBoxIcon</a></dt>
+    <dd></dd>
+    <dt><code>defaultButton</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxdefaultbutton">MessageBoxDefaultButton</a></dt>
+    <dd></dd>
+    <dt><code>countdown</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.dialogresult">DialogResult</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExMessageBox_Show_" data-uid="ExControls.ExMessageBox.Show*"></a>
+
+  <h3 id="ExControls_ExMessageBox_Show_System_Windows_Forms_IWin32Window_System_String_System_String_System_Windows_Forms_MessageBoxButtons_System_Windows_Forms_MessageBoxIcon_System_Windows_Forms_MessageBoxDefaultButton_System_Windows_Forms_MessageBoxOptions_System_Int32_" data-uid="ExControls.ExMessageBox.Show(System.Windows.Forms.IWin32Window,System.String,System.String,System.Windows.Forms.MessageBoxButtons,System.Windows.Forms.MessageBoxIcon,System.Windows.Forms.MessageBoxDefaultButton,System.Windows.Forms.MessageBoxOptions,System.Int32)">
+  Show(IWin32Window, string, string, MessageBoxButtons, MessageBoxIcon, MessageBoxDefaultButton, MessageBoxOptions, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L704"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Displays a message box with specified text, caption, and style.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static DialogResult Show(IWin32Window owner, string text, string caption, MessageBoxButtons buttons, MessageBoxIcon icon, MessageBoxDefaultButton defaultButton, MessageBoxOptions options, int countdown = -1)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>owner</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.iwin32window">IWin32Window</a></dt>
+    <dd></dd>
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>caption</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>buttons</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxbuttons">MessageBoxButtons</a></dt>
+    <dd></dd>
+    <dt><code>icon</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxicon">MessageBoxIcon</a></dt>
+    <dd></dd>
+    <dt><code>defaultButton</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxdefaultbutton">MessageBoxDefaultButton</a></dt>
+    <dd></dd>
+    <dt><code>options</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxoptions">MessageBoxOptions</a></dt>
+    <dd></dd>
+    <dt><code>countdown</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.dialogresult">DialogResult</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExMessageBox_Show_" data-uid="ExControls.ExMessageBox.Show*"></a>
+
+  <h3 id="ExControls_ExMessageBox_Show_System_Windows_Forms_IWin32Window_System_String_System_String_System_Windows_Forms_MessageBoxButtons_System_Windows_Forms_MessageBoxIcon_System_Windows_Forms_MessageBoxDefaultButton_System_Windows_Forms_MessageBoxOptions_System_String_System_Int32_" data-uid="ExControls.ExMessageBox.Show(System.Windows.Forms.IWin32Window,System.String,System.String,System.Windows.Forms.MessageBoxButtons,System.Windows.Forms.MessageBoxIcon,System.Windows.Forms.MessageBoxDefaultButton,System.Windows.Forms.MessageBoxOptions,System.String,System.Int32)">
+  Show(IWin32Window, string, string, MessageBoxButtons, MessageBoxIcon, MessageBoxDefaultButton, MessageBoxOptions, string, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L493"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Displays a message box with specified text, caption, style and Help file Path for a IWin32Window.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static DialogResult Show(IWin32Window owner, string text, string caption, MessageBoxButtons buttons, MessageBoxIcon icon, MessageBoxDefaultButton defaultButton, MessageBoxOptions options, string helpFilePath, int countdown = -1)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>owner</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.iwin32window">IWin32Window</a></dt>
+    <dd></dd>
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>caption</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>buttons</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxbuttons">MessageBoxButtons</a></dt>
+    <dd></dd>
+    <dt><code>icon</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxicon">MessageBoxIcon</a></dt>
+    <dd></dd>
+    <dt><code>defaultButton</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxdefaultbutton">MessageBoxDefaultButton</a></dt>
+    <dd></dd>
+    <dt><code>options</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxoptions">MessageBoxOptions</a></dt>
+    <dd></dd>
+    <dt><code>helpFilePath</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>countdown</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.dialogresult">DialogResult</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExMessageBox_Show_" data-uid="ExControls.ExMessageBox.Show*"></a>
+
+  <h3 id="ExControls_ExMessageBox_Show_System_Windows_Forms_IWin32Window_System_String_System_String_System_Windows_Forms_MessageBoxButtons_System_Windows_Forms_MessageBoxIcon_System_Windows_Forms_MessageBoxDefaultButton_System_Windows_Forms_MessageBoxOptions_System_String_System_String_System_Int32_" data-uid="ExControls.ExMessageBox.Show(System.Windows.Forms.IWin32Window,System.String,System.String,System.Windows.Forms.MessageBoxButtons,System.Windows.Forms.MessageBoxIcon,System.Windows.Forms.MessageBoxDefaultButton,System.Windows.Forms.MessageBoxOptions,System.String,System.String,System.Int32)">
+  Show(IWin32Window, string, string, MessageBoxButtons, MessageBoxIcon, MessageBoxDefaultButton, MessageBoxOptions, string, string, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L531"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Displays a message box with specified text, caption, style, Help file Path and keyword for a IWin32Window.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static DialogResult Show(IWin32Window owner, string text, string caption, MessageBoxButtons buttons, MessageBoxIcon icon, MessageBoxDefaultButton defaultButton, MessageBoxOptions options, string helpFilePath, string keyword, int countdown = -1)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>owner</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.iwin32window">IWin32Window</a></dt>
+    <dd></dd>
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>caption</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>buttons</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxbuttons">MessageBoxButtons</a></dt>
+    <dd></dd>
+    <dt><code>icon</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxicon">MessageBoxIcon</a></dt>
+    <dd></dd>
+    <dt><code>defaultButton</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxdefaultbutton">MessageBoxDefaultButton</a></dt>
+    <dd></dd>
+    <dt><code>options</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxoptions">MessageBoxOptions</a></dt>
+    <dd></dd>
+    <dt><code>helpFilePath</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>keyword</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>countdown</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.dialogresult">DialogResult</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExMessageBox_Show_" data-uid="ExControls.ExMessageBox.Show*"></a>
+
+  <h3 id="ExControls_ExMessageBox_Show_System_Windows_Forms_IWin32Window_System_String_System_String_System_Windows_Forms_MessageBoxButtons_System_Windows_Forms_MessageBoxIcon_System_Windows_Forms_MessageBoxDefaultButton_System_Windows_Forms_MessageBoxOptions_System_String_System_Windows_Forms_HelpNavigator_System_Int32_" data-uid="ExControls.ExMessageBox.Show(System.Windows.Forms.IWin32Window,System.String,System.String,System.Windows.Forms.MessageBoxButtons,System.Windows.Forms.MessageBoxIcon,System.Windows.Forms.MessageBoxDefaultButton,System.Windows.Forms.MessageBoxOptions,System.String,System.Windows.Forms.HelpNavigator,System.Int32)">
+  Show(IWin32Window, string, string, MessageBoxButtons, MessageBoxIcon, MessageBoxDefaultButton, MessageBoxOptions, string, HelpNavigator, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L569"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Displays a message box with specified text, caption, style, Help file Path and HelpNavigator for IWin32Window.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static DialogResult Show(IWin32Window owner, string text, string caption, MessageBoxButtons buttons, MessageBoxIcon icon, MessageBoxDefaultButton defaultButton, MessageBoxOptions options, string helpFilePath, HelpNavigator navigator, int countdown = -1)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>owner</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.iwin32window">IWin32Window</a></dt>
+    <dd></dd>
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>caption</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>buttons</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxbuttons">MessageBoxButtons</a></dt>
+    <dd></dd>
+    <dt><code>icon</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxicon">MessageBoxIcon</a></dt>
+    <dd></dd>
+    <dt><code>defaultButton</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxdefaultbutton">MessageBoxDefaultButton</a></dt>
+    <dd></dd>
+    <dt><code>options</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxoptions">MessageBoxOptions</a></dt>
+    <dd></dd>
+    <dt><code>helpFilePath</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>navigator</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.helpnavigator">HelpNavigator</a></dt>
+    <dd></dd>
+    <dt><code>countdown</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.dialogresult">DialogResult</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExMessageBox_Show_" data-uid="ExControls.ExMessageBox.Show*"></a>
+
+  <h3 id="ExControls_ExMessageBox_Show_System_Windows_Forms_IWin32Window_System_String_System_String_System_Windows_Forms_MessageBoxButtons_System_Windows_Forms_MessageBoxIcon_System_Windows_Forms_MessageBoxDefaultButton_System_Windows_Forms_MessageBoxOptions_System_String_System_Windows_Forms_HelpNavigator_System_Object_System_Int32_" data-uid="ExControls.ExMessageBox.Show(System.Windows.Forms.IWin32Window,System.String,System.String,System.Windows.Forms.MessageBoxButtons,System.Windows.Forms.MessageBoxIcon,System.Windows.Forms.MessageBoxDefaultButton,System.Windows.Forms.MessageBoxOptions,System.String,System.Windows.Forms.HelpNavigator,System.Object,System.Int32)">
+  Show(IWin32Window, string, string, MessageBoxButtons, MessageBoxIcon, MessageBoxDefaultButton, MessageBoxOptions, string, HelpNavigator, object, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L608"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Displays a message box with specified text, caption, style, Help file Path ,HelpNavigator and object for a IWin32Window.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static DialogResult Show(IWin32Window owner, string text, string caption, MessageBoxButtons buttons, MessageBoxIcon icon, MessageBoxDefaultButton defaultButton, MessageBoxOptions options, string helpFilePath, HelpNavigator navigator, object param, int countdown = -1)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>owner</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.iwin32window">IWin32Window</a></dt>
+    <dd></dd>
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>caption</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>buttons</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxbuttons">MessageBoxButtons</a></dt>
+    <dd></dd>
+    <dt><code>icon</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxicon">MessageBoxIcon</a></dt>
+    <dd></dd>
+    <dt><code>defaultButton</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxdefaultbutton">MessageBoxDefaultButton</a></dt>
+    <dd></dd>
+    <dt><code>options</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.messageboxoptions">MessageBoxOptions</a></dt>
+    <dd></dd>
+    <dt><code>helpFilePath</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>navigator</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.helpnavigator">HelpNavigator</a></dt>
+    <dd></dd>
+    <dt><code>param</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd></dd>
+    <dt><code>countdown</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.dialogresult">DialogResult</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="events">Events
+</h2>
+
+
+
+  <h3 id="ExControls_ExMessageBox_HelpRequested" data-uid="ExControls.ExMessageBox.HelpRequested">
+  HelpRequested
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/ExMessageBox.cs/#L235"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Occurs when the user requests help for a control.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event HelpEventHandler? HelpRequested</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.helpeventhandler">HelpEventHandler</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          ExControls &middot; MIT License
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

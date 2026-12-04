@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class DataGridViewExComboBoxCell | ExControls </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class DataGridViewExComboBoxCell | ExControls ">
+      
+      <meta name="description" content="DataGridView cell with a combo box that can be drawn in the custom style with the state colors of  like .">
+      <link rel="icon" href="../images/logo.svg">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/filif123/ExControls/new/v3.0.0/apiSpec/new?filename=ExControls_DataGridViewExComboBoxCell.md&amp;value=---%0Auid%3A%20ExControls.DataGridViewExComboBoxCell%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="ExControls">
+            ExControls
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="ExControls.DataGridViewExComboBoxCell">
+
+
+
+  <h1 id="ExControls_DataGridViewExComboBoxCell" data-uid="ExControls.DataGridViewExComboBoxCell" class="text-break">
+Class DataGridViewExComboBoxCell  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/DataGridViewExComboBoxCell.cs/#L9"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="ExControls.html">ExControls</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>ExControls.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>DataGridView cell with a combo box that can be drawn in the custom style with the state colors of <a class="xref" href="ExControls.ExComboBoxStyle.html">ExComboBoxStyle</a>
+like <a class="xref" href="ExControls.ExComboBox.html">ExComboBox</a>.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class DataGridViewExComboBoxCell : DataGridViewComboBoxCell, ICloneable, IDisposable</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewelement">DataGridViewElement</a></div>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell">DataGridViewCell</a></div>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcomboboxcell">DataGridViewComboBoxCell</a></div>
+      <div><span class="xref">DataGridViewExComboBoxCell</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.icloneable">ICloneable</a></div>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcomboboxcell.createaccessibilityinstance">DataGridViewComboBoxCell.CreateAccessibilityInstance()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcomboboxcell.detacheditingcontrol">DataGridViewComboBoxCell.DetachEditingControl()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcomboboxcell.getcontentbounds">DataGridViewComboBoxCell.GetContentBounds(Graphics, DataGridViewCellStyle, int)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcomboboxcell.geterroriconbounds">DataGridViewComboBoxCell.GetErrorIconBounds(Graphics, DataGridViewCellStyle, int)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcomboboxcell.getformattedvalue">DataGridViewComboBoxCell.GetFormattedValue(object, int, ref DataGridViewCellStyle, TypeConverter, TypeConverter, DataGridViewDataErrorContexts)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcomboboxcell.getpreferredsize">DataGridViewComboBoxCell.GetPreferredSize(Graphics, DataGridViewCellStyle, int, Size)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcomboboxcell.keyenterseditmode">DataGridViewComboBoxCell.KeyEntersEditMode(KeyEventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcomboboxcell.ondatagridviewchanged">DataGridViewComboBoxCell.OnDataGridViewChanged()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcomboboxcell.onenter">DataGridViewComboBoxCell.OnEnter(int, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcomboboxcell.onleave">DataGridViewComboBoxCell.OnLeave(int, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcomboboxcell.onmouseclick">DataGridViewComboBoxCell.OnMouseClick(DataGridViewCellMouseEventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcomboboxcell.onmouseenter">DataGridViewComboBoxCell.OnMouseEnter(int)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcomboboxcell.onmouseleave">DataGridViewComboBoxCell.OnMouseLeave(int)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcomboboxcell.onmousemove">DataGridViewComboBoxCell.OnMouseMove(DataGridViewCellMouseEventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcomboboxcell.parseformattedvalue">DataGridViewComboBoxCell.ParseFormattedValue(object, DataGridViewCellStyle, TypeConverter, TypeConverter)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcomboboxcell.tostring">DataGridViewComboBoxCell.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcomboboxcell.autocomplete">DataGridViewComboBoxCell.AutoComplete</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcomboboxcell.datasource">DataGridViewComboBoxCell.DataSource</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcomboboxcell.displaymember">DataGridViewComboBoxCell.DisplayMember</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcomboboxcell.displaystyle">DataGridViewComboBoxCell.DisplayStyle</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcomboboxcell.displaystyleforcurrentcellonly">DataGridViewComboBoxCell.DisplayStyleForCurrentCellOnly</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcomboboxcell.dropdownwidth">DataGridViewComboBoxCell.DropDownWidth</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcomboboxcell.flatstyle">DataGridViewComboBoxCell.FlatStyle</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcomboboxcell.formattedvaluetype">DataGridViewComboBoxCell.FormattedValueType</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcomboboxcell.items">DataGridViewComboBoxCell.Items</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcomboboxcell.maxdropdownitems">DataGridViewComboBoxCell.MaxDropDownItems</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcomboboxcell.sorted">DataGridViewComboBoxCell.Sorted</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcomboboxcell.valuemember">DataGridViewComboBoxCell.ValueMember</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcomboboxcell.valuetype">DataGridViewComboBoxCell.ValueType</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.adjustcellborderstyle">DataGridViewCell.AdjustCellBorderStyle(DataGridViewAdvancedBorderStyle, DataGridViewAdvancedBorderStyle, bool, bool, bool, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.borderwidths">DataGridViewCell.BorderWidths(DataGridViewAdvancedBorderStyle)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.clickunsharesrow">DataGridViewCell.ClickUnsharesRow(DataGridViewCellEventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.contentclickunsharesrow">DataGridViewCell.ContentClickUnsharesRow(DataGridViewCellEventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.contentdoubleclickunsharesrow">DataGridViewCell.ContentDoubleClickUnsharesRow(DataGridViewCellEventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.dispose#system-windows-forms-datagridviewcell-dispose">DataGridViewCell.Dispose()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.dispose#system-windows-forms-datagridviewcell-dispose(system-boolean)">DataGridViewCell.Dispose(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.doubleclickunsharesrow">DataGridViewCell.DoubleClickUnsharesRow(DataGridViewCellEventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.enterunsharesrow">DataGridViewCell.EnterUnsharesRow(int, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.getclipboardcontent">DataGridViewCell.GetClipboardContent(int, bool, bool, bool, bool, string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.getcontentbounds#system-windows-forms-datagridviewcell-getcontentbounds(system-int32)">DataGridViewCell.GetContentBounds(int)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.geteditedformattedvalue">DataGridViewCell.GetEditedFormattedValue(int, DataGridViewDataErrorContexts)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.geterrortext">DataGridViewCell.GetErrorText(int)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.getinheritedcontextmenustrip">DataGridViewCell.GetInheritedContextMenuStrip(int)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.getinheritedstate">DataGridViewCell.GetInheritedState(int)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.getinheritedstyle">DataGridViewCell.GetInheritedStyle(DataGridViewCellStyle, int, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.getsize">DataGridViewCell.GetSize(int)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.getvalue">DataGridViewCell.GetValue(int)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.keydownunsharesrow">DataGridViewCell.KeyDownUnsharesRow(KeyEventArgs, int)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.keypressunsharesrow">DataGridViewCell.KeyPressUnsharesRow(KeyPressEventArgs, int)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.keyupunsharesrow">DataGridViewCell.KeyUpUnsharesRow(KeyEventArgs, int)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.leaveunsharesrow">DataGridViewCell.LeaveUnsharesRow(int, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.measuretextheight#system-windows-forms-datagridviewcell-measuretextheight(system-drawing-graphics-system-string-system-drawing-font-system-int32-system-windows-forms-textformatflags)">DataGridViewCell.MeasureTextHeight(Graphics, string, Font, int, TextFormatFlags)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.measuretextheight#system-windows-forms-datagridviewcell-measuretextheight(system-drawing-graphics-system-string-system-drawing-font-system-int32-system-windows-forms-textformatflags-system-boolean@)">DataGridViewCell.MeasureTextHeight(Graphics, string, Font, int, TextFormatFlags, out bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.measuretextpreferredsize">DataGridViewCell.MeasureTextPreferredSize(Graphics, string, Font, float, TextFormatFlags)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.measuretextsize">DataGridViewCell.MeasureTextSize(Graphics, string, Font, TextFormatFlags)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.measuretextwidth">DataGridViewCell.MeasureTextWidth(Graphics, string, Font, int, TextFormatFlags)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.mouseclickunsharesrow">DataGridViewCell.MouseClickUnsharesRow(DataGridViewCellMouseEventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.mousedoubleclickunsharesrow">DataGridViewCell.MouseDoubleClickUnsharesRow(DataGridViewCellMouseEventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.mousedownunsharesrow">DataGridViewCell.MouseDownUnsharesRow(DataGridViewCellMouseEventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.mouseenterunsharesrow">DataGridViewCell.MouseEnterUnsharesRow(int)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.mouseleaveunsharesrow">DataGridViewCell.MouseLeaveUnsharesRow(int)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.mousemoveunsharesrow">DataGridViewCell.MouseMoveUnsharesRow(DataGridViewCellMouseEventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.mouseupunsharesrow">DataGridViewCell.MouseUpUnsharesRow(DataGridViewCellMouseEventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.onclick">DataGridViewCell.OnClick(DataGridViewCellEventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.oncontentclick">DataGridViewCell.OnContentClick(DataGridViewCellEventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.oncontentdoubleclick">DataGridViewCell.OnContentDoubleClick(DataGridViewCellEventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.ondoubleclick">DataGridViewCell.OnDoubleClick(DataGridViewCellEventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.onkeydown">DataGridViewCell.OnKeyDown(KeyEventArgs, int)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.onkeypress">DataGridViewCell.OnKeyPress(KeyPressEventArgs, int)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.onkeyup">DataGridViewCell.OnKeyUp(KeyEventArgs, int)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.onmousedoubleclick">DataGridViewCell.OnMouseDoubleClick(DataGridViewCellMouseEventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.onmousedown">DataGridViewCell.OnMouseDown(DataGridViewCellMouseEventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.onmouseup">DataGridViewCell.OnMouseUp(DataGridViewCellMouseEventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.paintborder">DataGridViewCell.PaintBorder(Graphics, Rectangle, Rectangle, DataGridViewCellStyle, DataGridViewAdvancedBorderStyle)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.painterroricon">DataGridViewCell.PaintErrorIcon(Graphics, Rectangle, Rectangle, string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.positioneditingcontrol">DataGridViewCell.PositionEditingControl(bool, bool, Rectangle, Rectangle, DataGridViewCellStyle, bool, bool, bool, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.positioneditingpanel">DataGridViewCell.PositionEditingPanel(Rectangle, Rectangle, DataGridViewCellStyle, bool, bool, bool, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.setvalue">DataGridViewCell.SetValue(int, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.accessibilityobject">DataGridViewCell.AccessibilityObject</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.columnindex">DataGridViewCell.ColumnIndex</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.contentbounds">DataGridViewCell.ContentBounds</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.contextmenustrip">DataGridViewCell.ContextMenuStrip</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.defaultnewrowvalue">DataGridViewCell.DefaultNewRowValue</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.displayed">DataGridViewCell.Displayed</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.editedformattedvalue">DataGridViewCell.EditedFormattedValue</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.erroriconbounds">DataGridViewCell.ErrorIconBounds</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.errortext">DataGridViewCell.ErrorText</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.formattedvalue">DataGridViewCell.FormattedValue</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.frozen">DataGridViewCell.Frozen</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.hasstyle">DataGridViewCell.HasStyle</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.inheritedstate">DataGridViewCell.InheritedState</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.inheritedstyle">DataGridViewCell.InheritedStyle</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.isineditmode">DataGridViewCell.IsInEditMode</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.owningcolumn">DataGridViewCell.OwningColumn</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.owningrow">DataGridViewCell.OwningRow</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.preferredsize">DataGridViewCell.PreferredSize</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.readonly">DataGridViewCell.ReadOnly</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.resizable">DataGridViewCell.Resizable</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.rowindex">DataGridViewCell.RowIndex</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.selected">DataGridViewCell.Selected</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.size">DataGridViewCell.Size</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.style">DataGridViewCell.Style</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.tag">DataGridViewCell.Tag</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.tooltiptext">DataGridViewCell.ToolTipText</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.value">DataGridViewCell.Value</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcell.visible">DataGridViewCell.Visible</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewelement.raisecellclick">DataGridViewElement.RaiseCellClick(DataGridViewCellEventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewelement.raisecellcontentclick">DataGridViewElement.RaiseCellContentClick(DataGridViewCellEventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewelement.raisecellcontentdoubleclick">DataGridViewElement.RaiseCellContentDoubleClick(DataGridViewCellEventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewelement.raisecellvaluechanged">DataGridViewElement.RaiseCellValueChanged(DataGridViewCellEventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewelement.raisedataerror">DataGridViewElement.RaiseDataError(DataGridViewDataErrorEventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewelement.raisemousewheel">DataGridViewElement.RaiseMouseWheel(MouseEventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewelement.state">DataGridViewElement.State</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewelement.datagridview">DataGridViewElement.DataGridView</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="ExControls_DataGridViewExComboBoxCell__ctor_" data-uid="ExControls.DataGridViewExComboBoxCell.#ctor*"></a>
+
+  <h3 id="ExControls_DataGridViewExComboBoxCell__ctor" data-uid="ExControls.DataGridViewExComboBoxCell.#ctor">
+  DataGridViewExComboBoxCell()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/DataGridViewExComboBoxCell.cs/#L16"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Initializes a new instance of the <a class="xref" href="ExControls.DataGridViewExComboBoxCell.html">DataGridViewExComboBoxCell</a> class in the default style.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DataGridViewExComboBoxCell()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="ExControls_DataGridViewExComboBoxCell_DropDownBackColor_" data-uid="ExControls.DataGridViewExComboBoxCell.DropDownBackColor*"></a>
+
+  <h3 id="ExControls_DataGridViewExComboBoxCell_DropDownBackColor" data-uid="ExControls.DataGridViewExComboBoxCell.DropDownBackColor">
+  DropDownBackColor
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/DataGridViewExComboBoxCell.cs/#L75"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Color of the selected row in drop down menu</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Color DropDownBackColor { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.drawing.color">Color</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_DataGridViewExComboBoxCell_DropDownSelectedBackColor_" data-uid="ExControls.DataGridViewExComboBoxCell.DropDownSelectedBackColor*"></a>
+
+  <h3 id="ExControls_DataGridViewExComboBoxCell_DropDownSelectedBackColor" data-uid="ExControls.DataGridViewExComboBoxCell.DropDownSelectedBackColor">
+  DropDownSelectedBackColor
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/DataGridViewExComboBoxCell.cs/#L62"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Color of the selected row in drop down menu</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Color DropDownSelectedBackColor { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.drawing.color">Color</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_DataGridViewExComboBoxCell_EditType_" data-uid="ExControls.DataGridViewExComboBoxCell.EditType*"></a>
+
+  <h3 id="ExControls_DataGridViewExComboBoxCell_EditType" data-uid="ExControls.DataGridViewExComboBoxCell.EditType">
+  EditType
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/DataGridViewExComboBoxCell.cs/#L33"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the type of the cell's hosted editing control.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override Type EditType { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></dt>
+    <dd><p>The <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a> of the underlying editing control. This property always returns <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcomboboxeditingcontrol">DataGridViewComboBoxEditingControl</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_DataGridViewExComboBoxCell_Look_" data-uid="ExControls.DataGridViewExComboBoxCell.Look*"></a>
+
+  <h3 id="ExControls_DataGridViewExComboBoxCell_Look" data-uid="ExControls.DataGridViewExComboBoxCell.Look">
+  Look
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/DataGridViewExComboBoxCell.cs/#L38"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the look of the cell like <a class="xref" href="ExControls.ExComboBox.html#ExControls_ExComboBox_Look">Look</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ExLook Look { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="ExControls.ExLook.html">ExLook</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_DataGridViewExComboBoxCell_StyleDisabled_" data-uid="ExControls.DataGridViewExComboBoxCell.StyleDisabled*"></a>
+
+  <h3 id="ExControls_DataGridViewExComboBoxCell_StyleDisabled" data-uid="ExControls.DataGridViewExComboBoxCell.StyleDisabled">
+  StyleDisabled
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/DataGridViewExComboBoxCell.cs/#L103"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Disabled style of the Control (when control is not Enabled).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ExComboBoxStyle StyleDisabled { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="ExControls.ExComboBoxStyle.html">ExComboBoxStyle</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_DataGridViewExComboBoxCell_StyleHighlight_" data-uid="ExControls.DataGridViewExComboBoxCell.StyleHighlight*"></a>
+
+  <h3 id="ExControls_DataGridViewExComboBoxCell_StyleHighlight" data-uid="ExControls.DataGridViewExComboBoxCell.StyleHighlight">
+  StyleHighlight
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/DataGridViewExComboBoxCell.cs/#L93"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Highlight style of the Control (when mouse is over control).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ExComboBoxStyle StyleHighlight { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="ExControls.ExComboBoxStyle.html">ExComboBoxStyle</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_DataGridViewExComboBoxCell_StyleNormal_" data-uid="ExControls.DataGridViewExComboBoxCell.StyleNormal*"></a>
+
+  <h3 id="ExControls_DataGridViewExComboBoxCell_StyleNormal" data-uid="ExControls.DataGridViewExComboBoxCell.StyleNormal">
+  StyleNormal
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/DataGridViewExComboBoxCell.cs/#L88"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Normal style of the Control (when is inactive).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ExComboBoxStyle StyleNormal { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="ExControls.ExComboBoxStyle.html">ExComboBoxStyle</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_DataGridViewExComboBoxCell_StyleSelected_" data-uid="ExControls.DataGridViewExComboBoxCell.StyleSelected*"></a>
+
+  <h3 id="ExControls_DataGridViewExComboBoxCell_StyleSelected" data-uid="ExControls.DataGridViewExComboBoxCell.StyleSelected">
+  StyleSelected
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/DataGridViewExComboBoxCell.cs/#L98"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Selected style of the Control (when control is selected).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ExComboBoxStyle StyleSelected { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="ExControls.ExComboBoxStyle.html">ExComboBoxStyle</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="ExControls_DataGridViewExComboBoxCell_Clone_" data-uid="ExControls.DataGridViewExComboBoxCell.Clone*"></a>
+
+  <h3 id="ExControls_DataGridViewExComboBoxCell_Clone" data-uid="ExControls.DataGridViewExComboBoxCell.Clone">
+  Clone()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/DataGridViewExComboBoxCell.cs/#L111"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates an exact copy of this cell.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override object Clone()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd><p>An <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a> that represents the cloned <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcomboboxcell">DataGridViewComboBoxCell</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ExControls_DataGridViewExComboBoxCell_InitializeEditingControl_" data-uid="ExControls.DataGridViewExComboBoxCell.InitializeEditingControl*"></a>
+
+  <h3 id="ExControls_DataGridViewExComboBoxCell_InitializeEditingControl_System_Int32_System_Object_System_Windows_Forms_DataGridViewCellStyle_" data-uid="ExControls.DataGridViewExComboBoxCell.InitializeEditingControl(System.Int32,System.Object,System.Windows.Forms.DataGridViewCellStyle)">
+  InitializeEditingControl(int, object?, DataGridViewCellStyle)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/DataGridViewExComboBoxCell.cs/#L131"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Attaches and initializes the hosted editing control.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override void InitializeEditingControl(int rowIndex, object? initialFormattedValue, DataGridViewCellStyle dataGridViewCellStyle)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>rowIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>The index of the cell's parent row.</p>
+</dd>
+    <dt><code>initialFormattedValue</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd><p>The initial value to be displayed in the control.</p>
+</dd>
+    <dt><code>dataGridViewCellStyle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcellstyle">DataGridViewCellStyle</a></dt>
+    <dd><p>A <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcellstyle">DataGridViewCellStyle</a> that determines the
+appearance of the hosted control.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ExControls_DataGridViewExComboBoxCell_Paint_" data-uid="ExControls.DataGridViewExComboBoxCell.Paint*"></a>
+
+  <h3 id="ExControls_DataGridViewExComboBoxCell_Paint_System_Drawing_Graphics_System_Drawing_Rectangle_System_Drawing_Rectangle_System_Int32_System_Windows_Forms_DataGridViewElementStates_System_Object_System_Object_System_String_System_Windows_Forms_DataGridViewCellStyle_System_Windows_Forms_DataGridViewAdvancedBorderStyle_System_Windows_Forms_DataGridViewPaintParts_" data-uid="ExControls.DataGridViewExComboBoxCell.Paint(System.Drawing.Graphics,System.Drawing.Rectangle,System.Drawing.Rectangle,System.Int32,System.Windows.Forms.DataGridViewElementStates,System.Object,System.Object,System.String,System.Windows.Forms.DataGridViewCellStyle,System.Windows.Forms.DataGridViewAdvancedBorderStyle,System.Windows.Forms.DataGridViewPaintParts)">
+  Paint(Graphics, Rectangle, Rectangle, int, DataGridViewElementStates, object?, object?, string?, DataGridViewCellStyle, DataGridViewAdvancedBorderStyle, DataGridViewPaintParts)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Components/DataGridViewExComboBoxCell.cs/#L149"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Paints the current <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcomboboxcell">DataGridViewComboBoxCell</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override void Paint(Graphics graphics, Rectangle clipBounds, Rectangle cellBounds, int rowIndex, DataGridViewElementStates elementState, object? value, object? formattedValue, string? errorText, DataGridViewCellStyle cellStyle, DataGridViewAdvancedBorderStyle advancedBorderStyle, DataGridViewPaintParts paintParts)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>graphics</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.drawing.graphics">Graphics</a></dt>
+    <dd><p>The <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.drawing.graphics">Graphics</a> used to paint the cell.</p>
+</dd>
+    <dt><code>clipBounds</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.drawing.rectangle">Rectangle</a></dt>
+    <dd><p>A <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.drawing.rectangle">Rectangle</a> that represents the area of the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridview">DataGridView</a> that needs to be repainted.</p>
+</dd>
+    <dt><code>cellBounds</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.drawing.rectangle">Rectangle</a></dt>
+    <dd><p>A <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.drawing.rectangle">Rectangle</a> that contains the bounds of the cell that is being painted.</p>
+</dd>
+    <dt><code>rowIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>The row index of the cell that is being painted.</p>
+</dd>
+    <dt><code>elementState</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewelementstates">DataGridViewElementStates</a></dt>
+    <dd><p>A bitwise combination of <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewelementstates">DataGridViewElementStates</a> values that specifies the state of the cell.</p>
+</dd>
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd><p>The data of the cell that is being painted.</p>
+</dd>
+    <dt><code>formattedValue</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd><p>The formatted data of the cell that is being painted.</p>
+</dd>
+    <dt><code>errorText</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>An error message that is associated with the cell.</p>
+</dd>
+    <dt><code>cellStyle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcellstyle">DataGridViewCellStyle</a></dt>
+    <dd><p>A <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewcellstyle">DataGridViewCellStyle</a> that contains formatting and style information about the cell.</p>
+</dd>
+    <dt><code>advancedBorderStyle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewadvancedborderstyle">DataGridViewAdvancedBorderStyle</a></dt>
+    <dd><p>A <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewadvancedborderstyle">DataGridViewAdvancedBorderStyle</a> that contains border styles for the cell that is being painted.</p>
+</dd>
+    <dt><code>paintParts</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewpaintparts">DataGridViewPaintParts</a></dt>
+    <dd><p>A bitwise combination of the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.datagridviewpaintparts">DataGridViewPaintParts</a> values that specifies which parts of the cell need to be painted.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          ExControls &middot; MIT License
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

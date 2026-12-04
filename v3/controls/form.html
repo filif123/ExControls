@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>ExForm | ExControls </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="ExForm | ExControls ">
+      
+      
+      <link rel="icon" href="../images/logo.svg">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/filif123/ExControls/blob/v3.0.0/docs/controls/form.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="ExControls">
+            ExControls
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="exform">ExForm</h1>
+
+<p><code>ExForm</code> is a <code>Form</code> with the caption colors, corners and backdrop of Windows 11, a dark caption on Windows 10 and, with
+an <code>ExTitleBar</code>, a <a href="../articles/title-bar.html">custom title bar</a> that hosts the main menu.</p>
+<div class="tabGroup" id="tabgroup_1">
+<ul role="tablist">
+<li role="presentation">
+<a href="#tabpanel_1_system" role="tab" aria-controls="tabpanel_1_system" data-tab="system" tabindex="0" aria-selected="true">System</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_1_light" role="tab" aria-controls="tabpanel_1_light" data-tab="light" tabindex="-1">Light</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_1_dark" role="tab" aria-controls="tabpanel_1_dark" data-tab="dark" tabindex="-1">Dark</a>
+</li>
+</ul>
+<section id="tabpanel_1_system" role="tabpanel" data-tab="system">
+
+<p><img src="../images/controls/form-system.png" alt="ExForm with a custom title bar in the system look"></p>
+</section>
+<section id="tabpanel_1_light" role="tabpanel" data-tab="light" aria-hidden="true" hidden="hidden">
+
+<p><img src="../images/controls/form-light.png" alt="ExForm with a custom title bar in a light theme"></p>
+</section>
+<section id="tabpanel_1_dark" role="tabpanel" data-tab="dark" aria-hidden="true" hidden="hidden">
+
+<p><img src="../images/controls/form-dark.png" alt="ExForm with a custom title bar in a dark theme"></p>
+</section>
+</div>
+<h2 id="caption-and-frame">Caption and frame</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Description</th>
+<th>Windows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DarkTitleBar</code></td>
+<td>Dark system caption. <code>TitleBarBackColor</code> takes precedence.</td>
+<td>10 and newer</td>
+</tr>
+<tr>
+<td><code>TitleBarBackColor</code>, <code>TitleBarForeColor</code></td>
+<td>Colors of the caption, empty restores the system colors. The custom title bar uses them too.</td>
+<td>11 (custom title bar 10)</td>
+</tr>
+<tr>
+<td><code>TitleBarBorderColor</code></td>
+<td>Color of the window border.</td>
+<td>11</td>
+</tr>
+<tr>
+<td><code>CornersType</code></td>
+<td><code>Round</code>, <code>SmallRound</code> or <code>Rectangular</code> corners (<code>FormCornersType</code>).</td>
+<td>11</td>
+</tr>
+<tr>
+<td><code>FormStyle</code></td>
+<td>System backdrop of the window: <code>Mica</code>, <code>Acrylic</code> or <code>Tabbed</code> (<code>FormStyle</code>). Only in the system caption.</td>
+<td>11</td>
+</tr>
+</tbody>
+</table>
+<p><code>FormStyle.Auto</code> (default) keeps the caption a plain <code>Form</code> has; <code>FormStyle.Default</code> turns the backdrop off, which makes
+the active caption black in dark mode.</p>
+<h2 id="custom-title-bar">Custom title bar</h2>
+<p>An <code>ExTitleBar</code> among the direct children of the form replaces the system caption. <code>TitleBar</code> returns it and
+<code>UsesCustomTitleBar</code> tells whether the form really shows it, which needs Windows 10 and a <code>FormBorderStyle</code> other than
+<code>None</code>. See <a href="../articles/title-bar.html">Custom title bar</a>.</p>
+<h2 id="composited-painting">Composited painting</h2>
+<p><code>UseCompositedPainting</code> (on by default) paints the whole form double buffered with <code>WS_EX_COMPOSITED</code>, which reduces
+flicker when resizing. Some controls repaint endlessly in such a window, such as an empty <code>TextBox</code> with
+<code>PlaceholderText</code>; use <a href="text-box.html">ExTextBox</a> with <code>HintText</code> or turn composited painting off.</p>
+<h2 id="theme">Theme</h2>
+<p><code>ExThemer.Apply(form.Controls, theme)</code> styles the controls of the form, not the form itself. Set its <code>BackColor</code>,
+<code>ForeColor</code> and <code>DarkTitleBar</code> after applying the theme, see <a href="../articles/getting-started.html#apply-a-theme">Getting started</a>.</p>
+<h2 id="api">API</h2>
+<ul>
+<li><a class="xref" href="../api/ExControls.ExForm.html">ExForm</a>, <a class="xref" href="../api/ExControls.FormCornersType.html">FormCornersType</a>, <a class="xref" href="../api/ExControls.FormStyle.html">FormStyle</a></li>
+<li><a class="xref" href="../api/ExControls.ExTitleBar.html">ExTitleBar</a></li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          ExControls &middot; MIT License
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

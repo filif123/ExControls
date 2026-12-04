@@ -1,0 +1,2808 @@
+{
+  "docfx_version": "2.81.0+ba844df625370a6bd7c1ecab0d0ec4d1d9128ac4",
+  "source_base_path": "D:/a/ExControls/ExControls/docs",
+  "xrefmap": "xrefmap.yml",
+  "files": [
+    {
+      "type": "Resource",
+      "output": {
+        "resource": {
+          "relative_path": "index.json"
+        }
+      }
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.BeepType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.BeepType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.BeepType",
+      "Summary": "<p sourcefile=\"api/ExControls.BeepType.yml\" sourcestartlinenumber=\"1\">Enum type that enables intellisense on the private Beep method.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.BoxAndTextRectangle.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.BoxAndTextRectangle.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.BoxAndTextRectangle",
+      "Summary": "<p sourcefile=\"api/ExControls.BoxAndTextRectangle.yml\" sourcestartlinenumber=\"1\">Represents rectangles of the box and text of the <xref href=\"ExControls.Controls.ICheckableExControl\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.CategoryType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.CategoryType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.CategoryType",
+      "Summary": "<p sourcefile=\"api/ExControls.CategoryType.yml\" sourcestartlinenumber=\"1\">Type of category in PropertyGrid.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.Collections.ExTreeNodeCollection.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.Collections.ExTreeNodeCollection.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.Collections.ExTreeNodeCollection",
+      "Summary": "<p sourcefile=\"api/ExControls.Collections.ExTreeNodeCollection.yml\" sourcestartlinenumber=\"1\">Represents a collection of tree nodes that also remembers hidden nodes; the wrapped\n<xref href=\"System.Windows.Forms.TreeNodeCollection\" data-throw-if-not-resolved=\"false\"></xref> contains only the visible ones.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.Collections.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.Collections.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.Collections",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ComparisonComparer-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ComparisonComparer-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ComparisonComparer<T>",
+      "Summary": "<p sourcefile=\"api/ExControls.ComparisonComparer-1.yml\" sourcestartlinenumber=\"1\">Wraps a generic Comparison{T} delegate in an IComparer to make it easy\nto use a lambda expression for methods that take an IComparer or IComparer{T}</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ControlExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ControlExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ControlExtensions",
+      "Summary": "<p sourcefile=\"api/ExControls.ControlExtensions.yml\" sourcestartlinenumber=\"1\">Extension methods for controls.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.Controls.ICheckableExControl.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.Controls.ICheckableExControl.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.Controls.ICheckableExControl",
+      "Summary": "<p sourcefile=\"api/ExControls.Controls.ICheckableExControl.yml\" sourcestartlinenumber=\"1\">Checkable control (<xref href=\"ExControls.ExCheckBox\" data-throw-if-not-resolved=\"false\"></xref>, <xref href=\"ExControls.ExRadioButton\" data-throw-if-not-resolved=\"false\"></xref>) whose box and text are laid out by\n<xref href=\"ExControls.ExButtonRenderer.GetBoxAndTextRectangle(System.Drawing.IDeviceContext%2cExControls.Controls.ICheckableExControl%2cSystem.Int32%2cSystem.Int32)\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.Controls.IExControl.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.Controls.IExControl.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.Controls.IExControl",
+      "Summary": "<p sourcefile=\"api/ExControls.Controls.IExControl.yml\" sourcestartlinenumber=\"1\">Control of this library that can draw itself in one of the looks (<xref href=\"ExControls.ExLook\" data-throw-if-not-resolved=\"false\"></xref>) besides the Windows style.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.Controls.IExNotifyPropertyChanged.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.Controls.IExNotifyPropertyChanged.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.Controls.IExNotifyPropertyChanged",
+      "Summary": "<p sourcefile=\"api/ExControls.Controls.IExNotifyPropertyChanged.yml\" sourcestartlinenumber=\"1\">Notifies clients that a property value has changed.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.Controls.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.Controls.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.Controls",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.Converters.ExOptionsPanelConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.Converters.ExOptionsPanelConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.Converters.ExOptionsPanelConverter",
+      "Summary": "<p sourcefile=\"api/ExControls.Converters.ExOptionsPanelConverter.yml\" sourcestartlinenumber=\"1\">Type converter for references to <xref href=\"ExControls.ExOptionsPanel\" data-throw-if-not-resolved=\"false\"></xref>: the property grid offers the panels of the owning\n<xref href=\"ExControls.ExOptionsView\" data-throw-if-not-resolved=\"false\"></xref> and the designer serializes a panel as <code>new ExOptionsPanel(owner)</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.Converters.OptionsNodeConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.Converters.OptionsNodeConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.Converters.OptionsNodeConverter",
+      "Summary": "<p sourcefile=\"api/ExControls.Converters.OptionsNodeConverter.yml\" sourcestartlinenumber=\"1\">Provides a type converter to convert OptionsNodes to InstanceDescriptors,\nused to allow the designer to create new OptionsNode objects, so it can serialize OptionsNodes to the designer file.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.Converters.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.Converters.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.Converters",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.DataGridViewExCheckBoxCell.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.DataGridViewExCheckBoxCell.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.DataGridViewExCheckBoxCell",
+      "Summary": "<p sourcefile=\"api/ExControls.DataGridViewExCheckBoxCell.yml\" sourcestartlinenumber=\"1\">DataGridView cell with a check box that can be drawn in the custom style with its own colors like <xref href=\"ExControls.ExCheckBox\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.DataGridViewExCheckBoxColumn.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.DataGridViewExCheckBoxColumn.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.DataGridViewExCheckBoxColumn",
+      "Summary": "<p sourcefile=\"api/ExControls.DataGridViewExCheckBoxColumn.yml\" sourcestartlinenumber=\"1\">DataGridView column of <xref href=\"ExControls.DataGridViewExCheckBoxCell\" data-throw-if-not-resolved=\"false\"></xref> cells, which can be drawn in the custom style like\n<xref href=\"ExControls.ExCheckBox\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.DataGridViewExComboBoxCell.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.DataGridViewExComboBoxCell.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.DataGridViewExComboBoxCell",
+      "Summary": "<p sourcefile=\"api/ExControls.DataGridViewExComboBoxCell.yml\" sourcestartlinenumber=\"1\">DataGridView cell with a combo box that can be drawn in the custom style with the state colors of <xref href=\"ExControls.ExComboBoxStyle\" data-throw-if-not-resolved=\"false\"></xref>\nlike <xref href=\"ExControls.ExComboBox\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.DataGridViewExComboBoxColumn.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.DataGridViewExComboBoxColumn.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.DataGridViewExComboBoxColumn",
+      "Summary": "<p sourcefile=\"api/ExControls.DataGridViewExComboBoxColumn.yml\" sourcestartlinenumber=\"1\">DataGridView column of <xref href=\"ExControls.DataGridViewExComboBoxCell\" data-throw-if-not-resolved=\"false\"></xref> cells, which can be drawn in the custom style like\n<xref href=\"ExControls.ExComboBox\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.DataGridViewExComboBoxEditingControl.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.DataGridViewExComboBoxEditingControl.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.DataGridViewExComboBoxEditingControl",
+      "Summary": "<p sourcefile=\"api/ExControls.DataGridViewExComboBoxEditingControl.yml\" sourcestartlinenumber=\"1\">Represents the hosted combo box control in a <xref href=\"System.Windows.Forms.DataGridViewComboBoxCell\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.Editors.OptionsNodeEditor.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.Editors.OptionsNodeEditor.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.Editors.OptionsNodeEditor",
+      "Summary": "<p sourcefile=\"api/ExControls.Editors.OptionsNodeEditor.yml\" sourcestartlinenumber=\"1\">Provides a UITypeEditor for properties of type OptionsNode that displays a dropdown with OptionsNodes to select from in the property grid.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.Editors.OptionsPanelCollectionEditor.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.Editors.OptionsPanelCollectionEditor.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.Editors.OptionsPanelCollectionEditor",
+      "Summary": "<p sourcefile=\"api/ExControls.Editors.OptionsPanelCollectionEditor.yml\" sourcestartlinenumber=\"1\">Provides a collection editor for a ControlCollection of OptionsPanels.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.Editors.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.Editors.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.Editors",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.EquatableCollection-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.EquatableCollection-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.EquatableCollection<T>",
+      "Summary": "<p sourcefile=\"api/ExControls.EquatableCollection-1.yml\" sourcestartlinenumber=\"1\">Provides the base class for a generic collection that supports equality (two collections are equal when they contain\nequal items in the same order).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExBindingList-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExBindingList-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExBindingList<T>",
+      "Summary": "<p sourcefile=\"api/ExControls.ExBindingList-1.yml\" sourcestartlinenumber=\"1\">Provides a generic collection that supports data binding and sorting.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExButton.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExButton.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExButton",
+      "Summary": "<p sourcefile=\"api/ExControls.ExButton.yml\" sourcestartlinenumber=\"1\">Extended Button control. In the Windows 10 and Windows 11 looks (<xref href=\"ExControls.ExButton.Look\" data-throw-if-not-resolved=\"false\"></xref>) it is drawn like a Win32\nbutton of that Windows version (square or rounded), whose hover, pressed and default states come from\n<xref href=\"ExControls.ExButton.AccentColor\" data-throw-if-not-resolved=\"false\"></xref>; <xref href=\"ExControls.ExButton.ExFlatAppearance\" data-throw-if-not-resolved=\"false\"></xref> can override the colors of the states.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExButtonRenderer.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExButtonRenderer.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExButtonRenderer",
+      "Summary": "<p sourcefile=\"api/ExControls.ExButtonRenderer.yml\" sourcestartlinenumber=\"1\">This class contains static methods to measure and draw buttons and text into the control graphics. This class\ncannot be inherited.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExCalendar.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExCalendar.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExCalendar",
+      "Summary": "<p sourcefile=\"api/ExControls.ExCalendar.yml\" sourcestartlinenumber=\"1\">Month calendar control drawn completely by the library (no Win32 MonthCalendar).\nUsed standalone or as the drop-down part of <xref href=\"ExControls.ExDateTimePicker\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExCalendarView.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExCalendarView.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExCalendarView",
+      "Summary": "<p sourcefile=\"api/ExControls.ExCalendarView.yml\" sourcestartlinenumber=\"1\">Views of the <xref href=\"ExControls.ExCalendar\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExCategoryAttribute.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExCategoryAttribute.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExCategoryAttribute",
+      "Summary": "<p sourcefile=\"api/ExControls.ExCategoryAttribute.yml\" sourcestartlinenumber=\"1\">Category of a property or event in the property grid; a <xref href=\"ExControls.CategoryType\" data-throw-if-not-resolved=\"false\"></xref> gets the localized name of the standard\nWinForms category.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExCheckBox.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExCheckBox.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExCheckBox",
+      "Summary": "<p sourcefile=\"api/ExControls.ExCheckBox.yml\" sourcestartlinenumber=\"1\">Extended CheckBox control: in the custom style it draws the box, the check mark and the text itself with its own colors,\nincluding the text color of a disabled check box.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExCheckedListBox.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExCheckedListBox.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExCheckedListBox",
+      "Summary": "<p sourcefile=\"api/ExControls.ExCheckedListBox.yml\" sourcestartlinenumber=\"1\">Extended CheckedListBox control: in the custom style it draws the items with its own box, check mark, highlight and focus\ncolors.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExColorSelector.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExColorSelector.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExColorSelector",
+      "Summary": "<p sourcefile=\"api/ExControls.ExColorSelector.yml\" sourcestartlinenumber=\"1\">Control that shows the selected color; a click opens a color dialog (<xref href=\"ExControls.ExColorSelector.Dialog\" data-throw-if-not-resolved=\"false\"></xref>) to change it.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExComboBox.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExComboBox.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExComboBox",
+      "Summary": "<p sourcefile=\"api/ExControls.ExComboBox.yml\" sourcestartlinenumber=\"1\">Extended ComboBox control: in the custom style it draws itself with separate colors for the normal, hover, selected and\ndisabled states (<xref href=\"ExControls.ExComboBoxStyle\" data-throw-if-not-resolved=\"false\"></xref>) and can use dark scroll bars.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExComboBoxStyle.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExComboBoxStyle.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExComboBoxStyle",
+      "Summary": "<p sourcefile=\"api/ExControls.ExComboBoxStyle.yml\" sourcestartlinenumber=\"1\">Class for definition styles for ExComboBox</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExDateTimePicker.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExDateTimePicker.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExDateTimePicker",
+      "Summary": "<p sourcefile=\"api/ExControls.ExDateTimePicker.yml\" sourcestartlinenumber=\"1\">Date/time picker drawn completely by the library (no Win32 DateTimePicker). The drop-down part is an\n<xref href=\"ExControls.ExCalendar\" data-throw-if-not-resolved=\"false\"></xref>. Public API mirrors <xref href=\"System.Windows.Forms.DateTimePicker\" data-throw-if-not-resolved=\"false\"></xref> so the controls are interchangeable.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExDescriptionAttribute.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExDescriptionAttribute.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExDescriptionAttribute",
+      "Summary": "<p sourcefile=\"api/ExControls.ExDescriptionAttribute.yml\" sourcestartlinenumber=\"1\">Description of a property or event in the property grid, looked up by its key in the resources of WinForms (the language\nof the descriptions of the standard properties).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExDockManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExDockManager.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExDockManager",
+      "Summary": "<p sourcefile=\"api/ExControls.ExDockManager.yml\" sourcestartlinenumber=\"1\">Layout of a window into dockable panels like Visual Studio or Rider: the main content in <xref href=\"ExControls.ExDockManager.Document\" data-throw-if-not-resolved=\"false\"></xref> and\ntool panels (<xref href=\"ExControls.ExDockPanel\" data-throw-if-not-resolved=\"false\"></xref>) docked to the left, right, top or bottom. A zone splits into nested rows and\ncolumns of groups, several panels in one group are tabs; splitters resize zones and groups. The user can hide a panel,\ncollapse its group to the strip at the edge (auto-hide), drag it with the docking guides (a compass over a group or the\ndocument like in Visual Studio) to another place or to a floating window.\n<xref href=\"ExControls.ExDockManager.SaveLayout\" data-throw-if-not-resolved=\"false\"></xref> and <xref href=\"ExControls.ExDockManager.LoadLayout(System.String)\" data-throw-if-not-resolved=\"false\"></xref> keep the layout in a string for the application settings.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExDockPanel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExDockPanel.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExDockPanel",
+      "Summary": "<p sourcefile=\"api/ExControls.ExDockPanel.yml\" sourcestartlinenumber=\"1\">Tool panel of an <xref href=\"ExControls.ExDockManager\" data-throw-if-not-resolved=\"false\"></xref> (like a tool window in Visual Studio or Rider): a container for the\ncontent with a stable <xref href=\"ExControls.ExDockPanel.Key\" data-throw-if-not-resolved=\"false\"></xref> for the saved layout and a <xref href=\"System.Windows.Forms.Control.Text\" data-throw-if-not-resolved=\"false\"></xref> shown in the caption, on\nits tab and on the auto-hide strip. The manager places it into a zone, a floating window or hides it; the panel only\nhosts the content (usually one control with <xref href=\"System.Windows.Forms.DockStyle.Fill\" data-throw-if-not-resolved=\"false\"></xref>).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExDockPanelClosingEventArgs.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExDockPanelClosingEventArgs.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExDockPanelClosingEventArgs",
+      "Summary": "<p sourcefile=\"api/ExControls.ExDockPanelClosingEventArgs.yml\" sourcestartlinenumber=\"1\">Data of <xref href=\"ExControls.ExDockManager.PanelClosing\" data-throw-if-not-resolved=\"false\"></xref>: the user hides a panel (its close button, its window menu or the\nfloating window); setting <xref href=\"System.ComponentModel.CancelEventArgs.Cancel\" data-throw-if-not-resolved=\"false\"></xref> keeps it open.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExDockPanelEventArgs.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExDockPanelEventArgs.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExDockPanelEventArgs",
+      "Summary": "<p sourcefile=\"api/ExControls.ExDockPanelEventArgs.yml\" sourcestartlinenumber=\"1\">Data of an event about an <xref href=\"ExControls.ExDockPanel\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExDockSide.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExDockSide.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExDockSide",
+      "Summary": "<p sourcefile=\"api/ExControls.ExDockSide.yml\" sourcestartlinenumber=\"1\">Side of an <xref href=\"ExControls.ExDockManager\" data-throw-if-not-resolved=\"false\"></xref> where tool panels are docked or collapsed to the auto-hide strip.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExDockState.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExDockState.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExDockState",
+      "Summary": "<p sourcefile=\"api/ExControls.ExDockState.yml\" sourcestartlinenumber=\"1\">State of an <xref href=\"ExControls.ExDockPanel\" data-throw-if-not-resolved=\"false\"></xref> in its <xref href=\"ExControls.ExDockManager\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExDockStrings.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExDockStrings.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExDockStrings",
+      "Summary": "<p sourcefile=\"api/ExControls.ExDockStrings.yml\" sourcestartlinenumber=\"1\">Texts of the tool tips and the window menu of <xref href=\"ExControls.ExDockManager\" data-throw-if-not-resolved=\"false\"></xref> panels. The library has no UI texts of its\nown - the defaults are English, the application sets its translation.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExDropDownButton.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExDropDownButton.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExDropDownButton",
+      "Summary": "<p sourcefile=\"api/ExControls.ExDropDownButton.yml\" sourcestartlinenumber=\"1\">Extended button control with drop down menu.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExFlatButtonAppearance.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExFlatButtonAppearance.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExFlatButtonAppearance",
+      "Summary": "<p sourcefile=\"api/ExControls.ExFlatButtonAppearance.yml\" sourcestartlinenumber=\"1\">Border of an <xref href=\"ExControls.ExButton\" data-throw-if-not-resolved=\"false\"></xref> and colors that override its hover, pressed and focus states in the Windows 10 and\nWindows 11 looks; an empty color keeps the state derived from <xref href=\"ExControls.ExButton.AccentColor\" data-throw-if-not-resolved=\"false\"></xref>. In the system look\nthey apply only with <xref href=\"System.Windows.Forms.FlatStyle.Flat\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExForm.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExForm.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExForm",
+      "Summary": "<p sourcefile=\"api/ExControls.ExForm.yml\" sourcestartlinenumber=\"1\">Extended form. With <xref href=\"ExControls.ExTitleBar\" data-throw-if-not-resolved=\"false\"></xref> as a direct child it replaces the system caption by the title bar.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExGroupBox.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExGroupBox.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExGroupBox",
+      "Summary": "<p sourcefile=\"api/ExControls.ExGroupBox.yml\" sourcestartlinenumber=\"1\">Extended GroupBox control: in the custom style it draws the border with its own color, thickness and style, and the text\nof a disabled group box in its own color.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExLabel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExLabel.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExLabel",
+      "Summary": "<p sourcefile=\"api/ExControls.ExLabel.yml\" sourcestartlinenumber=\"1\">Extended Label control: a disabled label draws its text in <xref href=\"ExControls.ExLabel.DisabledForeColor\" data-throw-if-not-resolved=\"false\"></xref> instead of the system\ngray.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExLineSeparator.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExLineSeparator.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExLineSeparator",
+      "Summary": "<p sourcefile=\"api/ExControls.ExLineSeparator.yml\" sourcestartlinenumber=\"1\">Horizontal or vertical line separating controls, with its own thickness, color and dash style.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExListBox.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExListBox.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExListBox",
+      "Summary": "<p sourcefile=\"api/ExControls.ExListBox.yml\" sourcestartlinenumber=\"1\">Extended ListBox control: in the custom style it draws the border with its own color and thickness, the selected rows in\ntheir own background and text colors and a disabled list in its own colors.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExLook.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExLook.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExLook",
+      "Summary": "<p sourcefile=\"api/ExControls.ExLook.yml\" sourcestartlinenumber=\"1\">Look of Ex* controls: the shapes of buttons, check boxes, borders and other parts. The colors come from the control's\nproperties (set by <xref href=\"ExControls.ExTheme\" data-throw-if-not-resolved=\"false\"></xref>), so every look works with a light, dark or custom palette.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExMaskedTextBox.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExMaskedTextBox.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExMaskedTextBox",
+      "Summary": "<p sourcefile=\"api/ExControls.ExMaskedTextBox.yml\" sourcestartlinenumber=\"1\">Extended MaskedTextBox control: in the custom style it draws the border with its own color and thickness, highlighted when\nthe control has focus or is under the mouse.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExMessageBox.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExMessageBox.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExMessageBox",
+      "Summary": "<p sourcefile=\"api/ExControls.ExMessageBox.yml\" sourcestartlinenumber=\"1\">Displays a message window, also known as a dialog box, which presents a message to the user.<br>\nIt is a modal window, blocking other actions in the application until the user closes it.<br>\nA MessageBox can contain text, buttons, and symbols that inform and instruct the user.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExMessageBoxForm.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExMessageBoxForm.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExMessageBoxForm",
+      "Summary": "<p sourcefile=\"api/ExControls.ExMessageBoxForm.yml\" sourcestartlinenumber=\"1\">Represents the dialog window displayed by <xref href=\"ExControls.ExMessageBox\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExMessageBoxStyle.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExMessageBoxStyle.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExMessageBoxStyle",
+      "Summary": "<p sourcefile=\"api/ExControls.ExMessageBoxStyle.yml\" sourcestartlinenumber=\"1\">Specifies style of ExMessageBox.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExNumericUpDown.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExNumericUpDown.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExNumericUpDown",
+      "Summary": "<p sourcefile=\"api/ExControls.ExNumericUpDown.yml\" sourcestartlinenumber=\"1\">Extended NumericUpDown control: in the custom style it draws the border and the up-down buttons itself with its own colors.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExOptionsPanel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExOptionsPanel.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExOptionsPanel",
+      "Summary": "<p sourcefile=\"api/ExControls.ExOptionsPanel.yml\" sourcestartlinenumber=\"1\">Represents a panel in the ExOptionsView containing one set of options.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExOptionsView.ExOptionsTreeView.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExOptionsView.ExOptionsTreeView.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExOptionsView.ExOptionsTreeView",
+      "Summary": "<p sourcefile=\"api/ExControls.ExOptionsView.ExOptionsTreeView.yml\" sourcestartlinenumber=\"1\">Tree of the option panels on the left side of <xref href=\"ExControls.ExOptionsView\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExOptionsView.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExOptionsView.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExOptionsView",
+      "Summary": "<p sourcefile=\"api/ExControls.ExOptionsView.yml\" sourcestartlinenumber=\"1\">Represents an options view with a searchable tree of option pages on the left and the selected\n<xref href=\"ExControls.ExOptionsPanel\" data-throw-if-not-resolved=\"false\"></xref> on the right.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExPropertyChangedEventArgs.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExPropertyChangedEventArgs.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExPropertyChangedEventArgs",
+      "Summary": "<p sourcefile=\"api/ExControls.ExPropertyChangedEventArgs.yml\" sourcestartlinenumber=\"1\">Provides data for an event raised when a property value changes: the name of the property and its new value.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExPropertyGrid.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExPropertyGrid.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExPropertyGrid",
+      "Summary": "<p sourcefile=\"api/ExControls.ExPropertyGrid.yml\" sourcestartlinenumber=\"1\">Extended PropertyGrid.\nPart of this code is from: <a href=\"https://www.codeproject.com/Articles/13342/Filtering-properties-in-a-PropertyGrid\" sourcefile=\"api/ExControls.ExPropertyGrid.yml\" sourcestartlinenumber=\"2\">https://www.codeproject.com/Articles/13342/Filtering-properties-in-a-PropertyGrid</a></p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExRadioButton.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExRadioButton.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExRadioButton",
+      "Summary": "<p sourcefile=\"api/ExControls.ExRadioButton.yml\" sourcestartlinenumber=\"1\">Extended RadioButton control: in the custom style it draws the circle, the mark and the text itself with its own colors,\nincluding the text color of a disabled radio button.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExRichTextBox.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExRichTextBox.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExRichTextBox",
+      "Summary": "<p sourcefile=\"api/ExControls.ExRichTextBox.yml\" sourcestartlinenumber=\"1\">Extended RichTextBox control: in the custom style it draws the border with its own color and thickness, highlighted when\nthe control has focus or is under the mouse, and uses its own colors when disabled.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExTabControl.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExTabControl.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExTabControl",
+      "Summary": "<p sourcefile=\"api/ExControls.ExTabControl.yml\" sourcestartlinenumber=\"1\">Extended TabControl control: in the custom style it draws the tab headers and the border with its own colors for the normal,\nactive and highlighted tabs.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExTableLayoutPanel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExTableLayoutPanel.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExTableLayoutPanel",
+      "Summary": "<p sourcefile=\"api/ExControls.ExTableLayoutPanel.yml\" sourcestartlinenumber=\"1\">Extended TableLayoutPanel control: in the custom style it draws the cell borders with its own color and thickness.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExTextBox.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExTextBox.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExTextBox",
+      "Summary": "<p sourcefile=\"api/ExControls.ExTextBox.yml\" sourcestartlinenumber=\"1\">Extended TextBox control: in the custom style it draws the border with its own color and thickness, highlighted when the\ncontrol has focus or is under the mouse, and uses its own colors when disabled; it can show a hint text and dark scroll bars.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExTheme.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExTheme.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExTheme",
+      "Summary": "<p sourcefile=\"api/ExControls.ExTheme.yml\" sourcestartlinenumber=\"1\">Color theme of controls. Ex* controls apply it through <xref href=\"ExControls.IThemeable\" data-throw-if-not-resolved=\"false\"></xref>, other controls through handlers\nregistered in <xref href=\"ExControls.ExThemer\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExThemer.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExThemer.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExThemer",
+      "Summary": "<p sourcefile=\"api/ExControls.ExThemer.yml\" sourcestartlinenumber=\"1\">Applies a theme to the controls of a form. Controls with <xref href=\"ExControls.IThemeable\" data-throw-if-not-resolved=\"false\"></xref> style themselves; for the others\n(DataGridView, ToolStrip, Panel…) the application registers a handler through <xref href=\"ExControls.ExThemer.Register%60%601(System.Action%7b%60%600%2cExControls.ExTheme%7d)\" data-throw-if-not-resolved=\"false\"></xref> - the handler of\nthe nearest registered base type is used. A control without a handler is not changed and its child controls are not visited.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExTitleBar.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExTitleBar.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExTitleBar",
+      "Summary": "<p sourcefile=\"api/ExControls.ExTitleBar.yml\" sourcestartlinenumber=\"1\">Custom title bar of an <xref href=\"ExControls.ExForm\" data-throw-if-not-resolved=\"false\"></xref>. As a direct child of the form (docked to the top) it replaces the system\ncaption: the window icon (system menu) on the left, the window buttons on the right, the title bar controls (e.g. the main\nmenu) between them and the form text in the free space. The free space and empty parts of tool strips drag the window,\ntheir items stay clickable.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExToolStripComboBox.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExToolStripComboBox.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExToolStripComboBox",
+      "Summary": "<p sourcefile=\"api/ExControls.ExToolStripComboBox.yml\" sourcestartlinenumber=\"1\">ToolStrip item hosting an <xref href=\"ExControls.ExComboBox\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExTools.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExTools.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExTools",
+      "Summary": "<p sourcefile=\"api/ExControls.ExTools.yml\" sourcestartlinenumber=\"1\">Contains various stuff for controls and forms.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExTreeView.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExTreeView.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExTreeView",
+      "Summary": "<p sourcefile=\"api/ExControls.ExTreeView.yml\" sourcestartlinenumber=\"1\">Extended TreeView control: nodes can be hidden without removing them (<xref href=\"ExControls.Collections.ExTreeNodeCollection\" data-throw-if-not-resolved=\"false\"></xref>) and the tree can\nuse the Explorer theme (<xref href=\"ExControls.ExTreeView.Style\" data-throw-if-not-resolved=\"false\"></xref>).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExTreeViewNodeAddedEventArgs.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExTreeViewNodeAddedEventArgs.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExTreeViewNodeAddedEventArgs",
+      "Summary": "<p sourcefile=\"api/ExControls.ExTreeViewNodeAddedEventArgs.yml\" sourcestartlinenumber=\"1\">Provides data for the <xref href=\"ExControls.ExTreeView.TreeNodeAdded\" data-throw-if-not-resolved=\"false\"></xref> event.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExTreeViewNodeRemovedEventArgs.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExTreeViewNodeRemovedEventArgs.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExTreeViewNodeRemovedEventArgs",
+      "Summary": "<p sourcefile=\"api/ExControls.ExTreeViewNodeRemovedEventArgs.yml\" sourcestartlinenumber=\"1\">Provides data for the <xref href=\"ExControls.ExTreeView.TreeNodeRemoved\" data-throw-if-not-resolved=\"false\"></xref> event.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ExTreeViewStyle.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ExTreeViewStyle.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ExTreeViewStyle",
+      "Summary": "<p sourcefile=\"api/ExControls.ExTreeViewStyle.yml\" sourcestartlinenumber=\"1\">Windows theme of <xref href=\"ExControls.ExTreeView\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.FormCornersType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.FormCornersType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.FormCornersType",
+      "Summary": "<p sourcefile=\"api/ExControls.FormCornersType.yml\" sourcestartlinenumber=\"1\">Defines type of form's corner. Works only in Windows 11+.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.FormStyle.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.FormStyle.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.FormStyle",
+      "Summary": "<p sourcefile=\"api/ExControls.FormStyle.yml\" sourcestartlinenumber=\"1\">Defines form's type of style. Works only in Windows 11+.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.GeneralExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.GeneralExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.GeneralExtensions",
+      "Summary": "<p sourcefile=\"api/ExControls.GeneralExtensions.yml\" sourcestartlinenumber=\"1\">General extension methods for collections and strings.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ISearchable.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ISearchable.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ISearchable",
+      "Summary": "<p sourcefile=\"api/ExControls.ISearchable.yml\" sourcestartlinenumber=\"1\">Defines a control with its own text search, used by the search box of <xref href=\"ExControls.ExOptionsView\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.IThemeable.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.IThemeable.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.IThemeable",
+      "Summary": "<p sourcefile=\"api/ExControls.IThemeable.yml\" sourcestartlinenumber=\"1\">A control that styles itself by a theme (including its child controls).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.InterlockedOperations.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.InterlockedOperations.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.InterlockedOperations",
+      "Summary": "<p sourcefile=\"api/ExControls.InterlockedOperations.yml\" sourcestartlinenumber=\"1\">Thread-safe lazy initialization.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.LineOrientation.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.LineOrientation.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.LineOrientation",
+      "Summary": "<p sourcefile=\"api/ExControls.LineOrientation.yml\" sourcestartlinenumber=\"1\">Orientation of the LineSeparator.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.LinePenEventArgs.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.LinePenEventArgs.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.LinePenEventArgs",
+      "Summary": "<p sourcefile=\"api/ExControls.LinePenEventArgs.yml\" sourcestartlinenumber=\"1\">Provides data for the LineDrawing events of <xref href=\"ExControls.ExGroupBox\" data-throw-if-not-resolved=\"false\"></xref> and <xref href=\"ExControls.ExLineSeparator\" data-throw-if-not-resolved=\"false\"></xref>: the pen used to draw\nthe line, which the handler can change.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.MessageBoxCmdType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.MessageBoxCmdType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.MessageBoxCmdType",
+      "Summary": "<p sourcefile=\"api/ExControls.MessageBoxCmdType.yml\" sourcestartlinenumber=\"1\">Represents possible MessageBox command types.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.MessageBoxStrings.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.MessageBoxStrings.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.MessageBoxStrings",
+      "Summary": "<p sourcefile=\"api/ExControls.MessageBoxStrings.yml\" sourcestartlinenumber=\"1\">This class contains a method to get a localized text for MessageBox's button.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.OptionsNode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.OptionsNode.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.OptionsNode",
+      "Summary": "<p sourcefile=\"api/ExControls.OptionsNode.yml\" sourcestartlinenumber=\"1\">Represents a TreeNode in the TreeView of an ExOptionsView.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.OptionsPanelContainer.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.OptionsPanelContainer.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.OptionsPanelContainer",
+      "Summary": "<p sourcefile=\"api/ExControls.OptionsPanelContainer.yml\" sourcestartlinenumber=\"1\">Represents a panel that can only accept ExOptionsPanel controls and raises an event when such controls are added or removed.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ProgressBarColor.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ProgressBarColor.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ProgressBarColor",
+      "Summary": "<p sourcefile=\"api/ExControls.ProgressBarColor.yml\" sourcestartlinenumber=\"1\">Specify style of ProgressBar.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.Providers.BackwardForwardAddedCommandEventArgs.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.Providers.BackwardForwardAddedCommandEventArgs.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.Providers.BackwardForwardAddedCommandEventArgs",
+      "Summary": "<p sourcefile=\"api/ExControls.Providers.BackwardForwardAddedCommandEventArgs.yml\" sourcestartlinenumber=\"1\">Provides data for the <xref href=\"ExControls.Providers.BackwardForwardProvider.CommandAdded\" data-throw-if-not-resolved=\"false\"></xref> event.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.Providers.BackwardForwardProvider.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.Providers.BackwardForwardProvider.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.Providers.BackwardForwardProvider",
+      "Summary": "<p sourcefile=\"api/ExControls.Providers.BackwardForwardProvider.yml\" sourcestartlinenumber=\"1\">Provides backward-forward capability.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.Providers.IBackwardForwardCommand.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.Providers.IBackwardForwardCommand.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.Providers.IBackwardForwardCommand",
+      "Summary": "<p sourcefile=\"api/ExControls.Providers.IBackwardForwardCommand.yml\" sourcestartlinenumber=\"1\">Provides an interface for all commands to use in the BackwardForwardProvider.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.Providers.IUndoHandler.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.Providers.IUndoHandler.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.Providers.IUndoHandler",
+      "Summary": "<p sourcefile=\"api/ExControls.Providers.IUndoHandler.yml\" sourcestartlinenumber=\"1\">Provides an interface for handlers of undo-redo commands.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.Providers.IUndoRedoCommand.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.Providers.IUndoRedoCommand.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.Providers.IUndoRedoCommand",
+      "Summary": "<p sourcefile=\"api/ExControls.Providers.IUndoRedoCommand.yml\" sourcestartlinenumber=\"1\">Provides an interface for all commands to use in the UndoRedoProvider.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.Providers.UndoRedoAddedCommandEventArgs.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.Providers.UndoRedoAddedCommandEventArgs.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.Providers.UndoRedoAddedCommandEventArgs",
+      "Summary": "<p sourcefile=\"api/ExControls.Providers.UndoRedoAddedCommandEventArgs.yml\" sourcestartlinenumber=\"1\">Provides data for the <xref href=\"ExControls.Providers.UndoRedoManager.CommandAdded\" data-throw-if-not-resolved=\"false\"></xref> event.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.Providers.UndoRedoManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.Providers.UndoRedoManager.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.Providers.UndoRedoManager",
+      "Summary": "<p sourcefile=\"api/ExControls.Providers.UndoRedoManager.yml\" sourcestartlinenumber=\"1\">Provides undo-redo capability.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.Providers.UndoRedoState.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.Providers.UndoRedoState.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.Providers.UndoRedoState",
+      "Summary": "<p sourcefile=\"api/ExControls.Providers.UndoRedoState.yml\" sourcestartlinenumber=\"1\">State of the undo-redo manager.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.Providers.UndoRedoStateEventArgs.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.Providers.UndoRedoStateEventArgs.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.Providers.UndoRedoStateEventArgs",
+      "Summary": "<p sourcefile=\"api/ExControls.Providers.UndoRedoStateEventArgs.yml\" sourcestartlinenumber=\"1\">Provides data for the <xref href=\"ExControls.Providers.UndoRedoManager.UndoRedoStateChanged\" data-throw-if-not-resolved=\"false\"></xref> and\n<xref href=\"ExControls.Providers.BackwardForwardProvider.BackwardForwardStateChanged\" data-throw-if-not-resolved=\"false\"></xref> events.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.Providers.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.Providers.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.Providers",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.RestrictivePanel-1.RestrictivePanelEventArgs-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.RestrictivePanel-1.RestrictivePanelEventArgs-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.RestrictivePanel<T>.RestrictivePanelEventArgs<TC>",
+      "Summary": "<p sourcefile=\"api/ExControls.RestrictivePanel-1.RestrictivePanelEventArgs-1.yml\" sourcestartlinenumber=\"1\">Provides data for the <xref href=\"ExControls.RestrictivePanel%601.ControlAdded\" data-throw-if-not-resolved=\"false\"></xref> and <xref href=\"ExControls.RestrictivePanel%601.ControlRemoved\" data-throw-if-not-resolved=\"false\"></xref>\nevents.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.RestrictivePanel-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.RestrictivePanel-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.RestrictivePanel<T>",
+      "Summary": "<p sourcefile=\"api/ExControls.RestrictivePanel-1.yml\" sourcestartlinenumber=\"1\">A Panel to which only controls of type T can be added.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ShellIcon.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ShellIcon.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ShellIcon",
+      "Summary": "<p sourcefile=\"api/ExControls.ShellIcon.yml\" sourcestartlinenumber=\"1\">Represents a Windows icon, which is a small bitmap image that is used to represent an object.\nIcons can be thought of as transparent bitmaps, although their size is determined by the system.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ShellIconSize.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ShellIconSize.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ShellIconSize",
+      "Summary": "<p sourcefile=\"api/ExControls.ShellIconSize.yml\" sourcestartlinenumber=\"1\">Represents the size of <xref href=\"ExControls.ShellIcon\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ShellIconType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ShellIconType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ShellIconType",
+      "Summary": "<p sourcefile=\"api/ExControls.ShellIconType.yml\" sourcestartlinenumber=\"1\">Represents the type of <xref href=\"ExControls.ShellIcon\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.SortExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.SortExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.SortExtensions",
+      "Summary": "<p sourcefile=\"api/ExControls.SortExtensions.yml\" sourcestartlinenumber=\"1\">Sorting extension methods with a <xref href=\"System.Comparison%601\" data-throw-if-not-resolved=\"false\"></xref> delegate.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.StyleType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.StyleType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.StyleType",
+      "Summary": "<p sourcefile=\"api/ExControls.StyleType.yml\" sourcestartlinenumber=\"1\">State of a control that a style (<xref href=\"ExControls.ExComboBoxStyle\" data-throw-if-not-resolved=\"false\"></xref>) is used for.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.SystemResources.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.SystemResources.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.SystemResources",
+      "Summary": "<p sourcefile=\"api/ExControls.SystemResources.yml\" sourcestartlinenumber=\"1\">Reads localized strings from the resources of system assemblies (e.g. System.Windows.Forms).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.TabPageChangeEventArgs.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.TabPageChangeEventArgs.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.TabPageChangeEventArgs",
+      "Summary": "<p sourcefile=\"api/ExControls.TabPageChangeEventArgs.yml\" sourcestartlinenumber=\"1\">Event arguments for the <xref href=\"ExControls.ExTabControl.SelectedIndexChanging\" data-throw-if-not-resolved=\"false\"></xref> event.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.TitleBarHit.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.TitleBarHit.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.TitleBarHit",
+      "Summary": "<p sourcefile=\"api/ExControls.TitleBarHit.yml\" sourcestartlinenumber=\"1\">Part of the custom title bar of a form at a point - determines what Windows does with the mouse (<xref href=\"ExControls.ExTitleBar.HitTest(System.Drawing.Point)\" data-throw-if-not-resolved=\"false\"></xref>).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.ToolStripUndoRedoActionChooser.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.ToolStripUndoRedoActionChooser.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.ToolStripUndoRedoActionChooser",
+      "Summary": "<p sourcefile=\"api/ExControls.ToolStripUndoRedoActionChooser.yml\" sourcestartlinenumber=\"1\">Drop-down with a list of Undo/Redo actions (<xref href=\"ExControls.UndoRedoActionChooser\" data-throw-if-not-resolved=\"false\"></xref>), for example the\n<xref href=\"System.Windows.Forms.ToolStripDropDownItem.DropDown\" data-throw-if-not-resolved=\"false\"></xref> of a <xref href=\"System.Windows.Forms.ToolStripSplitButton\" data-throw-if-not-resolved=\"false\"></xref>. It selects the newest action when\nit opens and closes when the user chooses an action.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.UndoRedoActionChooser.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.UndoRedoActionChooser.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.UndoRedoActionChooser",
+      "Summary": "<p sourcefile=\"api/ExControls.UndoRedoActionChooser.yml\" sourcestartlinenumber=\"1\">List of Undo/Redo actions like the drop-down of the Undo button in Visual Studio or Office: moving the mouse selects the\nactions up to the one under the cursor, a click chooses them (<xref href=\"ExControls.UndoRedoActionChooser.FinalCommand\" data-throw-if-not-resolved=\"false\"></xref>, <xref href=\"ExControls.UndoRedoActionChooser.CommandChosen\" data-throw-if-not-resolved=\"false\"></xref>).\nThe line under the list shows the number of selected actions (<xref href=\"ExControls.UndoRedoActionChooser.CountText\" data-throw-if-not-resolved=\"false\"></xref>).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.WindowsTheme.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.WindowsTheme.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls.WindowsTheme",
+      "Summary": "<p sourcefile=\"api/ExControls.WindowsTheme.yml\" sourcestartlinenumber=\"1\">Specify theme for Windows controls.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ExControls.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ExControls.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ExControls",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/System.Linq.ExEnumerable.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/System.Linq.ExEnumerable.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "System.Linq.ExEnumerable",
+      "Summary": "<p sourcefile=\"api/System.Linq.ExEnumerable.yml\" sourcestartlinenumber=\"1\">Extension methods for <xref href=\"System.Collections.Generic.IEnumerable%601\" data-throw-if-not-resolved=\"false\"></xref> missing in the BCL.\nKept in the <code>System.Linq</code> namespace so existing calls keep compiling, but under its own name -\na second <code>System.Linq.Enumerable</code> made <code>Enumerable.Range</code> and similar calls ambiguous (CS0433).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/System.Linq.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/System.Linq.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "System.Linq",
+      "Summary": null
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "api/index.md",
+      "output": {
+        ".html": {
+          "relative_path": "api/index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "api/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/toc.html"
+        },
+        ".json": {
+          "relative_path": "api/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/designer.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/designer.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/dock-manager.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/dock-manager.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/frameworks.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/frameworks.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/getting-started.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/getting-started.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/themes.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/themes.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/title-bar.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/title-bar.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "articles/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "articles/toc.html"
+        },
+        ".json": {
+          "relative_path": "articles/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/undo-redo.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/undo-redo.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "changes.md",
+      "output": {
+        ".html": {
+          "relative_path": "changes.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "controls/button.md",
+      "output": {
+        ".html": {
+          "relative_path": "controls/button.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "controls/calendar.md",
+      "output": {
+        ".html": {
+          "relative_path": "controls/calendar.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "controls/check-box.md",
+      "output": {
+        ".html": {
+          "relative_path": "controls/check-box.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "controls/checked-list-box.md",
+      "output": {
+        ".html": {
+          "relative_path": "controls/checked-list-box.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "controls/color-selector.md",
+      "output": {
+        ".html": {
+          "relative_path": "controls/color-selector.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "controls/combo-box.md",
+      "output": {
+        ".html": {
+          "relative_path": "controls/combo-box.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "controls/data-grid-view-columns.md",
+      "output": {
+        ".html": {
+          "relative_path": "controls/data-grid-view-columns.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "controls/date-time-picker.md",
+      "output": {
+        ".html": {
+          "relative_path": "controls/date-time-picker.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "controls/folder-browser-dialog.md",
+      "output": {
+        ".html": {
+          "relative_path": "controls/folder-browser-dialog.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "controls/form.md",
+      "output": {
+        ".html": {
+          "relative_path": "controls/form.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "controls/group-box.md",
+      "output": {
+        ".html": {
+          "relative_path": "controls/group-box.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "controls/index.md",
+      "output": {
+        ".html": {
+          "relative_path": "controls/index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "controls/label.md",
+      "output": {
+        ".html": {
+          "relative_path": "controls/label.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "controls/line-separator.md",
+      "output": {
+        ".html": {
+          "relative_path": "controls/line-separator.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "controls/list-box.md",
+      "output": {
+        ".html": {
+          "relative_path": "controls/list-box.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "controls/masked-text-box.md",
+      "output": {
+        ".html": {
+          "relative_path": "controls/masked-text-box.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "controls/message-box.md",
+      "output": {
+        ".html": {
+          "relative_path": "controls/message-box.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "controls/numeric-up-down.md",
+      "output": {
+        ".html": {
+          "relative_path": "controls/numeric-up-down.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "controls/options-view.md",
+      "output": {
+        ".html": {
+          "relative_path": "controls/options-view.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "controls/property-grid.md",
+      "output": {
+        ".html": {
+          "relative_path": "controls/property-grid.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "controls/rich-text-box.md",
+      "output": {
+        ".html": {
+          "relative_path": "controls/rich-text-box.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "controls/tab-control.md",
+      "output": {
+        ".html": {
+          "relative_path": "controls/tab-control.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "controls/table-layout-panel.md",
+      "output": {
+        ".html": {
+          "relative_path": "controls/table-layout-panel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "controls/text-box.md",
+      "output": {
+        ".html": {
+          "relative_path": "controls/text-box.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "controls/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "controls/toc.html"
+        },
+        ".json": {
+          "relative_path": "controls/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "controls/tree-view.md",
+      "output": {
+        ".html": {
+          "relative_path": "controls/tree-view.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/button-dark.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/button-dark.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/button-light.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/button-light.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/button-system.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/button-system.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/calendar-dark.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/calendar-dark.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/calendar-light.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/calendar-light.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/calendar-system.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/calendar-system.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/check-box-dark.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/check-box-dark.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/check-box-light.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/check-box-light.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/check-box-system.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/check-box-system.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/checked-list-box-dark.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/checked-list-box-dark.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/checked-list-box-light.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/checked-list-box-light.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/checked-list-box-system.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/checked-list-box-system.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/color-selector-dark.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/color-selector-dark.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/color-selector-light.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/color-selector-light.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/color-selector-system.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/color-selector-system.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/combo-box-dark.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/combo-box-dark.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/combo-box-light.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/combo-box-light.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/combo-box-system.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/combo-box-system.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/data-grid-view-dark.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/data-grid-view-dark.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/data-grid-view-light.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/data-grid-view-light.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/data-grid-view-system.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/data-grid-view-system.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/date-time-picker-dark.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/date-time-picker-dark.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/date-time-picker-light.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/date-time-picker-light.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/date-time-picker-system.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/date-time-picker-system.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/dock-manager-dark.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/dock-manager-dark.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/dock-manager-light.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/dock-manager-light.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/dock-manager-system.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/dock-manager-system.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/form-dark.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/form-dark.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/form-light.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/form-light.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/form-system.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/form-system.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/group-box-dark.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/group-box-dark.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/group-box-light.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/group-box-light.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/group-box-system.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/group-box-system.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/label-dark.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/label-dark.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/label-light.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/label-light.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/label-system.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/label-system.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/line-separator-dark.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/line-separator-dark.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/line-separator-light.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/line-separator-light.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/line-separator-system.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/line-separator-system.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/list-box-dark.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/list-box-dark.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/list-box-light.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/list-box-light.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/list-box-system.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/list-box-system.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/looks-dark.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/looks-dark.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/looks-light.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/looks-light.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/looks-system.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/looks-system.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/masked-text-box-dark.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/masked-text-box-dark.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/masked-text-box-light.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/masked-text-box-light.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/masked-text-box-system.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/masked-text-box-system.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/message-box-dark.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/message-box-dark.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/message-box-light.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/message-box-light.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/message-box-system.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/message-box-system.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/numeric-up-down-dark.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/numeric-up-down-dark.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/numeric-up-down-light.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/numeric-up-down-light.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/numeric-up-down-system.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/numeric-up-down-system.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/options-view-dark.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/options-view-dark.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/options-view-light.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/options-view-light.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/options-view-system.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/options-view-system.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/property-grid-dark.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/property-grid-dark.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/property-grid-light.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/property-grid-light.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/property-grid-system.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/property-grid-system.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/rich-text-box-dark.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/rich-text-box-dark.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/rich-text-box-light.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/rich-text-box-light.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/rich-text-box-system.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/rich-text-box-system.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/tab-control-dark.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/tab-control-dark.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/tab-control-light.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/tab-control-light.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/tab-control-system.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/tab-control-system.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/table-layout-panel-dark.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/table-layout-panel-dark.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/table-layout-panel-light.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/table-layout-panel-light.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/table-layout-panel-system.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/table-layout-panel-system.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/text-box-dark.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/text-box-dark.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/text-box-light.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/text-box-light.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/text-box-system.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/text-box-system.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/tree-view-dark.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/tree-view-dark.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/tree-view-light.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/tree-view-light.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/tree-view-system.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/tree-view-system.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/undo-redo-dark.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/undo-redo-dark.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/undo-redo-light.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/undo-redo-light.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/controls/undo-redo-system.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/controls/undo-redo-system.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/logo.svg",
+      "output": {
+        "resource": {
+          "relative_path": "images/logo.svg"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "index.md",
+      "output": {
+        ".html": {
+          "relative_path": "index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "toc.html"
+        },
+        ".json": {
+          "relative_path": "toc.json"
+        }
+      },
+      "version": ""
+    }
+  ],
+  "groups": [
+    {
+      "xrefmap": "xrefmap.yml"
+    }
+  ]
+}

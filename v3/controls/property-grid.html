@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>ExPropertyGrid | ExControls </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="ExPropertyGrid | ExControls ">
+      
+      
+      <link rel="icon" href="../images/logo.svg">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/filif123/ExControls/blob/v3.0.0/docs/controls/property-grid.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="ExControls">
+            ExControls
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="expropertygrid">ExPropertyGrid</h1>
+
+<p><code>ExPropertyGrid</code> is a <code>PropertyGrid</code> that can show or hide properties and categories without changing the selected
+object, and gives access to the buttons of its tool strip.</p>
+<div class="tabGroup" id="tabgroup_1">
+<ul role="tablist">
+<li role="presentation">
+<a href="#tabpanel_1_system" role="tab" aria-controls="tabpanel_1_system" data-tab="system" tabindex="0" aria-selected="true">System</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_1_light" role="tab" aria-controls="tabpanel_1_light" data-tab="light" tabindex="-1">Light</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_1_dark" role="tab" aria-controls="tabpanel_1_dark" data-tab="dark" tabindex="-1">Dark</a>
+</li>
+</ul>
+<section id="tabpanel_1_system" role="tabpanel" data-tab="system">
+
+<p><img src="../images/controls/property-grid-system.png" alt="ExPropertyGrid in the system look"></p>
+</section>
+<section id="tabpanel_1_light" role="tabpanel" data-tab="light" aria-hidden="true" hidden="hidden">
+
+<p><img src="../images/controls/property-grid-light.png" alt="ExPropertyGrid in a light theme"></p>
+</section>
+<section id="tabpanel_1_dark" role="tabpanel" data-tab="dark" aria-hidden="true" hidden="hidden">
+
+<p><img src="../images/controls/property-grid-dark.png" alt="ExPropertyGrid in a dark theme"></p>
+</section>
+</div>
+<h2 id="filtering-properties">Filtering properties</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BrowsableAttributes</code></td>
+<td>Shows only the properties with these attributes, for example categories.</td>
+</tr>
+<tr>
+<td><code>HiddenAttributes</code></td>
+<td>Hides the properties with these attributes.</td>
+</tr>
+<tr>
+<td><code>BrowsableProperties</code></td>
+<td>Names of the properties to show.</td>
+</tr>
+<tr>
+<td><code>HiddenProperties</code></td>
+<td>Names of the properties to hide.</td>
+</tr>
+<tr>
+<td><code>FirstHideAllProperties</code></td>
+<td>Starts with no properties, so only the browsable attributes and properties are shown.</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="lang-csharp">grid.HiddenProperties = [&quot;Tag&quot;, &quot;Name&quot;];
+grid.HiddenAttributes = new AttributeCollection(new CategoryAttribute(&quot;Data&quot;));
+grid.SelectedObject = button;
+</code></pre>
+<p><code>SelectedObject</code> passes a wrapper of the object to the base <code>PropertyGrid</code>, which applies the filters. The getter still
+returns the original object.</p>
+<h2 id="tool-strip">Tool strip</h2>
+<p><code>InnerToolStrip</code> is the tool strip of the grid, <code>ButtonCategorized</code>, <code>ButtonAlphabetical</code>, <code>ButtonPropertyPages</code> and
+<code>Separator</code> its items. A theme handler can give the tool strip its own renderer through <code>InnerToolStrip</code>. The images of
+the buttons are available in <code>SortByCategoryImage</code>, <code>SortByPropertyImage</code> and <code>ShowPropertyPageImage</code>.</p>
+<p><code>ExPropertyGrid</code> implements <code>ISearchable</code>: <code>Search(text)</code> shows only the properties whose names contain the text, an
+empty text shows all of them again. The search box of <a href="options-view.html">ExOptionsView</a> uses it on grids in its pages.</p>
+<h2 id="theme">Theme</h2>
+<table>
+<thead>
+<tr>
+<th>Theme color</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PanelBackColor</code>, <code>PanelForeColor</code></td>
+<td>Grid background, help and commands.</td>
+</tr>
+<tr>
+<td><code>BoxBackColor</code>, <code>BoxForeColor</code></td>
+<td>Properties and category names.</td>
+</tr>
+<tr>
+<td><code>ButtonBackColor</code></td>
+<td>Lines and category rows.</td>
+</tr>
+<tr>
+<td><code>BorderColor</code></td>
+<td>Borders of the view and the help.</td>
+</tr>
+<tr>
+<td><code>HighlightBackColor</code>, <code>HighlightForeColor</code></td>
+<td>Selected property.</td>
+</tr>
+<tr>
+<td><code>DarkScrollBars</code></td>
+<td>Scroll bar of the properties.</td>
+</tr>
+</tbody>
+</table>
+<p>The tool strip of the grid gets the theme from the handler the application registered for <code>ToolStrip</code>, so it looks like
+the other tool strips of the application. Without such a handler the Windows looks color it by the theme.</p>
+<h2 id="api">API</h2>
+<ul>
+<li><a class="xref" href="../api/ExControls.ExPropertyGrid.html">ExPropertyGrid</a>, <a class="xref" href="../api/ExControls.ISearchable.html">ISearchable</a></li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          ExControls &middot; MIT License
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

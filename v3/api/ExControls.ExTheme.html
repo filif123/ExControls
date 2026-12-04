@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class ExTheme | ExControls </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class ExTheme | ExControls ">
+      
+      <meta name="description" content="Color theme of controls. Ex* controls apply it through , other controls through handlers registered in .">
+      <link rel="icon" href="../images/logo.svg">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/filif123/ExControls/new/v3.0.0/apiSpec/new?filename=ExControls_ExTheme.md&amp;value=---%0Auid%3A%20ExControls.ExTheme%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="ExControls">
+            ExControls
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="ExControls.ExTheme">
+
+
+
+  <h1 id="ExControls_ExTheme" data-uid="ExControls.ExTheme" class="text-break">
+Class ExTheme  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Theming/ExTheme.cs/#L7"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="ExControls.html">ExControls</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>ExControls.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Color theme of controls. Ex* controls apply it through <a class="xref" href="ExControls.IThemeable.html">IThemeable</a>, other controls through handlers
+registered in <a class="xref" href="ExControls.ExThemer.html">ExThemer</a>.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class ExTheme</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">ExTheme</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="ExControls_ExTheme_AccentColor_" data-uid="ExControls.ExTheme.AccentColor*"></a>
+
+  <h3 id="ExControls_ExTheme_AccentColor" data-uid="ExControls.ExTheme.AccentColor">
+  AccentColor
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Theming/ExTheme.cs/#L37"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the accent color of the Windows 10 and Windows 11 looks: the border of the default button and of
+controls under the mouse, checked check boxes and radio buttons (Windows 11) and the focus border or line of text
+boxes. The default is the accent of Win32 controls in Windows 11 (#0067C0), which Windows uses whatever accent
+color the user chose.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Color AccentColor { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.drawing.color">Color</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExTheme_AccentForeColor_" data-uid="ExControls.ExTheme.AccentForeColor*"></a>
+
+  <h3 id="ExControls_ExTheme_AccentForeColor" data-uid="ExControls.ExTheme.AccentForeColor">
+  AccentForeColor
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Theming/ExTheme.cs/#L42"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the color of marks drawn on <a class="xref" href="ExControls.ExTheme.html#ExControls_ExTheme_AccentColor">AccentColor</a> (check mark, radio button dot).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Color AccentForeColor { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.drawing.color">Color</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExTheme_BorderColor_" data-uid="ExControls.ExTheme.BorderColor*"></a>
+
+  <h3 id="ExControls_ExTheme_BorderColor" data-uid="ExControls.ExTheme.BorderColor">
+  BorderColor
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Theming/ExTheme.cs/#L82"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the color of borders.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Color BorderColor { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.drawing.color">Color</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExTheme_BoxBackColor_" data-uid="ExControls.ExTheme.BoxBackColor*"></a>
+
+  <h3 id="ExControls_ExTheme_BoxBackColor" data-uid="ExControls.ExTheme.BoxBackColor">
+  BoxBackColor
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Theming/ExTheme.cs/#L62"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the background of boxes (text, lists, grids).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Color BoxBackColor { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.drawing.color">Color</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExTheme_BoxForeColor_" data-uid="ExControls.ExTheme.BoxForeColor*"></a>
+
+  <h3 id="ExControls_ExTheme_BoxForeColor" data-uid="ExControls.ExTheme.BoxForeColor">
+  BoxForeColor
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Theming/ExTheme.cs/#L67"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the text color of boxes.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Color BoxForeColor { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.drawing.color">Color</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExTheme_ButtonBackColor_" data-uid="ExControls.ExTheme.ButtonBackColor*"></a>
+
+  <h3 id="ExControls_ExTheme_ButtonBackColor" data-uid="ExControls.ExTheme.ButtonBackColor">
+  ButtonBackColor
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Theming/ExTheme.cs/#L72"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the background of buttons and headers.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Color ButtonBackColor { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.drawing.color">Color</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExTheme_ButtonForeColor_" data-uid="ExControls.ExTheme.ButtonForeColor*"></a>
+
+  <h3 id="ExControls_ExTheme_ButtonForeColor" data-uid="ExControls.ExTheme.ButtonForeColor">
+  ButtonForeColor
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Theming/ExTheme.cs/#L77"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the text color of buttons and headers.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Color ButtonForeColor { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.drawing.color">Color</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExTheme_DarkScrollBars_" data-uid="ExControls.ExTheme.DarkScrollBars*"></a>
+
+  <h3 id="ExControls_ExTheme_DarkScrollBars" data-uid="ExControls.ExTheme.DarkScrollBars">
+  DarkScrollBars
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Theming/ExTheme.cs/#L47"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets whether scroll bars are dark (Windows theme DarkMode_Explorer).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool DarkScrollBars { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExTheme_HighlightBackColor_" data-uid="ExControls.ExTheme.HighlightBackColor*"></a>
+
+  <h3 id="ExControls_ExTheme_HighlightBackColor" data-uid="ExControls.ExTheme.HighlightBackColor">
+  HighlightBackColor
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Theming/ExTheme.cs/#L87"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the highlight background (selection, hover, focus).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Color HighlightBackColor { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.drawing.color">Color</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExTheme_HighlightForeColor_" data-uid="ExControls.ExTheme.HighlightForeColor*"></a>
+
+  <h3 id="ExControls_ExTheme_HighlightForeColor" data-uid="ExControls.ExTheme.HighlightForeColor">
+  HighlightForeColor
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Theming/ExTheme.cs/#L92"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the highlight text color.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Color HighlightForeColor { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.drawing.color">Color</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExTheme_IsHighContrast_" data-uid="ExControls.ExTheme.IsHighContrast*"></a>
+
+  <h3 id="ExControls_ExTheme_IsHighContrast" data-uid="ExControls.ExTheme.IsHighContrast">
+  IsHighContrast
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Theming/ExTheme.cs/#L113"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether this is the theme of a Windows contrast theme (<a class="xref" href="ExControls.ExTheme.html#ExControls_ExTheme_CreateHighContrast_ExControls_ExTheme_">CreateHighContrast(ExTheme?)</a>): Ex* controls take the
+system look whatever look they have.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsHighContrast { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExTheme_LabelForeColor_" data-uid="ExControls.ExTheme.LabelForeColor*"></a>
+
+  <h3 id="ExControls_ExTheme_LabelForeColor" data-uid="ExControls.ExTheme.LabelForeColor">
+  LabelForeColor
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Theming/ExTheme.cs/#L102"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the text color of labels.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Color LabelForeColor { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.drawing.color">Color</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExTheme_Look_" data-uid="ExControls.ExTheme.Look*"></a>
+
+  <h3 id="ExControls_ExTheme_Look" data-uid="ExControls.ExTheme.Look">
+  Look
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Theming/ExTheme.cs/#L14"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the look of Ex* controls. <a class="xref" href="ExControls.ExLook.html#ExControls_ExLook_System">System</a> lets Windows draw them and restores what the
+custom look changed; the other looks draw the controls in the colors of the theme. Defaults to the look of the running
+Windows version (<a class="xref" href="ExControls.ExTools.html#ExControls_ExTools_WindowsLook">WindowsLook</a>).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ExLook Look { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="ExControls.ExLook.html">ExLook</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExTheme_MarkColor_" data-uid="ExControls.ExTheme.MarkColor*"></a>
+
+  <h3 id="ExControls_ExTheme_MarkColor" data-uid="ExControls.ExTheme.MarkColor">
+  MarkColor
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Theming/ExTheme.cs/#L97"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the color of marks (check mark, radio button, week numbers).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Color MarkColor { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.drawing.color">Color</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExTheme_PanelBackColor_" data-uid="ExControls.ExTheme.PanelBackColor*"></a>
+
+  <h3 id="ExControls_ExTheme_PanelBackColor" data-uid="ExControls.ExTheme.PanelBackColor">
+  PanelBackColor
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Theming/ExTheme.cs/#L52"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the background of panels, forms and menus.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Color PanelBackColor { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.drawing.color">Color</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExTheme_PanelForeColor_" data-uid="ExControls.ExTheme.PanelForeColor*"></a>
+
+  <h3 id="ExControls_ExTheme_PanelForeColor" data-uid="ExControls.ExTheme.PanelForeColor">
+  PanelForeColor
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Theming/ExTheme.cs/#L57"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the text color of panels, forms and menus.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Color PanelForeColor { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.drawing.color">Color</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExTheme_TodayText_" data-uid="ExControls.ExTheme.TodayText*"></a>
+
+  <h3 id="ExControls_ExTheme_TodayText" data-uid="ExControls.ExTheme.TodayText">
+  TodayText
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Theming/ExTheme.cs/#L107"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the text of the Today button in the calendar; <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> = keep it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? TodayText { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="ExControls_ExTheme_CreateHighContrast_" data-uid="ExControls.ExTheme.CreateHighContrast*"></a>
+
+  <h3 id="ExControls_ExTheme_CreateHighContrast_ExControls_ExTheme_" data-uid="ExControls.ExTheme.CreateHighContrast(ExControls.ExTheme)">
+  CreateHighContrast(ExTheme?)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Theming/ExTheme.cs/#L123"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates the theme that <a class="xref" href="ExControls.ExThemer.html">ExThemer</a> applies instead of the application theme while a Windows contrast
+theme is on (<a class="xref" href="ExControls.ExThemer.html#ExControls_ExThemer_IsHighContrast">IsHighContrast</a>): the system look, the system colors of the contrast theme
+(borders in <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.drawing.systemcolors.windowframe">WindowFrame</a>, the accent in <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.drawing.systemcolors.highlight">Highlight</a>) and no dark
+scroll bars.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ExTheme CreateHighContrast(ExTheme? source = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>source</code> <a class="xref" href="ExControls.ExTheme.html">ExTheme</a></dt>
+    <dd><p>theme whose texts (<a class="xref" href="ExControls.ExTheme.html#ExControls_ExTheme_TodayText">TodayText</a>) the contrast theme keeps, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a></p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="ExControls.ExTheme.html">ExTheme</a></dt>
+    <dd><p>a new contrast theme</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          ExControls &middot; MIT License
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

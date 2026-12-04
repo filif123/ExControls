@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Changes | ExControls </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Changes | ExControls ">
+      
+      
+      <link rel="icon" href="images/logo.svg">
+      <link rel="stylesheet" href="public/docfx.min.css">
+      <link rel="stylesheet" href="public/main.css">
+      <meta name="docfx:navrel" content="toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/filif123/ExControls/blob/v3.0.0/docs/changes.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="index.html">
+            <img id="logo" class="svg" src="images/logo.svg" alt="ExControls">
+            ExControls
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="changes">Changes</h1>
+
+<p>What changed in each version of ExControls 3 and how to migrate. The package versions are on
+<a href="https://www.nuget.org/packages/ExControls">nuget.org</a>, the documentation of ExControls 2 (versions 2.0 to 2.2) is in
+the version picker at the top of the page.</p>
+<h2 id="30">3.0</h2>
+<p>ExControls 3 separates the look of the controls from their colors. A theme sets the colors, the new <code>Look</code> property sets
+how the controls are drawn: by Windows (<code>ExLook.System</code>) or by the controls themselves like a Windows 10 or Windows 11
+control in the colors of the theme. The flat custom style of ExControls 2 is gone, see <a href="articles/themes.html">Themes</a>.</p>
+<h3 id="looks">Looks</h3>
+<ul>
+<li><code>ExLook</code> has three values: <code>System</code> (Windows draws the control, the custom colors are not used), <code>Windows10</code> and
+<code>Windows11</code> (the control draws itself like a Win32 control of that Windows version in its own colors). Every Ex*
+control, the <code>DataGridViewExCheckBoxColumn</code> and <code>DataGridViewExComboBoxColumn</code> columns and their cells,
+<code>ExMessageBoxStyle</code> and <code>ExTheme</code> have a <code>Look</code> property; the controls raise <code>LookChanged</code> when it changes.</li>
+<li><code>ExTheme.Look</code> defaults to <code>ExTools.WindowsLook</code>, the look of the running Windows version. With the default colors of
+<code>ExTheme</code> (system colors) the Windows 10 and Windows 11 looks match the system look of that Windows version. In a dark
+palette they keep the shapes of Windows: rounded buttons with a darker bottom edge, the default button with an accent
+border, check boxes and radio buttons filled with the accent color (Windows 11) and text boxes with a bottom line.</li>
+<li><code>ExTheme.AccentColor</code> (#0067C0, the accent of Win32 controls in Windows 11) and <code>AccentForeColor</code> color the default
+button, the hover and pressed states, checked check boxes and radio buttons and the focus border or line of text
+boxes. The controls that use it have an <code>AccentColor</code> property (<code>ExButton</code>, <code>ExCheckBox</code>, <code>ExRadioButton</code>,
+<code>ExCheckedListBox</code>, <code>ExComboBox</code>, <code>ExTextBox</code>, <code>ExMaskedTextBox</code>, <code>ExNumericUpDown</code>, <code>ExDateTimePicker</code>,
+<code>DataGridViewExCheckBoxColumn</code>), check boxes and radio buttons also <code>AccentForeColor</code>. A dark theme usually sets a light
+accent with a dark mark, as Windows does (#60CDFF with black).</li>
+<li>A button color that is a system color (<code>SystemColors.Control</code> or <code>SystemColors.ButtonFace</code>) draws the button face of
+the Windows version (#E1E1E1 in Windows 10, #FDFDFD in Windows 11). <code>ExButton.BackColor</code> keeps returning the system
+color.</li>
+<li><code>ExComboBox</code> with <code>DropDownList</code> is drawn as a button with an arrow, an editable one as a text box with a frame. The
+height of the field is the same as in Windows also in the Windows 10 and Windows 11 looks (it was 1 px higher with
+Segoe UI 9); <code>ItemHeight</code> sets only the items of the list. The text of a disabled combo box fades to the background of
+the field.</li>
+<li><code>ExComboBox.DropDownSelectedRowForeColor</code> sets the text color of the selected row of the drop-down list (the theme sets
+<code>HighlightForeColor</code>). The drop-down list of <code>ExComboBox</code>, <code>ExToolStripComboBox</code> and the combo box column takes the box
+color of the theme, so it is white in a light theme like in Windows.</li>
+<li>Text boxes in the Windows 11 look have nearly invisible sides and a darker bottom line like Windows; the strokes are
+shades of the text color over the background, <code>BorderColor</code> is used only for a field without its own colors. In the
+Windows 10 look the border keeps at least a 2:1 contrast with the background.</li>
+<li><code>ExNumericUpDown</code> has a single border around the field and the spin buttons, the buttons are inside it and have the
+same height. In the Windows 11 look <code>ExNumericUpDown</code>, <code>ExDateTimePicker</code> and the editable <code>ExComboBox</code> have rounded
+corners.</li>
+<li><code>ExDropDownButton</code> draws its arrow as the chevron of the look.</li>
+<li>The caption of <code>ExGroupBox</code> is where Windows draws it instead of after <code>Padding.Left</code>: the text starts 6 px from the
+left and the frame line is interrupted from 8 px to the end of the text.</li>
+<li>The selected tab of <code>ExTabControl</code> uses <code>ActiveHeaderForeColor</code>.</li>
+<li><code>ExMessageBoxStyle</code> has <code>AccentColor</code> and <code>ButtonFocusBorderColor</code> for the buttons of the message box.</li>
+<li><code>DataGridViewExComboBoxCell</code> draws its text without the background of the cell style, so the cell has one color under
+the text too.</li>
+</ul>
+<h3 id="high-contrast">High contrast</h3>
+<p>While a Windows contrast theme is on (Settings → Accessibility → Contrast themes), the controls follow it instead of the
+application theme (<a href="https://github.com/filif123/ExControls/issues/3">#3</a>):</p>
+<ul>
+<li><code>ExThemer.Apply</code> applies <code>ExTheme.CreateHighContrast()</code> instead of the given theme: the system look, the system colors
+of the contrast theme, borders in <code>SystemColors.WindowFrame</code>, the accent in <code>SystemColors.Highlight</code> and no dark scroll
+bars. Self-drawn controls (<code>ExCalendar</code>, <code>ExDateTimePicker</code>, <code>ExLineSeparator</code>, <code>ExTitleBar</code> with the caption colors)
+take the system colors too. <code>ExTheme.IsHighContrast</code> marks such a theme.</li>
+<li>When the contrast theme is turned on or off, <code>ExThemer</code> applies the themes of the controls again and raises
+<code>ExThemer.HighContrastChanged</code>, so an application can restyle what it themes by itself. <code>ExThemer.IsHighContrast</code> tells
+whether a contrast theme is on.</li>
+<li><code>ExThemer.FollowHighContrast = false</code> keeps the application themes in high contrast.</li>
+</ul>
+<p>Handlers registered through <code>ExThemer.Register&lt;T&gt;</code> get the contrast theme like the Ex* controls, so a handler that
+returns to the system colors for <code>ExLook.System</code> needs no change.</p>
+<h3 id="breaking-changes">Breaking changes</h3>
+<ul>
+<li><code>DefaultStyle</code> and <code>DefaultStyleChanged</code> of the controls, columns and cells are obsolete and will be removed in
+ExControls 4. <code>DefaultStyle = true</code> sets <code>Look = ExLook.System</code>, <code>false</code> keeps a custom look or sets
+<code>ExTools.WindowsLook</code>. <code>ExTheme.UseSystemStyle</code> is obsolete in the same way, <code>ExMessageBoxStyle.DefaultStyle</code> (<code>bool?</code>)
+was replaced by <code>Look</code> (<code>ExLook?</code>).</li>
+<li><code>IExControl</code> has <code>Look</code> and <code>LookChanged</code> instead of <code>DefaultStyle</code> and <code>DefaultStyleChanged</code>, the protected
+<code>OnDefaultStyleChanged</code> methods were replaced by <code>OnLookChanged</code>.</li>
+<li>Controls that used the flat custom style (<code>DefaultStyle = false</code> or a theme with <code>UseSystemStyle = false</code>) now draw the
+Windows 10 or Windows 11 look.</li>
+<li>The colors of <code>ExFlatButtonAppearance</code> only override the hover, pressed and focus states of the Windows looks; an empty
+color keeps the state derived from the accent color. The theme no longer sets them, <code>BorderSize</code> applies only to the
+Windows 10 look (the Windows 11 look always has a 1 px rounded border).</li>
+<li><code>ExComboBox.StyleHighlight</code> and <code>StyleSelected</code>, <code>ExNumericUpDown.HighlightColor</code> and <code>SelectedButtonColor</code> and
+<code>ExDateTimePicker.HighlightColor</code> have no effect: the states of the Windows looks come from the accent color, as in
+Windows.</li>
+</ul>
+<h3 id="migration-from-2x">Migration from 2.x</h3>
+<ul>
+<li>Replace <code>DefaultStyle = true</code> with <code>Look = ExLook.System</code>. Remove <code>DefaultStyle = false</code> from the designer files, the
+control then takes the look of the theme. The obsolete properties compile with warning CS0618, which stops a build
+with <code>TreatWarningsAsErrors</code>.</li>
+<li>In themes replace <code>UseSystemStyle = true</code> with <code>Look = ExLook.System</code>, in handlers <code>theme.UseSystemStyle</code> with
+<code>theme.Look == ExLook.System</code>.</li>
+<li>Subclasses that override <code>OnDefaultStyleChanged</code> override <code>OnLookChanged</code>, implementations of <code>IExControl</code> implement
+<code>Look</code> and <code>LookChanged</code>.</li>
+<li>Set <code>AccentColor</code> and <code>AccentForeColor</code> in a dark theme; the default accent is meant for a light background.</li>
+<li>Review forms that used the custom style: buttons, check boxes and text boxes keep their sizes but have the shapes of
+the Windows look.</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          ExControls &middot; MIT License
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

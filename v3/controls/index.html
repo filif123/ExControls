@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Controls | ExControls </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Controls | ExControls ">
+      
+      
+      <link rel="icon" href="../images/logo.svg">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/filif123/ExControls/blob/v3.0.0/docs/controls/index.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="ExControls">
+            ExControls
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="controls">Controls</h1>
+
+<p>Each control below either extends a WinForms control, so it keeps its whole API, or adds a control that WinForms
+lacks. Extended controls draw like the WinForms control until a <a href="../articles/themes.html">theme</a> switches them to the
+Windows 10 or Windows 11 look, which draws the shapes of that Windows version in the colors of the theme. Every page
+shows the control in the system look and in a light and a dark theme.</p>
+<h2 id="extended-controls">Extended controls</h2>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Extends</th>
+<th>What it adds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="button.html">ExButton</a></td>
+<td><code>Button</code></td>
+<td>Windows 10 and Windows 11 button in any colors, states in the accent color.</td>
+</tr>
+<tr>
+<td><a href="button.html#drop-down-menu">ExDropDownButton</a></td>
+<td><code>ExButton</code></td>
+<td>A button with a drop-down menu.</td>
+</tr>
+<tr>
+<td><a href="check-box.html">ExCheckBox</a></td>
+<td><code>CheckBox</code></td>
+<td>Box, check mark and text drawn like Windows in any colors, also when disabled.</td>
+</tr>
+<tr>
+<td><a href="check-box.html">ExRadioButton</a></td>
+<td><code>RadioButton</code></td>
+<td>Circle, mark and text drawn like Windows in any colors, also when disabled.</td>
+</tr>
+<tr>
+<td><a href="checked-list-box.html">ExCheckedListBox</a></td>
+<td><code>CheckedListBox</code></td>
+<td>Check boxes like <code>ExCheckBox</code>, items in its own colors.</td>
+</tr>
+<tr>
+<td><a href="combo-box.html">ExComboBox</a></td>
+<td><code>ComboBox</code></td>
+<td>Field, button and drop-down list like Windows in any colors.</td>
+</tr>
+<tr>
+<td><a href="form.html">ExForm</a></td>
+<td><code>Form</code></td>
+<td>Caption and border colors, dark caption, corners and backdrop of Windows 11, custom title bar.</td>
+</tr>
+<tr>
+<td><a href="group-box.html">ExGroupBox</a></td>
+<td><code>GroupBox</code></td>
+<td>Border with its own color, thickness and style, text color when disabled.</td>
+</tr>
+<tr>
+<td><a href="label.html">ExLabel</a></td>
+<td><code>Label</code></td>
+<td>Text color of a disabled label.</td>
+</tr>
+<tr>
+<td><a href="list-box.html">ExListBox</a></td>
+<td><code>ListBox</code></td>
+<td>Border, selected row and disabled colors of its own.</td>
+</tr>
+<tr>
+<td><a href="masked-text-box.html">ExMaskedTextBox</a></td>
+<td><code>MaskedTextBox</code></td>
+<td>Border like a Windows text box in any colors.</td>
+</tr>
+<tr>
+<td><a href="numeric-up-down.html">ExNumericUpDown</a></td>
+<td><code>NumericUpDown</code></td>
+<td>Single border with the up-down buttons inside, in any colors.</td>
+</tr>
+<tr>
+<td><a href="property-grid.html">ExPropertyGrid</a></td>
+<td><code>PropertyGrid</code></td>
+<td>Shown and hidden properties, search, access to the buttons of its toolbar.</td>
+</tr>
+<tr>
+<td><a href="rich-text-box.html">ExRichTextBox</a></td>
+<td><code>RichTextBox</code></td>
+<td>Border in its own color, highlighted on focus and hover.</td>
+</tr>
+<tr>
+<td><a href="tab-control.html">ExTabControl</a></td>
+<td><code>TabControl</code></td>
+<td>Tab headers and border in its own colors, cancelable tab change.</td>
+</tr>
+<tr>
+<td><a href="table-layout-panel.html">ExTableLayoutPanel</a></td>
+<td><code>TableLayoutPanel</code></td>
+<td>Cell borders with their own color and thickness.</td>
+</tr>
+<tr>
+<td><a href="text-box.html">ExTextBox</a></td>
+<td><code>TextBox</code></td>
+<td>Border like a Windows text box in any colors, <code>HintText</code> that also works in a composited window.</td>
+</tr>
+<tr>
+<td><a href="tree-view.html">ExTreeView</a></td>
+<td><code>TreeView</code></td>
+<td>Hidden nodes that stay in the tree, the Explorer theme.</td>
+</tr>
+<tr>
+<td><a href="combo-box.html#in-a-tool-strip">ExToolStripComboBox</a></td>
+<td><code>ToolStripControlHost</code></td>
+<td><code>ExComboBox</code> as a tool strip item.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="added-controls">Added controls</h2>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="calendar.html">ExCalendar</a></td>
+<td>Month calendar drawn completely by the library, with its own colors.</td>
+</tr>
+<tr>
+<td><a href="date-time-picker.html">ExDateTimePicker</a></td>
+<td>Date and time picker drawn by the library with the API of <code>DateTimePicker</code>.</td>
+</tr>
+<tr>
+<td><a href="color-selector.html">ExColorSelector</a></td>
+<td>Shows a color, a click opens a color dialog.</td>
+</tr>
+<tr>
+<td><a href="../articles/dock-manager.html">ExDockManager</a></td>
+<td>Dockable tool panels like Visual Studio or Rider.</td>
+</tr>
+<tr>
+<td><a href="line-separator.html">ExLineSeparator</a></td>
+<td>Horizontal or vertical line with its own thickness, color and dash style.</td>
+</tr>
+<tr>
+<td><a href="options-view.html">ExOptionsView</a></td>
+<td>Settings window with a searchable tree of pages like Visual Studio.</td>
+</tr>
+<tr>
+<td><a href="../articles/title-bar.html">ExTitleBar</a></td>
+<td>Custom title bar of <code>ExForm</code> with the main menu.</td>
+</tr>
+<tr>
+<td><a href="../articles/undo-redo.html#undoing-several-actions">UndoRedoActionChooser</a></td>
+<td>List of actions to undo or redo at once, also as a tool strip drop-down (<code>ToolStripUndoRedoActionChooser</code>).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="dialogs-and-components">Dialogs and components</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="message-box.html">ExMessageBox</a></td>
+<td>Message box in the theme colors with the API of <code>MessageBox</code>.</td>
+</tr>
+<tr>
+<td><a href="folder-browser-dialog.html">ExFolderBrowserDialog</a></td>
+<td>The folder dialog of Windows Vista and newer for .NET Framework.</td>
+</tr>
+<tr>
+<td><a href="../articles/undo-redo.html">UndoRedoManager</a></td>
+<td>History of undo and redo commands.</td>
+</tr>
+<tr>
+<td><a href="../articles/undo-redo.html#back-and-forward">BackwardForwardProvider</a></td>
+<td>History of back and forward navigation.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="datagridview-columns">DataGridView columns</h2>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="data-grid-view-columns.html">DataGridViewExCheckBoxColumn</a></td>
+<td>Check box cells drawn like <code>ExCheckBox</code>.</td>
+</tr>
+<tr>
+<td><a href="data-grid-view-columns.html">DataGridViewExComboBoxColumn</a></td>
+<td>Combo box cells drawn like <code>ExComboBox</code>.</td>
+</tr>
+</tbody>
+</table>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          ExControls &middot; MIT License
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

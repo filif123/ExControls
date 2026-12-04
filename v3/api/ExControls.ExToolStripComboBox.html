@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class ExToolStripComboBox | ExControls </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class ExToolStripComboBox | ExControls ">
+      
+      <meta name="description" content="ToolStrip item hosting an .">
+      <link rel="icon" href="../images/logo.svg">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/filif123/ExControls/new/v3.0.0/apiSpec/new?filename=ExControls_ExToolStripComboBox.md&amp;value=---%0Auid%3A%20ExControls.ExToolStripComboBox%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="ExControls">
+            ExControls
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="ExControls.ExToolStripComboBox">
+
+
+
+  <h1 id="ExControls_ExToolStripComboBox" data-uid="ExControls.ExToolStripComboBox" class="text-break">
+Class ExToolStripComboBox  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Controls/ExToolStripComboBox.cs/#L12"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="ExControls.html">ExControls</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>ExControls.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>ToolStrip item hosting an <a class="xref" href="ExControls.ExComboBox.html">ExComboBox</a>.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[ToolStripItemDesignerAvailability(ToolStripItemDesignerAvailability.ToolStrip|ToolStripItemDesignerAvailability.MenuStrip|ToolStripItemDesignerAvailability.ContextMenuStrip)]
+public class ExToolStripComboBox : ToolStripControlHost, IBindableComponent, IDropTarget, IComponent, IDisposable, IThemeable</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.marshalbyrefobject">MarshalByRefObject</a></div>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.component">Component</a></div>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.bindablecomponent">BindableComponent</a></div>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem">ToolStripItem</a></div>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost">ToolStripControlHost</a></div>
+      <div><span class="xref">ExToolStripComboBox</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.ibindablecomponent">IBindableComponent</a></div>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.idroptarget">IDropTarget</a></div>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.icomponent">IComponent</a></div>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+      <div><a class="xref" href="ExControls.IThemeable.html">IThemeable</a></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.dispose">ToolStripControlHost.Dispose(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.focus">ToolStripControlHost.Focus()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.getpreferredsize">ToolStripControlHost.GetPreferredSize(Size)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.onenter">ToolStripControlHost.OnEnter(EventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.ongotfocus">ToolStripControlHost.OnGotFocus(EventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.onleave">ToolStripControlHost.OnLeave(EventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.onlostfocus">ToolStripControlHost.OnLostFocus(EventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.onkeydown">ToolStripControlHost.OnKeyDown(KeyEventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.onkeypress">ToolStripControlHost.OnKeyPress(KeyPressEventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.onkeyup">ToolStripControlHost.OnKeyUp(KeyEventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.onboundschanged">ToolStripControlHost.OnBoundsChanged()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.onpaint">ToolStripControlHost.OnPaint(PaintEventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.onlayout">ToolStripControlHost.OnLayout(LayoutEventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.onparentchanged">ToolStripControlHost.OnParentChanged(ToolStrip, ToolStrip)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.onsubscribecontrolevents">ToolStripControlHost.OnSubscribeControlEvents(Control)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.onunsubscribecontrolevents">ToolStripControlHost.OnUnsubscribeControlEvents(Control)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.onvalidating">ToolStripControlHost.OnValidating(CancelEventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.onvalidated">ToolStripControlHost.OnValidated(EventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.onhostedcontrolresize">ToolStripControlHost.OnHostedControlResize(EventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.processcmdkey">ToolStripControlHost.ProcessCmdKey(ref Message, Keys)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.processmnemonic">ToolStripControlHost.ProcessMnemonic(char)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.processdialogkey">ToolStripControlHost.ProcessDialogKey(Keys)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.setvisiblecore">ToolStripControlHost.SetVisibleCore(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.createaccessibilityinstance">ToolStripControlHost.CreateAccessibilityInstance()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.backcolor">ToolStripControlHost.BackColor</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.backgroundimage">ToolStripControlHost.BackgroundImage</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.backgroundimagelayout">ToolStripControlHost.BackgroundImageLayout</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.canselect">ToolStripControlHost.CanSelect</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.causesvalidation">ToolStripControlHost.CausesValidation</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.controlalign">ToolStripControlHost.ControlAlign</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.control">ToolStripControlHost.Control</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.defaultsize">ToolStripControlHost.DefaultSize</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.font">ToolStripControlHost.Font</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.enabled">ToolStripControlHost.Enabled</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.focused">ToolStripControlHost.Focused</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.forecolor">ToolStripControlHost.ForeColor</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.righttoleft">ToolStripControlHost.RightToLeft</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.selected">ToolStripControlHost.Selected</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.size">ToolStripControlHost.Size</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.site">ToolStripControlHost.Site</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.text">ToolStripControlHost.Text</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.enter">ToolStripControlHost.Enter</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.gotfocus">ToolStripControlHost.GotFocus</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.leave">ToolStripControlHost.Leave</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.lostfocus">ToolStripControlHost.LostFocus</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.keydown">ToolStripControlHost.KeyDown</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.keypress">ToolStripControlHost.KeyPress</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.keyup">ToolStripControlHost.KeyUp</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.validating">ToolStripControlHost.Validating</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcontrolhost.validated">ToolStripControlHost.Validated</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.onselectedchanged">ToolStripItem.OnSelectedChanged(EventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.dodragdrop#system-windows-forms-toolstripitem-dodragdrop(system-object-system-windows-forms-dragdropeffects)">ToolStripItem.DoDragDrop(object, DragDropEffects)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.dodragdrop#system-windows-forms-toolstripitem-dodragdrop(system-object-system-windows-forms-dragdropeffects-system-drawing-bitmap-system-drawing-point-system-boolean)">ToolStripItem.DoDragDrop(object, DragDropEffects, Bitmap, Point, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.getcurrentparent">ToolStripItem.GetCurrentParent()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.invalidate#system-windows-forms-toolstripitem-invalidate">ToolStripItem.Invalidate()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.invalidate#system-windows-forms-toolstripitem-invalidate(system-drawing-rectangle)">ToolStripItem.Invalidate(Rectangle)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.isinputkey">ToolStripItem.IsInputKey(Keys)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.isinputchar">ToolStripItem.IsInputChar(char)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.onbackcolorchanged">ToolStripItem.OnBackColorChanged(EventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.onclick">ToolStripItem.OnClick(EventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.onavailablechanged">ToolStripItem.OnAvailableChanged(EventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.oncommandchanged">ToolStripItem.OnCommandChanged(EventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.oncommandcanexecutechanged">ToolStripItem.OnCommandCanExecuteChanged(EventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.oncommandparameterchanged">ToolStripItem.OnCommandParameterChanged(EventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.onrequestcommandexecute">ToolStripItem.OnRequestCommandExecute(EventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.ondragenter">ToolStripItem.OnDragEnter(DragEventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.ondragover">ToolStripItem.OnDragOver(DragEventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.ondragleave">ToolStripItem.OnDragLeave(EventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.ondragdrop">ToolStripItem.OnDragDrop(DragEventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.ondisplaystylechanged">ToolStripItem.OnDisplayStyleChanged(EventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.ongivefeedback">ToolStripItem.OnGiveFeedback(GiveFeedbackEventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.onquerycontinuedrag">ToolStripItem.OnQueryContinueDrag(QueryContinueDragEventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.ondoubleclick">ToolStripItem.OnDoubleClick(EventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.onenabledchanged">ToolStripItem.OnEnabledChanged(EventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.onforecolorchanged">ToolStripItem.OnForeColorChanged(EventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.onfontchanged">ToolStripItem.OnFontChanged(EventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.onlocationchanged">ToolStripItem.OnLocationChanged(EventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.onmouseenter">ToolStripItem.OnMouseEnter(EventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.onmousemove">ToolStripItem.OnMouseMove(MouseEventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.onmousehover">ToolStripItem.OnMouseHover(EventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.onmouseleave">ToolStripItem.OnMouseLeave(EventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.onmousedown">ToolStripItem.OnMouseDown(MouseEventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.onmouseup">ToolStripItem.OnMouseUp(MouseEventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.onparentbackcolorchanged">ToolStripItem.OnParentBackColorChanged(EventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.onparentenabledchanged">ToolStripItem.OnParentEnabledChanged(EventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.onownerfontchanged">ToolStripItem.OnOwnerFontChanged(EventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.onparentforecolorchanged">ToolStripItem.OnParentForeColorChanged(EventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.onparentrighttoleftchanged">ToolStripItem.OnParentRightToLeftChanged(EventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.onownerchanged">ToolStripItem.OnOwnerChanged(EventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.onrighttoleftchanged">ToolStripItem.OnRightToLeftChanged(EventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.ontextchanged">ToolStripItem.OnTextChanged(EventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.onvisiblechanged">ToolStripItem.OnVisibleChanged(EventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.performclick">ToolStripItem.PerformClick()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.select">ToolStripItem.Select()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.setbounds">ToolStripItem.SetBounds(Rectangle)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.tostring">ToolStripItem.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.accessibilityobject">ToolStripItem.AccessibilityObject</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.accessibledefaultactiondescription">ToolStripItem.AccessibleDefaultActionDescription</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.accessibledescription">ToolStripItem.AccessibleDescription</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.accessiblename">ToolStripItem.AccessibleName</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.accessiblerole">ToolStripItem.AccessibleRole</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.alignment">ToolStripItem.Alignment</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.allowdrop">ToolStripItem.AllowDrop</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.autosize">ToolStripItem.AutoSize</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.autotooltip">ToolStripItem.AutoToolTip</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.available">ToolStripItem.Available</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.command">ToolStripItem.Command</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.commandparameter">ToolStripItem.CommandParameter</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.bounds">ToolStripItem.Bounds</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.contentrectangle">ToolStripItem.ContentRectangle</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.anchor">ToolStripItem.Anchor</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.dock">ToolStripItem.Dock</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.defaultautotooltip">ToolStripItem.DefaultAutoToolTip</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.defaultmargin">ToolStripItem.DefaultMargin</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.defaultpadding">ToolStripItem.DefaultPadding</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.defaultdisplaystyle">ToolStripItem.DefaultDisplayStyle</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.dismisswhenclicked">ToolStripItem.DismissWhenClicked</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.displaystyle">ToolStripItem.DisplayStyle</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.doubleclickenabled">ToolStripItem.DoubleClickEnabled</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.height">ToolStripItem.Height</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.imagealign">ToolStripItem.ImageAlign</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.image">ToolStripItem.Image</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.imagetransparentcolor">ToolStripItem.ImageTransparentColor</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.imageindex">ToolStripItem.ImageIndex</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.imagekey">ToolStripItem.ImageKey</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.imagescaling">ToolStripItem.ImageScaling</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.isdisposed">ToolStripItem.IsDisposed</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.isondropdown">ToolStripItem.IsOnDropDown</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.isonoverflow">ToolStripItem.IsOnOverflow</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.margin">ToolStripItem.Margin</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.mergeaction">ToolStripItem.MergeAction</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.mergeindex">ToolStripItem.MergeIndex</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.name">ToolStripItem.Name</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.owner">ToolStripItem.Owner</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.owneritem">ToolStripItem.OwnerItem</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.parent">ToolStripItem.Parent</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.overflow">ToolStripItem.Overflow</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.padding">ToolStripItem.Padding</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.placement">ToolStripItem.Placement</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.pressed">ToolStripItem.Pressed</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.renderer">ToolStripItem.Renderer</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.righttoleftautomirrorimage">ToolStripItem.RightToLeftAutoMirrorImage</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.showkeyboardcues">ToolStripItem.ShowKeyboardCues</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.tag">ToolStripItem.Tag</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.textalign">ToolStripItem.TextAlign</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.textdirection">ToolStripItem.TextDirection</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.textimagerelation">ToolStripItem.TextImageRelation</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.tooltiptext">ToolStripItem.ToolTipText</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.visible">ToolStripItem.Visible</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.width">ToolStripItem.Width</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.availablechanged">ToolStripItem.AvailableChanged</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.commandcanexecutechanged">ToolStripItem.CommandCanExecuteChanged</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.commandchanged">ToolStripItem.CommandChanged</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.commandparameterchanged">ToolStripItem.CommandParameterChanged</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.backcolorchanged">ToolStripItem.BackColorChanged</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.click">ToolStripItem.Click</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.displaystylechanged">ToolStripItem.DisplayStyleChanged</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.doubleclick">ToolStripItem.DoubleClick</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.dragdrop">ToolStripItem.DragDrop</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.dragenter">ToolStripItem.DragEnter</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.dragover">ToolStripItem.DragOver</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.dragleave">ToolStripItem.DragLeave</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.enabledchanged">ToolStripItem.EnabledChanged</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.forecolorchanged">ToolStripItem.ForeColorChanged</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.givefeedback">ToolStripItem.GiveFeedback</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.locationchanged">ToolStripItem.LocationChanged</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.mousedown">ToolStripItem.MouseDown</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.mouseenter">ToolStripItem.MouseEnter</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.mouseleave">ToolStripItem.MouseLeave</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.mousehover">ToolStripItem.MouseHover</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.mousemove">ToolStripItem.MouseMove</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.mouseup">ToolStripItem.MouseUp</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.ownerchanged">ToolStripItem.OwnerChanged</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.paint">ToolStripItem.Paint</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.querycontinuedrag">ToolStripItem.QueryContinueDrag</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.queryaccessibilityhelp">ToolStripItem.QueryAccessibilityHelp</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.righttoleftchanged">ToolStripItem.RightToLeftChanged</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.selectedchanged">ToolStripItem.SelectedChanged</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.textchanged">ToolStripItem.TextChanged</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripitem.visiblechanged">ToolStripItem.VisibleChanged</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.bindablecomponent.onbindingcontextchanged">BindableComponent.OnBindingContextChanged(EventArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.bindablecomponent.bindingcontext">BindableComponent.BindingContext</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.bindablecomponent.databindings">BindableComponent.DataBindings</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.bindablecomponent.bindingcontextchanged">BindableComponent.BindingContextChanged</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.component.dispose#system-componentmodel-component-dispose">Component.Dispose()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.component.getservice">Component.GetService(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.component.canraiseevents">Component.CanRaiseEvents</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.component.container">Component.Container</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.component.designmode">Component.DesignMode</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.component.events">Component.Events</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.component.disposed">Component.Disposed</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.marshalbyrefobject.getlifetimeservice">MarshalByRefObject.GetLifetimeService()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.marshalbyrefobject.initializelifetimeservice">MarshalByRefObject.InitializeLifetimeService()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.marshalbyrefobject.memberwiseclone">MarshalByRefObject.MemberwiseClone(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="ExControls_ExToolStripComboBox__ctor_" data-uid="ExControls.ExToolStripComboBox.#ctor*"></a>
+
+  <h3 id="ExControls_ExToolStripComboBox__ctor" data-uid="ExControls.ExToolStripComboBox.#ctor">
+  ExToolStripComboBox()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Controls/ExToolStripComboBox.cs/#L50"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Initializes a new instance of the <a class="xref" href="ExControls.ExToolStripComboBox.html">ExToolStripComboBox</a> class hosting a new <a class="xref" href="ExControls.ExComboBox.html">ExComboBox</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ExToolStripComboBox()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="ExControls_ExToolStripComboBox_AutoCompleteCustomSource_" data-uid="ExControls.ExToolStripComboBox.AutoCompleteCustomSource*"></a>
+
+  <h3 id="ExControls_ExToolStripComboBox_AutoCompleteCustomSource" data-uid="ExControls.ExToolStripComboBox.AutoCompleteCustomSource">
+  AutoCompleteCustomSource
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Controls/ExToolStripComboBox.cs/#L67"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the custom string collection to use when the
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcombobox.autocompletesource">AutoCompleteSource</a> property is set to
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.autocompletesource#system-windows-forms-autocompletesource-customsource">CustomSource</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Browsable(true)]
+public AutoCompleteStringCollection AutoCompleteCustomSource { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.autocompletestringcollection">AutoCompleteStringCollection</a></dt>
+    <dd><p>An <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.autocompletestringcollection">AutoCompleteStringCollection</a> that contains the strings.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExToolStripComboBox_AutoCompleteMode_" data-uid="ExControls.ExToolStripComboBox.AutoCompleteMode*"></a>
+
+  <h3 id="ExControls_ExToolStripComboBox_AutoCompleteMode" data-uid="ExControls.ExToolStripComboBox.AutoCompleteMode">
+  AutoCompleteMode
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Controls/ExToolStripComboBox.cs/#L88"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets a value that indicates the text completion behavior of the
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcombobox">ToolStripComboBox</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Browsable(true)]
+public AutoCompleteMode AutoCompleteMode { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.autocompletemode">AutoCompleteMode</a></dt>
+    <dd><p>One of the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.autocompletemode">AutoCompleteMode</a> values. The default is
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.autocompletemode#system-windows-forms-autocompletemode-none">None</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExToolStripComboBox_AutoCompleteSource_" data-uid="ExControls.ExToolStripComboBox.AutoCompleteSource*"></a>
+
+  <h3 id="ExControls_ExToolStripComboBox_AutoCompleteSource" data-uid="ExControls.ExToolStripComboBox.AutoCompleteSource">
+  AutoCompleteSource
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Controls/ExToolStripComboBox.cs/#L102"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the source of complete strings used for automatic completion.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Browsable(true)]
+public AutoCompleteSource AutoCompleteSource { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.autocompletesource">AutoCompleteSource</a></dt>
+    <dd><p>One of the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.autocompletesource">AutoCompleteSource</a> values. The default is
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.autocompletesource#system-windows-forms-autocompletesource-none">None</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExToolStripComboBox_ComboBox_" data-uid="ExControls.ExToolStripComboBox.ComboBox*"></a>
+
+  <h3 id="ExControls_ExToolStripComboBox_ComboBox" data-uid="ExControls.ExToolStripComboBox.ComboBox">
+  ComboBox
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Controls/ExToolStripComboBox.cs/#L57"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the hosted <a class="xref" href="ExControls.ExComboBox.html">ExComboBox</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Browsable(true)]
+public ExComboBox ComboBox { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="ExControls.ExComboBox.html">ExComboBox</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExToolStripComboBox_DropDownHeight_" data-uid="ExControls.ExToolStripComboBox.DropDownHeight*"></a>
+
+  <h3 id="ExControls_ExToolStripComboBox_DropDownHeight" data-uid="ExControls.ExToolStripComboBox.DropDownHeight">
+  DropDownHeight
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Controls/ExToolStripComboBox.cs/#L138"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the height, in pixels, of the drop-down portion box of a
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcombobox">ToolStripComboBox</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Browsable(true)]
+public int DropDownHeight { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>The height, in pixels, of the drop-down box.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExToolStripComboBox_DropDownStyle_" data-uid="ExControls.ExToolStripComboBox.DropDownStyle*"></a>
+
+  <h3 id="ExControls_ExToolStripComboBox_DropDownStyle" data-uid="ExControls.ExToolStripComboBox.DropDownStyle">
+  DropDownStyle
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Controls/ExToolStripComboBox.cs/#L152"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets a value specifying the style of the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcombobox">ToolStripComboBox</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ComboBoxStyle DropDownStyle { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.comboboxstyle">ComboBoxStyle</a></dt>
+    <dd><p>One of the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.comboboxstyle">ComboBoxStyle</a> values. The default is
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.comboboxstyle#system-windows-forms-comboboxstyle-dropdown">DropDown</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExToolStripComboBox_DropDownWidth_" data-uid="ExControls.ExToolStripComboBox.DropDownWidth*"></a>
+
+  <h3 id="ExControls_ExToolStripComboBox_DropDownWidth" data-uid="ExControls.ExToolStripComboBox.DropDownWidth">
+  DropDownWidth
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Controls/ExToolStripComboBox.cs/#L165"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the width, in pixels, of the drop-down portion of a
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcombobox">ToolStripComboBox</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int DropDownWidth { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>The width, in pixels, of the drop-down box.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExToolStripComboBox_DroppedDown_" data-uid="ExControls.ExToolStripComboBox.DroppedDown*"></a>
+
+  <h3 id="ExControls_ExToolStripComboBox_DroppedDown" data-uid="ExControls.ExToolStripComboBox.DroppedDown">
+  DroppedDown
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Controls/ExToolStripComboBox.cs/#L180"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets a value indicating whether the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcombobox">ToolStripComboBox</a> currently
+displays its drop-down portion.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Browsable(false)]
+public bool DroppedDown { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> if the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcombobox">ToolStripComboBox</a> currently displays its
+drop-down portion; otherwise, <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExToolStripComboBox_FlatStyle_" data-uid="ExControls.ExToolStripComboBox.FlatStyle*"></a>
+
+  <h3 id="ExControls_ExToolStripComboBox_FlatStyle" data-uid="ExControls.ExToolStripComboBox.FlatStyle">
+  FlatStyle
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Controls/ExToolStripComboBox.cs/#L196"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the appearance of the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcombobox">ToolStripComboBox</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public FlatStyle FlatStyle { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.flatstyle">FlatStyle</a></dt>
+    <dd><p>One of the values of <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.flatstyle">FlatStyle</a>. The options are
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.flatstyle#system-windows-forms-flatstyle-flat">Flat</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.flatstyle#system-windows-forms-flatstyle-popup">Popup</a>,
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.flatstyle#system-windows-forms-flatstyle-standard">Standard</a>, and
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.flatstyle#system-windows-forms-flatstyle-system">System</a>. The default is
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.flatstyle#system-windows-forms-flatstyle-popup">Popup</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExToolStripComboBox_IntegralHeight_" data-uid="ExControls.ExToolStripComboBox.IntegralHeight*"></a>
+
+  <h3 id="ExControls_ExToolStripComboBox_IntegralHeight" data-uid="ExControls.ExToolStripComboBox.IntegralHeight">
+  IntegralHeight
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Controls/ExToolStripComboBox.cs/#L212"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets a value indicating whether the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcombobox">ToolStripComboBox</a> should
+resize to avoid showing partial items.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IntegralHeight { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> if the list portion can contain only complete items; otherwise, <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.
+The default is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExToolStripComboBox_Items_" data-uid="ExControls.ExToolStripComboBox.Items*"></a>
+
+  <h3 id="ExControls_ExToolStripComboBox_Items" data-uid="ExControls.ExToolStripComboBox.Items">
+  Items
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Controls/ExToolStripComboBox.cs/#L222"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets a collection of the items contained in this <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcombobox">ToolStripComboBox</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ComboBox.ObjectCollection Items { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.combobox">ComboBox</a>.<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.combobox.objectcollection">ObjectCollection</a></dt>
+    <dd><p>A collection of items.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExToolStripComboBox_MaxDropDownItems_" data-uid="ExControls.ExToolStripComboBox.MaxDropDownItems*"></a>
+
+  <h3 id="ExControls_ExToolStripComboBox_MaxDropDownItems" data-uid="ExControls.ExToolStripComboBox.MaxDropDownItems">
+  MaxDropDownItems
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Controls/ExToolStripComboBox.cs/#L237"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the maximum number of items to be shown in the drop-down portion of the
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcombobox">ToolStripComboBox</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int MaxDropDownItems { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>The maximum number of items in the drop-down portion. The minimum for this property is 1 and the maximum is
+100.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExToolStripComboBox_MaxLength_" data-uid="ExControls.ExToolStripComboBox.MaxLength*"></a>
+
+  <h3 id="ExControls_ExToolStripComboBox_MaxLength" data-uid="ExControls.ExToolStripComboBox.MaxLength">
+  MaxLength
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Controls/ExToolStripComboBox.cs/#L250"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the maximum number of characters allowed in the editable portion of a combo box.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int MaxLength { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>The maximum number of characters the user can enter. Values of less than zero are reset to zero, which is the
+default value.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExToolStripComboBox_SelectedIndex_" data-uid="ExControls.ExToolStripComboBox.SelectedIndex*"></a>
+
+  <h3 id="ExControls_ExToolStripComboBox_SelectedIndex" data-uid="ExControls.ExToolStripComboBox.SelectedIndex">
+  SelectedIndex
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Controls/ExToolStripComboBox.cs/#L263"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the index specifying the currently selected item.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Browsable(false)]
+public int SelectedIndex { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>A zero-based index of the currently selected item. A value of negative one (-1) is returned if no item is
+selected.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExToolStripComboBox_SelectedItem_" data-uid="ExControls.ExToolStripComboBox.SelectedItem*"></a>
+
+  <h3 id="ExControls_ExToolStripComboBox_SelectedItem" data-uid="ExControls.ExToolStripComboBox.SelectedItem">
+  SelectedItem
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Controls/ExToolStripComboBox.cs/#L276"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets currently selected item in the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcombobox">ToolStripComboBox</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Browsable(false)]
+[Bindable(true)]
+public object? SelectedItem { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd><p>The object that is the currently selected item or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> if there is no currently selected
+item.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExToolStripComboBox_SelectedText_" data-uid="ExControls.ExToolStripComboBox.SelectedText*"></a>
+
+  <h3 id="ExControls_ExToolStripComboBox_SelectedText" data-uid="ExControls.ExToolStripComboBox.SelectedText">
+  SelectedText
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Controls/ExToolStripComboBox.cs/#L294"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the text that is selected in the editable portion of a
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcombobox">ToolStripComboBox</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Browsable(false)]
+public string SelectedText { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>A string that represents the currently selected text in the combo box. If
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcombobox.dropdownstyle">DropDownStyle</a> is set to <code>DropDownList</code>,
+the return value is an empty string (&quot;&quot;).</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExToolStripComboBox_SelectionLength_" data-uid="ExControls.ExToolStripComboBox.SelectionLength*"></a>
+
+  <h3 id="ExControls_ExToolStripComboBox_SelectionLength" data-uid="ExControls.ExToolStripComboBox.SelectionLength">
+  SelectionLength
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Controls/ExToolStripComboBox.cs/#L307"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the number of characters selected in the editable portion of the
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcombobox">ToolStripComboBox</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Browsable(false)]
+public int SelectionLength { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>The number of characters selected in the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcombobox">ToolStripComboBox</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExToolStripComboBox_SelectionStart_" data-uid="ExControls.ExToolStripComboBox.SelectionStart*"></a>
+
+  <h3 id="ExControls_ExToolStripComboBox_SelectionStart" data-uid="ExControls.ExToolStripComboBox.SelectionStart">
+  SelectionStart
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Controls/ExToolStripComboBox.cs/#L320"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the starting index of text selected in the
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcombobox">ToolStripComboBox</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Browsable(false)]
+public int SelectionStart { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>The zero-based index of the first character in the string of the current text selection.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="ExControls_ExToolStripComboBox_Sorted_" data-uid="ExControls.ExToolStripComboBox.Sorted*"></a>
+
+  <h3 id="ExControls_ExToolStripComboBox_Sorted" data-uid="ExControls.ExToolStripComboBox.Sorted">
+  Sorted
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Controls/ExToolStripComboBox.cs/#L336"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets a value indicating whether the items in the
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcombobox">ToolStripComboBox</a> are sorted.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Sorted { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> if the combo box is sorted; otherwise, <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>. The default is
+<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="ExControls_ExToolStripComboBox_ApplyTheme_" data-uid="ExControls.ExToolStripComboBox.ApplyTheme*"></a>
+
+  <h3 id="ExControls_ExToolStripComboBox_ApplyTheme_ExControls_ExTheme_" data-uid="ExControls.ExToolStripComboBox.ApplyTheme(ExControls.ExTheme)">
+  ApplyTheme(ExTheme)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Controls/ExToolStripComboBox.cs/#L17"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sets the colors and appearance of the control by the theme.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ApplyTheme(ExTheme theme)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>theme</code> <a class="xref" href="ExControls.ExTheme.html">ExTheme</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="events">Events
+</h2>
+
+
+
+  <h3 id="ExControls_ExToolStripComboBox_DropDown" data-uid="ExControls.ExToolStripComboBox.DropDown">
+  DropDown
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Controls/ExToolStripComboBox.cs/#L353"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Occurs when the drop-down portion of a <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcombobox">ToolStripComboBox</a> is shown.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event EventHandler DropDown</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventhandler">EventHandler</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="ExControls_ExToolStripComboBox_DropDownClosed" data-uid="ExControls.ExToolStripComboBox.DropDownClosed">
+  DropDownClosed
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Controls/ExToolStripComboBox.cs/#L360"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Occurs when the drop-down portion of the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcombobox">ToolStripComboBox</a> has closed.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event EventHandler DropDownClosed</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventhandler">EventHandler</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="ExControls_ExToolStripComboBox_DropDownStyleChanged" data-uid="ExControls.ExToolStripComboBox.DropDownStyleChanged">
+  DropDownStyleChanged
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Controls/ExToolStripComboBox.cs/#L367"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Occurs when the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcombobox.dropdownstyle">DropDownStyle</a> property has changed.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event EventHandler DropDownStyleChanged</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventhandler">EventHandler</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="ExControls_ExToolStripComboBox_SelectedIndexChanged" data-uid="ExControls.ExToolStripComboBox.SelectedIndexChanged">
+  SelectedIndexChanged
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Controls/ExToolStripComboBox.cs/#L384"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Occurs when the value of the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcombobox.selectedindex">SelectedIndex</a> property
+has changed.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event EventHandler SelectedIndexChanged</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventhandler">EventHandler</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="ExControls_ExToolStripComboBox_TextUpdate" data-uid="ExControls.ExToolStripComboBox.TextUpdate">
+  TextUpdate
+  <a class="header-action link-secondary" title="View source" href="https://github.com/filif123/ExControls/blob/v3.0.0/ExControls/Controls/ExToolStripComboBox.cs/#L374"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Occurs when the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.forms.toolstripcombobox">ToolStripComboBox</a> text has changed.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event EventHandler TextUpdate</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventhandler">EventHandler</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          ExControls &middot; MIT License
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

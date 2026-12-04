@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Getting started | ExControls </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Getting started | ExControls ">
+      
+      
+      <link rel="icon" href="../images/logo.svg">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/filif123/ExControls/blob/v3.0.0/docs/articles/getting-started.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="ExControls">
+            ExControls
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="getting-started">Getting started</h1>
+
+<h2 id="install-the-package">Install the package</h2>
+<p>ExControls is a NuGet package for .NET Framework 4.8, .NET 8 and .NET 10 on Windows:</p>
+<pre><code>dotnet add package ExControls
+</code></pre>
+<p>The package contains the XML documentation for IntelliSense and the extension of the Visual Studio designer, see
+<a href="designer.html">Visual Studio designer</a>.</p>
+<h2 id="place-the-controls">Place the controls</h2>
+<p>Every extended control is named after the WinForms control with the <code>Ex</code> prefix: <code>ExButton</code> instead of <code>Button</code>,
+<code>ExComboBox</code> instead of <code>ComboBox</code> and so on. Place them from the toolbox or replace the type in the <code>.Designer.cs</code>
+file. An Ex* control behaves like the WinForms control it extends. Until a theme is applied it also looks the same,
+because its <code>Look</code> is <code>ExLook.System</code> and the control leaves the drawing to Windows.</p>
+<p>Use <code>ExForm</code> as the base class of your forms. It adds the colors of the system caption, the corners and the backdrop of
+Windows 11 and, with an <code>ExTitleBar</code>, a <a href="title-bar.html">custom title bar</a>:</p>
+<pre><code class="lang-csharp">public partial class MainForm : ExForm
+{
+    public MainForm() =&gt; InitializeComponent();
+}
+</code></pre>
+<h2 id="apply-a-theme">Apply a theme</h2>
+<p><code>ExTheme</code> is a palette of colors together with the look of the controls. <code>ExThemer.Apply</code> gives it to the controls of
+a form: Ex* controls switch to the look of the theme, by default the look of the running Windows version
+(<code>ExLook.Windows11</code> or <code>ExLook.Windows10</code>), and draw themselves in the theme colors.</p>
+<pre><code class="lang-csharp">var dark = new ExTheme
+{
+    DarkScrollBars = true,
+    PanelBackColor = Color.FromArgb(43, 45, 48),
+    PanelForeColor = Color.FromArgb(223, 225, 229),
+    BoxBackColor = Color.FromArgb(30, 31, 34),
+    BoxForeColor = Color.FromArgb(223, 225, 229),
+    ButtonBackColor = Color.FromArgb(57, 59, 64),
+    ButtonForeColor = Color.FromArgb(223, 225, 229),
+    BorderColor = Color.FromArgb(78, 81, 87),
+    HighlightBackColor = Color.FromArgb(46, 67, 110),
+    HighlightForeColor = Color.White,
+    MarkColor = Color.FromArgb(223, 225, 229),
+    LabelForeColor = Color.FromArgb(223, 225, 229),
+    AccentColor = Color.FromArgb(96, 205, 255),
+    AccentForeColor = Color.Black
+};
+
+ExThemer.Apply(form.Controls, dark);
+form.BackColor = dark.PanelBackColor;
+form.ForeColor = dark.PanelForeColor;
+form.DarkTitleBar = true;
+</code></pre>
+<p>The form is not a control of its own collection, so its colors and the dark caption are set separately. Apply the
+theme to the child controls first: a control that inherits a color from its parent would otherwise remember the theme
+color as its original one.</p>
+<p>The accent colors the default button, checked check boxes and the focus line of text boxes. Windows uses a light accent
+with a dark mark in dark mode, the default accent of <code>ExTheme</code> is meant for a light background.</p>
+<p>To return to the controls drawn by Windows, apply a theme with <code>Look = ExLook.System</code>. Ex* controls restore the
+properties the theme changed:</p>
+<pre><code class="lang-csharp">ExThemer.Apply(form.Controls, new ExTheme { Look = ExLook.System });
+</code></pre>
+<h2 id="style-standard-controls">Style standard controls</h2>
+<p>ExControls doesn't extend every WinForms control. <code>DataGridView</code>, <code>ToolStrip</code>, <code>MenuStrip</code>, <code>Panel</code> and others get the
+theme through handlers that the application registers once, before the first form:</p>
+<pre><code class="lang-csharp">ExThemer.Register&lt;MenuStrip&gt;((menu, theme) =&gt;
+{
+    menu.BackColor = theme.PanelBackColor;
+    menu.ForeColor = theme.PanelForeColor;
+});
+
+ExThemer.Register&lt;Panel&gt;((panel, theme) =&gt;
+{
+    ExThemer.Apply(panel.Controls, theme);   // a container passes the theme to its child controls
+    panel.BackColor = theme.PanelBackColor;
+    panel.ForeColor = theme.PanelForeColor;
+});
+</code></pre>
+<p>A control without a handler stays as it is and its child controls are not visited. <a href="themes.html">Themes</a> describes the
+looks, the handlers, restoring the system look with <code>ExThemer.KeepDefaults</code>, high contrast and the helpers for borders
+and scroll bars.</p>
+<h2 id="try-the-demo">Try the demo</h2>
+<p>The repository contains <code>ExControlsTester</code>, a WinForms program with all controls, the custom title bar, the dock
+manager and switching between a light and a dark theme. Clone the
+<a href="https://github.com/filif123/ExControls">repository</a> and run it:</p>
+<pre><code>dotnet run --project ExControlsTester
+</code></pre>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          ExControls &middot; MIT License
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
